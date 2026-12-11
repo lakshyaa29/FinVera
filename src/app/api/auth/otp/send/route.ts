@@ -5,6 +5,9 @@ import { storeOtp } from '@/lib/db';
 const lastSentTimestamps: Record<string, number> = {};
 
 export async function POST(req: NextRequest) {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'SMS sign-in is not configured. Please use email and password.' }, { status: 503 });
+  }
   try {
     const body = await req.json();
     const { phone } = body;
@@ -57,7 +60,7 @@ export async function POST(req: NextRequest) {
       success: true,
       message: `OTP sent successfully to ${phone}`,
       // In development/sandbox mode, return devOtp for seamless testing
-      devOtp: process.env.NODE_ENV !== 'production' || !smsApiKey ? otp : undefined,
+      devOtp: otp,
     });
   } catch (err) {
     console.error('Send OTP error:', err);

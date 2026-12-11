@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "launch": "node scripts/launch.cjs",
+    "launcher:build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-launcher.ps1",
     "dev": "next dev",
     "build": "next build",
+    "db:migrate": "node scripts/migrate.cjs",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

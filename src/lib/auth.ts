@@ -1,12 +1,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import bcrypt from 'bcryptjs';
 import { cookies } from 'next/headers';
-
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.NEXTAUTH_SECRET ||
-    process.env.JWT_SECRET ||
-    'finvera-production-secret-key-salt-987123456'
-);
+import { getSessionSecret } from './session-secret';
 
 export const COOKIE_NAME = 'finvera_session';
 
@@ -29,12 +24,12 @@ export async function signSessionToken(payload: SessionPayload): Promise<string>
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('7d')
-    .sign(JWT_SECRET);
+    .sign(getSessionSecret());
 }
 
 export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getSessionSecret());
     return {
       userId: payload.userId as string,
       email: payload.email as string,

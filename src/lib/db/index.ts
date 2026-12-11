@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { Pool } from 'pg';
 import {
   AgeGroup,
   Occupation,
@@ -39,37 +40,14 @@ export interface DbUserFullData {
   healthScores: Record<string, number>;
 }
 
-// Check if PostgreSQL database is configured via environment variable
-const isPostgresConfigured = Boolean(
-  process.env.DATABASE_URL || process.env.POSTGRES_URL
-);
+const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const pgPool = connectionString
+  ? new Pool({ connectionString, max: 5, connectionTimeoutMillis: 10000 })
+  : null;
 
-let pgPool: any = null;
-if (isPostgresConfigured) {
-  try {
-    const { Pool } = require('pg');
-    const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-    pgPool = new Pool({
-      connectionString,
-      ssl:
-        process.env.NODE_ENV === 'production'
-          ? { rejectUnauthorized: false }
-          : false,
-    });
-  } catch (e) {
-    console.warn('[FinVera DB] PostgreSQL module load error, using local JSON database:', e);
-  }
-}
-
-import os from 'os';
-
-// Local persistent JSON database file for zero-friction local development & Vercel serverless
-const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
-const LOCAL_DB_DIR = isServerless
-  ? path.join(os.tmpdir(), 'finvera_data')
-  : path.join(process.cwd(), '.data');
+// Local persistent JSON database file for zero-friction local development
+const LOCAL_DB_DIR = path.join(process.cwd(), '.data');
 const LOCAL_DB_PATH = path.join(LOCAL_DB_DIR, 'finvera_db.json');
-const SEED_DATA_PATH = path.join(process.cwd(), 'src', 'data', 'initialDb.json');
 
 interface LocalDatabaseSchema {
   users: Record<string, DbUser>;
@@ -79,69 +57,49 @@ interface LocalDatabaseSchema {
   otps?: Record<string, { code: string; expiresAt: number }>;
 }
 
-let inMemoryDbCache: LocalDatabaseSchema | null = null;
-
-function getSeedDatabase(): LocalDatabaseSchema {
-  try {
-    if (fs.existsSync(SEED_DATA_PATH)) {
-      const seedContent = fs.readFileSync(SEED_DATA_PATH, 'utf-8');
-      const parsed = JSON.parse(seedContent);
-      if (!parsed.otps) parsed.otps = {};
-      return parsed;
-    }
-  } catch (err) {
-    console.warn('[FinVera DB] Seed database load skipped:', err);
-  }
-  return {
-    users: {},
-    user_progress: {},
-    simulated_portfolios: {},
-    health_quiz_answers: {},
-    otps: {},
-  };
-}
-
 function readLocalDb(): LocalDatabaseSchema {
-  if (inMemoryDbCache) {
-    return inMemoryDbCache;
+  if (process.env.VERCEL) {
+    throw new Error('Configure DATABASE_URL before using accounts on Vercel.');
   }
-
   try {
     if (!fs.existsSync(LOCAL_DB_DIR)) {
       fs.mkdirSync(LOCAL_DB_DIR, { recursive: true });
     }
     if (!fs.existsSync(LOCAL_DB_PATH)) {
-      const initial = getSeedDatabase();
-      try {
-        fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(initial, null, 2), 'utf-8');
-      } catch {
-        // In read-only environments, write to disk may fail gracefully
-      }
-      inMemoryDbCache = initial;
+      const initial: LocalDatabaseSchema = {
+        users: {},
+        user_progress: {},
+        simulated_portfolios: {},
+        health_quiz_answers: {},
+        otps: {},
+      };
+      fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(initial, null, 2), 'utf-8');
       return initial;
     }
     const data = fs.readFileSync(LOCAL_DB_PATH, 'utf-8');
     const parsed = JSON.parse(data);
     if (!parsed.otps) parsed.otps = {};
-    inMemoryDbCache = parsed;
     return parsed;
   } catch (err) {
-    console.error('[FinVera DB] Error reading local db, using seed fallback:', err);
-    const fallback = getSeedDatabase();
-    inMemoryDbCache = fallback;
-    return fallback;
+    console.error('[FinVera DB] Error reading local db:', err);
+    return {
+      users: {},
+      user_progress: {},
+      simulated_portfolios: {},
+      health_quiz_answers: {},
+      otps: {},
+    };
   }
 }
 
 function writeLocalDb(db: LocalDatabaseSchema): void {
-  inMemoryDbCache = db;
   try {
     if (!fs.existsSync(LOCAL_DB_DIR)) {
       fs.mkdirSync(LOCAL_DB_DIR, { recursive: true });
     }
     fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(db, null, 2), 'utf-8');
   } catch (err) {
-    console.error('[FinVera DB] Error writing local db (in-memory state preserved):', err);
+    console.error('[FinVera DB] Error writing local db:', err);
   }
 }
 
@@ -160,9 +118,10 @@ export async function findUserByEmail(email: string): Promise<DbUser | null> {
          FROM users WHERE lower(email) = $1 LIMIT 1`,
         [cleanEmail]
       );
-      if (res.rows.length > 0) return res.rows[0];
+      return res.rows[0] || null;
     } catch (err) {
       console.error('[FinVera DB] Postgres findUserByEmail error:', err);
+      throw err;
     }
   }
 
@@ -187,9 +146,10 @@ export async function findUserById(userId: string): Promise<DbUser | null> {
          FROM users WHERE id = $1 LIMIT 1`,
         [userId]
       );
-      if (res.rows.length > 0) return res.rows[0];
+      return res.rows[0] || null;
     } catch (err) {
       console.error('[FinVera DB] Postgres findUserById error:', err);
+      throw err;
     }
   }
 
@@ -214,9 +174,10 @@ export async function findUserByPhone(phone: string): Promise<DbUser | null> {
          FROM users WHERE regexp_replace(phone, '\\D', '', 'g') = $1 LIMIT 1`,
         [cleanPhone]
       );
-      if (res.rows.length > 0) return res.rows[0];
+      return res.rows[0] || null;
     } catch (err) {
       console.error('[FinVera DB] Postgres findUserByPhone error:', err);
+      throw err;
     }
   }
 
@@ -245,9 +206,10 @@ export async function findUserByOAuthId(provider: string, oauthId: string): Prom
          FROM users WHERE auth_provider = $1 AND oauth_id = $2 LIMIT 1`,
         [provider, oauthId]
       );
-      if (res.rows.length > 0) return res.rows[0];
+      return res.rows[0] || null;
     } catch (err) {
       console.error('[FinVera DB] Postgres findUserByOAuthId error:', err);
+      throw err;
     }
   }
 
@@ -277,7 +239,7 @@ export async function verifyOtpCode(phone: string, code: string): Promise<boolea
   const trimmed = code.trim();
 
   // Sandbox fallback for local development
-  if (trimmed === '123456') return true;
+  if (process.env.NODE_ENV !== 'production' && trimmed === '123456') return true;
 
   const db = readLocalDb();
   if (!db.otps || !db.otps[cleanPhone]) {
@@ -397,16 +359,18 @@ export async function createUser(params: {
       );
     } catch (err) {
       console.error('[FinVera DB] Postgres createUser error:', err);
+      throw err;
     }
   }
 
-  // Always write to local storage as fallback/cache
-  const db = readLocalDb();
-  db.users[userId] = newUser;
-  db.user_progress[userId] = initialProgress;
-  db.simulated_portfolios[userId] = initialPortfolio;
-  db.health_quiz_answers[userId] = { scores: {}, overallScore: 0 };
-  writeLocalDb(db);
+  if (!pgPool) {
+    const db = readLocalDb();
+    db.users[userId] = newUser;
+    db.user_progress[userId] = initialProgress;
+    db.simulated_portfolios[userId] = initialPortfolio;
+    db.health_quiz_answers[userId] = { scores: {}, overallScore: 0 };
+    writeLocalDb(db);
+  }
 
   return newUser;
 }
@@ -522,15 +486,18 @@ export async function createOAuthOrMobileUser(params: {
       );
     } catch (err) {
       console.error('[FinVera DB] Postgres createOAuthOrMobileUser error:', err);
+      throw err;
     }
   }
 
-  const db = readLocalDb();
-  db.users[userId] = newUser;
-  db.user_progress[userId] = initialProgress;
-  db.simulated_portfolios[userId] = initialPortfolio;
-  db.health_quiz_answers[userId] = { scores: {}, overallScore: 0 };
-  writeLocalDb(db);
+  if (!pgPool) {
+    const db = readLocalDb();
+    db.users[userId] = newUser;
+    db.user_progress[userId] = initialProgress;
+    db.simulated_portfolios[userId] = initialPortfolio;
+    db.health_quiz_answers[userId] = { scores: {}, overallScore: 0 };
+    writeLocalDb(db);
+  }
 
   return newUser;
 }
@@ -576,9 +543,9 @@ export async function getUserFullData(userId: string): Promise<DbUserFullData | 
         [userId]
       );
       const txRes = await pgPool.query(
-        `SELECT id, timestamp, asset_id as "assetId", asset_symbol as "assetSymbol", asset_name as "assetName",
+        `SELECT id, created_at as timestamp, asset_id as "assetId", asset_symbol as "assetSymbol", asset_name as "assetName",
                 type, units, price, total_amount as "totalAmount"
-         FROM simulated_transactions WHERE user_id = $1 ORDER BY timestamp DESC`,
+         FROM simulated_transactions WHERE user_id = $1 ORDER BY created_at DESC`,
         [userId]
       );
 
@@ -613,11 +580,12 @@ export async function getUserFullData(userId: string): Promise<DbUserFullData | 
       }
     } catch (err) {
       console.error('[FinVera DB] Postgres getUserFullData error:', err);
+      throw err;
     }
   }
 
   // Fallback to local DB if not found or Postgres disabled
-  if (!user) {
+  if (!user && !pgPool) {
     const db = readLocalDb();
     user = db.users[userId] || null;
     progress = db.user_progress[userId] || null;
@@ -717,12 +685,15 @@ export async function updateUserProgress(
       );
     } catch (err) {
       console.error('[FinVera DB] Postgres updateUserProgress error:', err);
+      throw err;
     }
   }
 
-  const db = readLocalDb();
-  db.user_progress[userId] = nextProgress;
-  writeLocalDb(db);
+  if (!pgPool) {
+    const db = readLocalDb();
+    db.user_progress[userId] = nextProgress;
+    writeLocalDb(db);
+  }
 
   return nextProgress;
 }
@@ -862,12 +833,15 @@ export async function executeServerTrade(
       );
     } catch (err) {
       console.error('[FinVera DB] Postgres trade execution error:', err);
+      throw err;
     }
   }
 
-  const db = readLocalDb();
-  db.simulated_portfolios[userId] = portfolio;
-  writeLocalDb(db);
+  if (!pgPool) {
+    const db = readLocalDb();
+    db.simulated_portfolios[userId] = portfolio;
+    writeLocalDb(db);
+  }
 
   return {
     success: true,
@@ -895,12 +869,15 @@ export async function saveHealthAnswers(
       );
     } catch (err) {
       console.error('[FinVera DB] Postgres saveHealthAnswers error:', err);
+      throw err;
     }
   }
 
-  const db = readLocalDb();
-  db.health_quiz_answers[userId] = { scores, overallScore };
-  writeLocalDb(db);
+  if (!pgPool) {
+    const db = readLocalDb();
+    db.health_quiz_answers[userId] = { scores, overallScore };
+    writeLocalDb(db);
+  }
 }
 
 /**
@@ -931,12 +908,15 @@ export async function updateUserProfile(
       );
     } catch (err) {
       console.error('[FinVera DB] Postgres updateUserProfile error:', err);
+      throw err;
     }
   }
 
-  const db = readLocalDb();
-  db.users[userId] = updatedUser;
-  writeLocalDb(db);
+  if (!pgPool) {
+    const db = readLocalDb();
+    db.users[userId] = updatedUser;
+    writeLocalDb(db);
+  }
 
   return {
     name: updatedUser.name,

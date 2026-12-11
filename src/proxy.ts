@@ -1,12 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
-
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.NEXTAUTH_SECRET ||
-    process.env.JWT_SECRET ||
-    'finvera-production-secret-key-salt-987123456'
-);
+import { getSessionSecret } from './lib/session-secret';
 
 const COOKIE_NAMES = ['finvera_session', 'moneywise_session'];
 
@@ -20,7 +15,7 @@ const PROTECTED_PREFIXES = [
   '/calculators',
 ];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   
   let token: string | undefined;
@@ -35,7 +30,7 @@ export async function middleware(request: NextRequest) {
   let isValid = false;
   if (token) {
     try {
-      await jwtVerify(token, JWT_SECRET);
+      await jwtVerify(token, getSessionSecret());
       isValid = true;
     } catch {
       isValid = false;

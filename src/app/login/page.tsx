@@ -32,7 +32,7 @@ function LoginFormContent() {
   const redirectPath = searchParams.get('redirect') || '/dashboard';
 
   // Auth Method Tab: 'otp' | 'email'
-  const [authMethod, setAuthMethod] = useState<'otp' | 'email'>('otp');
+  const [authMethod, setAuthMethod] = useState<'otp' | 'email'>('email');
   const [isRegisterMode, setIsRegisterMode] = useState(false);
 
   // Mobile OTP States
@@ -217,7 +217,7 @@ function LoginFormContent() {
     setIsLoading(true);
 
     try {
-      const endpoint = isRegisterMode ? '/api/auth/register' : '/api/auth/login';
+      const endpoint = isRegisterMode ? '/api/auth/signup' : '/api/auth/login';
       const bodyPayload = isRegisterMode ? { name: name || 'Investor', email, password } : { email, password };
 
       const res = await fetch(endpoint, {
@@ -375,7 +375,8 @@ function LoginFormContent() {
               </div>
 
               {/* Method Switcher Tabs */}
-              <div className="grid grid-cols-2 gap-2 p-1 rounded-lg bg-[#F8F8F3] border-2 border-[#171717]">
+              <div className={`grid ${process.env.NODE_ENV === 'production' ? 'grid-cols-1' : 'grid-cols-2'} gap-2 p-1 rounded-lg bg-[#F8F8F3] border-2 border-[#171717]`}>
+                {process.env.NODE_ENV !== 'production' && (
                 <button
                   type="button"
                   onClick={() => {
@@ -390,6 +391,7 @@ function LoginFormContent() {
                 >
                   📱 MOBILE OTP
                 </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {

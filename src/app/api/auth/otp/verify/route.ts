@@ -3,6 +3,9 @@ import { findUserByPhone, verifyOtpCode, createOAuthOrMobileUser } from '@/lib/d
 import { signSessionToken, COOKIE_NAME } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'SMS sign-in is not configured. Please use email and password.' }, { status: 503 });
+  }
   try {
     const body = await req.json();
     const { phone, code } = body;
@@ -67,7 +70,7 @@ export async function POST(req: NextRequest) {
       name: COOKIE_NAME,
       value: token,
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: false,
       sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 24 * 7, // 7 days
