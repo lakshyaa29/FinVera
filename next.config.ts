@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  distDir: process.env.FINVERA_DIST_DIR || '.next-review3',
+  distDir: process.env.FINVERA_DIST_DIR || '.next',
   // Ensure serverless packages like pg or bcryptjs are bundled appropriately
   serverExternalPackages: ['pg', 'bcryptjs'],
 };

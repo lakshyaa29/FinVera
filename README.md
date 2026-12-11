@@ -16,7 +16,7 @@ Use the existing Node.js installation and dependencies. If installing on another
 npm run dev -- --port 3013
 ```
 
-Open http://localhost:3013. The Windows demonstration uses Webpack and a fresh `.next-review3` output folder because the original ZIP contains build caches from another machine. `FINVERA_DIST_DIR` can override the output folder. The default data store is `.data/finvera_db.json`; `FINVERA_DATA_DIR` can select an isolated demonstration folder.
+Open http://localhost:3013. The deployment copy uses Webpack and Next.js's standard `.next` output folder. `FINVERA_DIST_DIR` can select an isolated output folder such as `.next-review3`. The original extracted PBL 3 copy keeps its separate local build folder. The default data store is `.data/finvera_db.json`; `FINVERA_DATA_DIR` can select an isolated demonstration folder.
 
 ## Check the project
 
