@@ -35,12 +35,12 @@ const LEVEL_THEMES: Record<
     accentBg: string;
   }
 > = {
-  1: { icon: Wallet, accentBg: 'bg-[#70E000]' },
-  2: { icon: ShieldCheck, accentBg: 'bg-[#6C8CFF]' },
-  3: { icon: Layers, accentBg: 'bg-[#B99CFF]' },
-  4: { icon: CreditCard, accentBg: 'bg-[#FFD84D]' },
-  5: { icon: TrendingUp, accentBg: 'bg-[#A8F0D0]' },
-  6: { icon: Award, accentBg: 'bg-[#FF6B6B]' },
+  1: { icon: Wallet, accentBg: 'bg-[var(--lime)]' },
+  2: { icon: ShieldCheck, accentBg: 'bg-[var(--blue)]' },
+  3: { icon: Layers, accentBg: 'bg-[var(--lavender)]' },
+  4: { icon: CreditCard, accentBg: 'bg-[var(--yellow)]' },
+  5: { icon: TrendingUp, accentBg: 'bg-[var(--mint)]' },
+  6: { icon: Award, accentBg: 'bg-[var(--coral)]' },
 };
 
 export function RoadmapLevelNode({
@@ -63,51 +63,51 @@ export function RoadmapLevelNode({
 
   return (
     <div
-      className={`rounded-xl border-3 border-[#171717] transition-all bg-[#FFFFFF] overflow-hidden ${
+      className={`rounded-xl border-3 border-[var(--border)] transition-all bg-[var(--surface)] overflow-hidden ${
         isCurrentActive
-          ? 'shadow-[6px_6px_0px_#171717] ring-4 ring-[#70E000]/40'
+          ? 'shadow-[6px_6px_0px_rgba(35,61,51,0.14)] ring-4 ring-[var(--lime)]/40'
           : unlockState.isUnlocked
-          ? 'shadow-[4px_4px_0px_#171717]'
-          : 'opacity-70 bg-[#F8F8F3] shadow-[2px_2px_0px_#171717]'
+          ? 'shadow-[4px_4px_0px_rgba(35,61,51,0.14)]'
+          : 'opacity-70 bg-[var(--bg)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
       }`}
     >
       {/* Top Banner Header */}
-      <div className="p-5 sm:p-6 border-b-2 border-[#171717] bg-[#FAFAF7]">
+      <div className="p-5 sm:p-6 border-b-2 border-[var(--border)] bg-[var(--surface-raised)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             {/* Level Icon Node */}
             <div
-              className={`w-12 h-12 rounded-lg border-2 border-[#171717] flex items-center justify-center shadow-[3px_3px_0px_#171717] shrink-0 ${
-                unlockState.isUnlocked ? theme.accentBg : 'bg-[#E5E5DE] text-[#6B6B6B]'
+              className={`w-12 h-12 rounded-lg border-2 border-[var(--border)] flex items-center justify-center shadow-[3px_3px_0px_rgba(35,61,51,0.14)] shrink-0 ${
+                unlockState.isUnlocked ? theme.accentBg : 'bg-[var(--muted-light)] text-[var(--muted)]'
               }`}
             >
-              <LevelIcon className="w-6 h-6 stroke-[2.5] text-[#171717]" />
+              <LevelIcon className="w-6 h-6 stroke-[2.5] text-[var(--ink)]" />
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="nb-tag bg-[#FFFFFF] text-[#171717]">
+                <span className="nb-tag bg-[var(--surface)] text-[var(--ink)]">
                   {badge}
                 </span>
 
                 {isComplete && (
-                  <span className="nb-tag bg-[#70E000] text-[#171717]">
+                  <span className="nb-tag bg-[var(--lime)] text-[var(--ink)]">
                     ✓ COMPLETED
                   </span>
                 )}
                 {isCurrentActive && (
-                  <span className="nb-tag bg-[#FFD84D] text-[#171717]">
+                  <span className="nb-tag bg-[var(--yellow)] text-[var(--ink)]">
                     ● ACTIVE
                   </span>
                 )}
                 {!unlockState.isUnlocked && (
-                  <span className="nb-tag bg-[#E5E5DE] text-[#6B6B6B]">
-                    <Lock className="w-3 h-3 text-[#171717]" /> LOCKED
+                  <span className="nb-tag bg-[var(--muted-light)] text-[var(--muted)]">
+                    <Lock className="w-3 h-3 text-[var(--ink)]" /> LOCKED
                   </span>
                 )}
               </div>
 
-              <h3 className="font-display font-black text-xl sm:text-2xl text-[#171717] mt-1 tracking-tight">
+              <h3 className="font-display font-black text-xl sm:text-2xl text-[var(--ink)] mt-1 tracking-tight">
                 {levelTitle.toUpperCase()}
               </h3>
             </div>
@@ -115,14 +115,14 @@ export function RoadmapLevelNode({
 
           {/* Status Text & Progress Bar */}
           <div className="sm:text-right min-w-[180px]">
-            <div className="text-xs font-mono font-bold text-[#171717] mb-1.5 flex sm:justify-end items-center gap-1">
+            <div className="text-xs font-mono font-bold text-[var(--ink)] mb-1.5 flex sm:justify-end items-center gap-1">
               {!unlockState.isUnlocked ? (
-                <span className="text-[#FF6B6B] flex items-center gap-1">
+                <span className="text-[var(--negative)] flex items-center gap-1">
                   <Lock className="w-3.5 h-3.5" />
                   {unlockState.statusText}
                 </span>
               ) : isComplete ? (
-                <span className="text-[#171717] bg-[#70E000] px-2 py-0.5 rounded border border-[#171717]">
+                <span className="text-[var(--ink)] bg-[var(--lime)] px-2 py-0.5 rounded border border-[var(--border)]">
                   100% COMPLETE
                 </span>
               ) : (
@@ -133,16 +133,16 @@ export function RoadmapLevelNode({
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full sm:w-44 h-3 bg-[#E5E5DE] border-2 border-[#171717] rounded-full overflow-hidden">
+            <div className="w-full sm:w-44 h-3 bg-[var(--muted-light)] border-2 border-[var(--border)] rounded-full overflow-hidden">
               <div
                 style={{ width: `${unlockState.progressPercent}%` }}
-                className="h-full bg-[#171717] transition-all duration-300"
+                className="h-full bg-[var(--ink)] transition-all duration-300"
               />
             </div>
           </div>
         </div>
 
-        <p className="text-xs text-[#6B6B6B] font-medium mt-2.5 leading-relaxed">{description}</p>
+        <p className="text-xs text-[var(--muted)] font-medium mt-2.5 leading-relaxed">{description}</p>
       </div>
 
       {/* Lessons List inside this Level */}
@@ -154,20 +154,20 @@ export function RoadmapLevelNode({
           return (
             <div
               key={lesson.id}
-              className={`p-3 sm:p-3.5 rounded-lg border-2 border-[#171717] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
+              className={`p-3 sm:p-3.5 rounded-lg border-2 border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
                 canAccessLesson
-                  ? 'bg-[#FFFFFF] hover:bg-[#FAFAF7] shadow-[2px_2px_0px_#171717]'
-                  : 'bg-[#F8F8F3] opacity-60 cursor-not-allowed'
+                  ? 'bg-[var(--surface)] hover:bg-[var(--surface-raised)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
+                  : 'bg-[var(--bg)] opacity-60 cursor-not-allowed'
               }`}
             >
               <div className="flex items-start gap-3">
                 <div
-                  className={`w-7 h-7 rounded-md border-2 border-[#171717] flex items-center justify-center font-display font-black text-xs shrink-0 mt-0.5 ${
+                  className={`w-7 h-7 rounded-md border-2 border-[var(--border)] flex items-center justify-center font-display font-black text-xs shrink-0 mt-0.5 ${
                     isLessonDone
-                      ? 'bg-[#70E000] text-[#171717]'
+                      ? 'bg-[var(--lime)] text-[var(--ink)]'
                       : canAccessLesson
-                      ? 'bg-[#FFD84D] text-[#171717]'
-                      : 'bg-[#E5E5DE] text-[#6B6B6B]'
+                      ? 'bg-[var(--yellow)] text-[var(--ink)]'
+                      : 'bg-[var(--muted-light)] text-[var(--muted)]'
                   }`}
                 >
                   {isLessonDone ? '✓' : idx + 1}
@@ -178,19 +178,19 @@ export function RoadmapLevelNode({
                     <h4
                       className={`font-display font-bold text-sm tracking-tight ${
                         isLessonDone
-                          ? 'text-[#6B6B6B] line-through'
-                          : 'text-[#171717]'
+                          ? 'text-[var(--muted)] line-through'
+                          : 'text-[var(--ink)]'
                       }`}
                     >
                       {lesson.title}
                     </h4>
                     {lesson.interactiveType !== 'quiz-only' && (
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#B99CFF] text-[#171717] border border-[#171717]">
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[var(--lavender)] text-[var(--ink)] border border-[var(--border)]">
                         Interactive
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#6B6B6B] mt-0.5 line-clamp-1">
+                  <p className="text-xs text-[var(--muted)] mt-0.5 line-clamp-1">
                     {lesson.shortDescription}
                   </p>
                 </div>
@@ -198,13 +198,13 @@ export function RoadmapLevelNode({
 
               {/* Lesson Meta + CTA Button */}
               <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-10 sm:pl-0">
-                <div className="flex items-center gap-3 text-xs font-mono font-bold text-[#171717]">
-                  <span className="flex items-center gap-1 text-[#6B6B6B]">
+                <div className="flex items-center gap-3 text-xs font-mono font-bold text-[var(--ink)]">
+                  <span className="flex items-center gap-1 text-[var(--muted)]">
                     <Clock className="w-3.5 h-3.5" />
                     {lesson.estimatedMinutes}m
                   </span>
-                  <span className="flex items-center gap-1 bg-[#70E000] px-1.5 py-0.5 rounded border border-[#171717]">
-                    <Zap className="w-3 h-3 fill-[#171717]" />
+                  <span className="flex items-center gap-1 bg-[var(--lime)] px-1.5 py-0.5 rounded border border-[var(--border)]">
+                    <Zap className="w-3 h-3 fill-[var(--ink)]" />
                     +{lesson.xpReward} XP
                   </span>
                 </div>
@@ -222,8 +222,8 @@ export function RoadmapLevelNode({
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </Link>
                 ) : (
-                  <div className="flex items-center gap-1.5 text-xs text-[#6B6B6B] font-bold px-3 py-1 rounded bg-[#E5E5DE] border border-[#171717]">
-                    <Lock className="w-3 h-3 text-[#171717]" />
+                  <div className="flex items-center gap-1.5 text-xs text-[var(--muted)] font-bold px-3 py-1 rounded bg-[var(--muted-light)] border border-[var(--border)]">
+                    <Lock className="w-3 h-3 text-[var(--ink)]" />
                     <span>Locked</span>
                   </div>
                 )}

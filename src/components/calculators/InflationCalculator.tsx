@@ -27,20 +27,20 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
   }, [currentAmount, inflationRate, years]);
 
   return (
-    <div className="bg-[#FFFFFF] border-3 border-[#171717] rounded-xl p-6 sm:p-7 shadow-[5px_5px_0px_#171717]">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-[#171717]">
+    <div className="bg-[var(--surface)] border-3 border-[var(--border)] rounded-xl p-6 sm:p-7 shadow-[5px_5px_0px_rgba(35,61,51,0.14)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 bg-[#FF5C35] border-2 border-[#171717] rounded-full inline-block" />
-            <h3 className="text-xl sm:text-2xl font-black font-space-grotesk text-[#171717] tracking-tight">
+            <span className="w-3 h-3 bg-[var(--primary)] border-2 border-[var(--border)] rounded-full inline-block" />
+            <h3 className="text-xl sm:text-2xl font-black font-space-grotesk text-[var(--ink)] tracking-tight">
               Inflation & Purchasing Power Calculator
             </h3>
           </div>
-          <p className="text-xs sm:text-sm font-medium text-[#171717]/75 mt-1">
+          <p className="text-xs sm:text-sm font-medium text-[var(--ink)]/75 mt-1">
             Discover why uninvested cash silently loses value over the years.
           </p>
         </div>
-        <span className="text-xs px-3 py-1 rounded bg-[#FF5C35] text-[#FFFFFF] border-2 border-[#171717] font-black uppercase tracking-wider shadow-[2px_2px_0px_#171717] shrink-0 self-start sm:self-auto">
+        <span className="text-xs px-3 py-1 rounded bg-[var(--primary)] text-[var(--surface)] border-2 border-[var(--border)] font-black uppercase tracking-wider shadow-[2px_2px_0px_rgba(35,61,51,0.14)] shrink-0 self-start sm:self-auto">
           The Silent Tax
         </span>
       </div>
@@ -49,10 +49,10 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
         {/* Controls */}
         <div className="lg:col-span-6 space-y-4">
           {/* Current Cost / Amount */}
-          <div className="space-y-2.5 bg-[#FAFAF7] p-4 rounded-xl border-2 border-[#171717] shadow-[2px_2px_0px_#171717]">
+          <div className="space-y-2.5 bg-[var(--surface-raised)] p-4 rounded-xl border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
             <div className="flex justify-between items-center text-xs">
-              <label className="font-black uppercase tracking-wider text-[#171717]">Current Cost / Living Expense</label>
-              <div className="flex items-center gap-1 font-mono font-black text-[#171717] text-sm">
+              <label className="font-black uppercase tracking-wider text-[var(--ink)]">Current Cost / Living Expense</label>
+              <div className="flex items-center gap-1 font-mono font-black text-[var(--ink)] text-sm">
                 <span>₹</span>
                 <input
                   type="number"
@@ -61,7 +61,7 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
                   step="5000"
                   value={currentAmount}
                   onChange={(e) => setCurrentAmount(Math.max(1000, Number(e.target.value)))}
-                  className="w-32 bg-[#FFFFFF] border-2 border-[#171717] px-2.5 py-1 rounded-lg text-right text-[#171717] font-bold font-mono focus:outline-none focus:bg-[#FFF9D2] shadow-[1px_1px_0px_#171717]"
+                  className="w-32 bg-[var(--surface)] border-2 border-[var(--border)] px-2.5 py-1 rounded-lg text-right text-[var(--ink)] font-bold font-mono focus:outline-none focus:bg-[var(--tone-f1ecdd)] shadow-[1px_1px_0px_rgba(35,61,51,0.14)]"
                 />
               </div>
             </div>
@@ -72,9 +72,9 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
               step="5000"
               value={currentAmount}
               onChange={(e) => setCurrentAmount(Number(e.target.value))}
-              className="w-full accent-[#FF5C35] cursor-pointer"
+              className="w-full accent-[var(--primary)] cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] text-[#171717]/60 font-bold font-mono">
+            <div className="flex justify-between text-[11px] text-[var(--ink)]/60 font-bold font-mono">
               <span>₹10,000</span>
               <span>₹5 Lakhs</span>
               <span>₹10 Lakhs</span>
@@ -82,10 +82,10 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
           </div>
 
           {/* Inflation Rate */}
-          <div className="space-y-2.5 bg-[#FAFAF7] p-4 rounded-xl border-2 border-[#171717] shadow-[2px_2px_0px_#171717]">
+          <div className="space-y-2.5 bg-[var(--surface-raised)] p-4 rounded-xl border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
             <div className="flex justify-between items-center text-xs">
-              <label className="font-black uppercase tracking-wider text-[#171717]">Annual Inflation Rate</label>
-              <span className="font-mono font-black text-[#171717] text-sm px-2 py-0.5 bg-[#FF5C35]/20 border border-[#171717] rounded">
+              <label className="font-black uppercase tracking-wider text-[var(--ink)]">Annual Inflation Rate</label>
+              <span className="font-mono font-black text-[var(--ink)] text-sm px-2 py-0.5 bg-[var(--primary)]/20 border border-[var(--border)] rounded">
                 {inflationRate}%
               </span>
             </div>
@@ -96,9 +96,9 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
               step="0.5"
               value={inflationRate}
               onChange={(e) => setInflationRate(Number(e.target.value))}
-              className="w-full accent-[#FF5C35] cursor-pointer"
+              className="w-full accent-[var(--primary)] cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] text-[#171717]/60 font-bold font-mono">
+            <div className="flex justify-between text-[11px] text-[var(--ink)]/60 font-bold font-mono">
               <span>3% (Low)</span>
               <span>6% (India Avg)</span>
               <span>10% (Lifestyle)</span>
@@ -106,10 +106,10 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
           </div>
 
           {/* Time in Years */}
-          <div className="space-y-2.5 bg-[#FAFAF7] p-4 rounded-xl border-2 border-[#171717] shadow-[2px_2px_0px_#171717]">
+          <div className="space-y-2.5 bg-[var(--surface-raised)] p-4 rounded-xl border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
             <div className="flex justify-between items-center text-xs">
-              <label className="font-black uppercase tracking-wider text-[#171717]">Time Horizon</label>
-              <span className="font-mono font-black text-[#171717] text-sm px-2 py-0.5 bg-[#70E000] border border-[#171717] rounded">
+              <label className="font-black uppercase tracking-wider text-[var(--ink)]">Time Horizon</label>
+              <span className="font-mono font-black text-[var(--ink)] text-sm px-2 py-0.5 bg-[var(--lime)] border border-[var(--border)] rounded">
                 {years} Years
               </span>
             </div>
@@ -120,9 +120,9 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
               step="1"
               value={years}
               onChange={(e) => setYears(Number(e.target.value))}
-              className="w-full accent-[#70E000] cursor-pointer"
+              className="w-full accent-[var(--positive)] cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] text-[#171717]/60 font-bold font-mono">
+            <div className="flex justify-between text-[11px] text-[var(--ink)]/60 font-bold font-mono">
               <span>1 yr</span>
               <span>15 yrs</span>
               <span>35 yrs</span>
@@ -132,37 +132,37 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
 
         {/* Results */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="p-6 rounded-xl bg-[#FFF9D2] border-3 border-[#171717] shadow-[4px_4px_0px_#171717]">
-            <p className="text-xs font-black text-[#FF5C35] uppercase tracking-wider mb-1 font-mono">
+          <div className="p-6 rounded-xl bg-[var(--tone-f1ecdd)] border-3 border-[var(--border)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)]">
+            <p className="text-xs font-black text-[var(--primary)] uppercase tracking-wider mb-1 font-mono">
               ● Estimated Future Cost
             </p>
-            <div className="text-3xl sm:text-4xl font-black text-[#171717] tracking-tight font-space-grotesk">
+            <div className="text-3xl sm:text-4xl font-black text-[var(--ink)] tracking-tight font-space-grotesk">
               {formatINR(result.futureCost)}
             </div>
-            <p className="text-xs font-medium text-[#171717] mt-2 leading-relaxed">
+            <p className="text-xs font-medium text-[var(--ink)] mt-2 leading-relaxed">
               What costs <span className="font-black underline">{formatINR(currentAmount)}</span> today
               will require approximately{' '}
-              <span className="font-black text-[#FF5C35]">{formatINR(result.futureCost)}</span> in{' '}
+              <span className="font-black text-[var(--primary)]">{formatINR(result.futureCost)}</span> in{' '}
               {years} years at {inflationRate}% annual inflation.
             </p>
 
             {/* Purchasing Power Loss Meter */}
-            <div className="mt-5 pt-4 border-t-2 border-[#171717]">
+            <div className="mt-5 pt-4 border-t-2 border-[var(--border)]">
               <div className="flex justify-between text-xs mb-1.5 font-black">
-                <span className="text-[#171717] uppercase tracking-wider">Purchasing Power Lost</span>
-                <span className="text-[#FF5C35] font-mono font-black">
+                <span className="text-[var(--ink)] uppercase tracking-wider">Purchasing Power Lost</span>
+                <span className="text-[var(--primary)] font-mono font-black">
                   -{result.purchasingPowerLossPercent}%
                 </span>
               </div>
-              <div className="w-full h-4 bg-[#FFFFFF] border-2 border-[#171717] rounded-full overflow-hidden p-0.5">
+              <div className="w-full h-4 bg-[var(--surface)] border-2 border-[var(--border)] rounded-full overflow-hidden p-0.5">
                 <div
                   style={{ width: `${result.purchasingPowerLossPercent}%` }}
-                  className="h-full bg-[#FF5C35] rounded-full transition-all duration-500"
+                  className="h-full bg-[var(--primary)] rounded-full transition-all duration-500"
                 />
               </div>
-              <p className="text-xs font-bold text-[#171717]/80 mt-2">
+              <p className="text-xs font-bold text-[var(--ink)]/80 mt-2">
                 Uninvested cash of {formatINR(currentAmount)} will buy only{' '}
-                <span className="font-black text-[#171717] bg-[#FFD84D] px-1 py-0.5 rounded border border-[#171717] font-mono">
+                <span className="font-black text-[var(--ink)] bg-[var(--yellow)] px-1 py-0.5 rounded border border-[var(--border)] font-mono">
                   {formatINR(result.equivalentTodayPower)}
                 </span>{' '}
                 worth of goods in {years} years.
@@ -170,10 +170,10 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#FFFFFF] border-2 border-[#171717] text-xs text-[#171717] flex items-start gap-2.5 shadow-[2px_2px_0px_#171717]">
-            <Info className="w-4 h-4 text-[#FF5C35] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--border)] text-xs text-[var(--ink)] flex items-start gap-2.5 shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
+            <Info className="w-4 h-4 text-[var(--primary)] shrink-0 mt-0.5" />
             <div className="font-medium leading-relaxed">
-              <span className="font-black text-[#171717]">The Inflation Defense: </span>
+              <span className="font-black text-[var(--ink)]">The Inflation Defense: </span>
               To protect your family&apos;s purchasing power, long-term savings must compound faster than
               inflation through diversified equities, index funds, and productive assets.
             </div>
@@ -181,8 +181,8 @@ export function InflationCalculator({ initialValues }: InflationCalculatorProps)
         </div>
       </div>
 
-      <div className="mt-6 pt-4 border-t-2 border-[#171717] text-[11px] font-bold text-[#171717]/60 flex items-center gap-2">
-        <HelpCircle className="w-4 h-4 shrink-0 text-[#171717]" />
+      <div className="mt-6 pt-4 border-t-2 border-[var(--border)] text-[11px] font-bold text-[var(--ink)]/60 flex items-center gap-2">
+        <HelpCircle className="w-4 h-4 shrink-0 text-[var(--ink)]" />
         <span>
           Educational estimate only. Actual inflation rates vary by consumer category.
         </span>

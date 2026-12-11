@@ -104,16 +104,16 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
   };
 
   return (
-    <div onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#171717]/40 backdrop-blur-xs animate-in fade-in duration-100">
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Search FinVera" className="w-full max-w-2xl bg-[#FFFFFF] border-2 border-[#171717] rounded-xl shadow-[4px_4px_0px_#171717] overflow-hidden flex flex-col max-h-[75dvh]">
+    <div onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[var(--scrim)]/40 backdrop-blur-xs animate-in fade-in duration-100">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Search FinVera" className="w-full max-w-2xl bg-[var(--surface)] border-2 border-[var(--border)] rounded-xl shadow-[4px_4px_0px_rgba(35,61,51,0.14)] overflow-hidden flex flex-col max-h-[75dvh]">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b-2 border-[#171717] gap-3 bg-[#FAFAF7]">
-          <Search className="w-5 h-5 text-[#171717] stroke-[2.5] shrink-0" />
+        <div className="flex items-center px-4 py-3.5 border-b-2 border-[var(--border)] gap-3 bg-[var(--surface-raised)]">
+          <Search className="w-5 h-5 text-[var(--ink)] stroke-[2.5] shrink-0" />
           <input
             type="text"
             aria-label="Search lessons, calculators, glossary, or missions"
             placeholder="Search lessons, calculators, glossary, or missions..."
-            className="w-full bg-transparent text-[#171717] placeholder-[#6B6B6B] text-sm font-display font-bold focus:outline-none"
+            className="w-full bg-transparent text-[var(--ink)] placeholder-[var(--muted)] text-sm font-display font-bold focus:outline-none"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -121,29 +121,29 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
             <button
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="text-[#171717] hover:bg-[#E5E5DE] p-1 rounded border border-[#171717]"
+              className="text-[var(--ink)] hover:bg-[var(--muted-light)] p-1 rounded border border-[var(--border)]"
             >
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-bold text-[#171717] bg-[#FFD84D] border border-[#171717] rounded">
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-bold text-[var(--ink)] bg-[var(--yellow)] border border-[var(--border)] rounded">
             ESC
           </kbd>
-          <button onClick={onClose} aria-label="Close search" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-lg hover:bg-[#E5E5DE] cursor-pointer"><X size={20} /></button>
+          <button onClick={onClose} aria-label="Close search" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-lg hover:bg-[var(--muted-light)] cursor-pointer"><X size={20} /></button>
         </div>
 
         {/* Results List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {!q ? (
-            <div className="text-center py-8 text-[#6B6B6B] text-sm">
-              <p className="font-display font-extrabold text-base text-[#171717] mb-1">Quick Search</p>
-              <p className="text-xs text-[#6B6B6B]">Select a financial concept to jump directly:</p>
+            <div className="text-center py-8 text-[var(--muted)] text-sm">
+              <p className="font-display font-extrabold text-base text-[var(--ink)] mb-1">Quick Search</p>
+              <p className="text-xs text-[var(--muted)]">Select a financial concept to jump directly:</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {['SIP', 'Inflation', 'Needs vs Wants', 'Credit Score', 'Emergency Fund', 'EMI'].map((tag) => (
                   <button
                     key={tag}
                     onClick={() => setQuery(tag)}
-                    className="nb-tag bg-[#FFFFFF] hover:bg-[#70E000] text-[#171717] transition-all cursor-pointer"
+                    className="nb-tag bg-[var(--surface)] hover:bg-[var(--lime)] text-[var(--ink)] transition-all cursor-pointer"
                   >
                     {tag}
                   </button>
@@ -151,16 +151,16 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
               </div>
             </div>
           ) : totalResults === 0 ? (
-            <div className="text-center py-10 text-[#6B6B6B] text-sm">
-              <p className="font-display font-extrabold text-[#171717]">No results found for &quot;{query}&quot;</p>
-              <p className="text-xs text-[#6B6B6B] mt-1">Try another financial topic or calculator name.</p>
+            <div className="text-center py-10 text-[var(--muted)] text-sm">
+              <p className="font-display font-extrabold text-[var(--ink)]">No results found for &quot;{query}&quot;</p>
+              <p className="text-xs text-[var(--muted)] mt-1">Try another financial topic or calculator name.</p>
             </div>
           ) : (
             <>
               {/* Calculators */}
               {matchingCalcs.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[#171717] uppercase tracking-wider mb-2">
+                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[var(--ink)] uppercase tracking-wider mb-2">
                     <Calculator className="w-3.5 h-3.5 stroke-[2.5]" />
                     <span>Calculators</span>
                   </div>
@@ -169,15 +169,15 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                       <button
                         key={calc.id}
                         onClick={() => navigateTo(`/calculators?type=${calc.id}`)}
-                        className="w-full text-left p-3 rounded-lg border-2 border-[#171717] bg-[#FFFFFF] hover:bg-[#70E000] hover:shadow-[3px_3px_0px_#171717] transition-all flex items-center justify-between group cursor-pointer"
+                        className="w-full text-left p-3 rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--lime)] hover:shadow-[3px_3px_0px_rgba(35,61,51,0.14)] transition-all flex items-center justify-between group cursor-pointer"
                       >
                         <div>
-                          <p className="text-sm font-display font-extrabold text-[#171717]">
+                          <p className="text-sm font-display font-extrabold text-[var(--ink)]">
                             {calc.title}
                           </p>
-                          <p className="text-xs text-[#6B6B6B] group-hover:text-[#171717]">{calc.desc}</p>
+                          <p className="text-xs text-[var(--muted)] group-hover:text-[var(--ink)]">{calc.desc}</p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#171717] shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[var(--ink)] shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -187,7 +187,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
               {/* Lessons */}
               {matchingLessons.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[#171717] uppercase tracking-wider mb-2">
+                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[var(--ink)] uppercase tracking-wider mb-2">
                     <Compass className="w-3.5 h-3.5 stroke-[2.5]" />
                     <span>Interactive Lessons</span>
                   </div>
@@ -196,22 +196,22 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                       <button
                         key={lesson.id}
                         onClick={() => navigateTo(`/learn/${lesson.id}`)}
-                        className="w-full text-left p-3 rounded-lg border-2 border-[#171717] bg-[#FFFFFF] hover:bg-[#6C8CFF] hover:shadow-[3px_3px_0px_#171717] transition-all flex items-center justify-between group cursor-pointer"
+                        className="w-full text-left p-3 rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--blue)] hover:shadow-[3px_3px_0px_rgba(35,61,51,0.14)] transition-all flex items-center justify-between group cursor-pointer"
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono font-black text-[#171717] bg-[#FFD84D] px-1.5 py-0.2 rounded border border-[#171717]">
+                            <span className="text-[10px] font-mono font-black text-[var(--ink)] bg-[var(--yellow)] px-1.5 py-0.2 rounded border border-[var(--border)]">
                               L{lesson.level}
                             </span>
-                            <p className="text-sm font-display font-extrabold text-[#171717]">
+                            <p className="text-sm font-display font-extrabold text-[var(--ink)]">
                               {lesson.title}
                             </p>
                           </div>
-                          <p className="text-xs text-[#6B6B6B] group-hover:text-[#171717] mt-0.5 line-clamp-1">
+                          <p className="text-xs text-[var(--muted)] group-hover:text-[var(--ink)] mt-0.5 line-clamp-1">
                             {lesson.shortDescription}
                           </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#171717] shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[var(--ink)] shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -221,7 +221,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
               {/* Glossary */}
               {matchingGlossary.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[#171717] uppercase tracking-wider mb-2">
+                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[var(--ink)] uppercase tracking-wider mb-2">
                     <BookMarked className="w-3.5 h-3.5 stroke-[2.5]" />
                     <span>Glossary Terms</span>
                   </div>
@@ -230,22 +230,22 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                       <button
                         key={g.id}
                         onClick={() => navigateTo(`/glossary?term=${g.id}`)}
-                        className="w-full text-left p-3 rounded-lg border-2 border-[#171717] bg-[#FFFFFF] hover:bg-[#FFD84D] hover:shadow-[3px_3px_0px_#171717] transition-all flex items-center justify-between group cursor-pointer"
+                        className="w-full text-left p-3 rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--yellow)] hover:shadow-[3px_3px_0px_rgba(35,61,51,0.14)] transition-all flex items-center justify-between group cursor-pointer"
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <p className="text-sm font-display font-extrabold text-[#171717]">
+                            <p className="text-sm font-display font-extrabold text-[var(--ink)]">
                               {g.term}
                             </p>
-                            <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#E5E5DE] border border-[#171717] text-[#171717]">
+                            <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[var(--muted-light)] border border-[var(--border)] text-[var(--ink)]">
                               {g.category}
                             </span>
                           </div>
-                          <p className="text-xs text-[#6B6B6B] group-hover:text-[#171717] line-clamp-1 mt-0.5">
+                          <p className="text-xs text-[var(--muted)] group-hover:text-[var(--ink)] line-clamp-1 mt-0.5">
                             {g.definition}
                           </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#171717] shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[var(--ink)] shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -255,7 +255,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
               {/* Missions */}
               {matchingMissions.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[#171717] uppercase tracking-wider mb-2">
+                  <div className="flex items-center gap-1.5 text-xs font-display font-extrabold text-[var(--ink)] uppercase tracking-wider mb-2">
                     <Target className="w-3.5 h-3.5 stroke-[2.5]" />
                     <span>Money Missions</span>
                   </div>
@@ -264,17 +264,17 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                       <button
                         key={m.id}
                         onClick={() => navigateTo('/practice/missions')}
-                        className="w-full text-left p-3 rounded-lg border-2 border-[#171717] bg-[#FFFFFF] hover:bg-[#B99CFF] hover:shadow-[3px_3px_0px_#171717] transition-all flex items-center justify-between group cursor-pointer"
+                        className="w-full text-left p-3 rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--lavender)] hover:shadow-[3px_3px_0px_rgba(35,61,51,0.14)] transition-all flex items-center justify-between group cursor-pointer"
                       >
                         <div>
-                          <p className="text-sm font-display font-extrabold text-[#171717]">
+                          <p className="text-sm font-display font-extrabold text-[var(--ink)]">
                             {m.title}
                           </p>
-                          <p className="text-xs text-[#6B6B6B] group-hover:text-[#171717] line-clamp-1">
+                          <p className="text-xs text-[var(--muted)] group-hover:text-[var(--ink)] line-clamp-1">
                             {m.prompt}
                           </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#171717] shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[var(--ink)] shrink-0" />
                       </button>
                     ))}
                   </div>

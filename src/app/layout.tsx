@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import { UserStateProvider } from '../context/UserStateContext';
+import { AITutorProvider } from '../context/AITutorContext';
+import { AIChatPanel } from '../components/ai/AIChatPanel';
+import { AITutorButton } from '../components/ai/AITutorButton';
+import { ThemeProvider } from '../components/theme/ThemeProvider';
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -27,9 +31,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#F8F8F3] text-[#171717] font-sans selection:bg-[#70E000] selection:text-[#171717]">
-        <UserStateProvider>{children}</UserStateProvider>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}>
+      <head><script dangerouslySetInnerHTML={{ __html: `(function(){var t='system';try{t=localStorage.getItem('finvera-theme')||'system'}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'})()` }} /></head>
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans selection:bg-[var(--lime)] selection:text-[var(--ink)]">
+        <ThemeProvider><UserStateProvider>
+          <AITutorProvider>
+            {children}
+            {/* Global AI tutor — floats on every page */}
+            <AITutorButton />
+            <AIChatPanel />
+          </AITutorProvider>
+        </UserStateProvider></ThemeProvider>
       </body>
     </html>
   );

@@ -12,7 +12,7 @@ interface TradeModalProps {
   virtualCash: number;
   existingHolding?: PortfolioHolding;
   onClose: () => void;
-  onExecute: (units: number) => void;
+  onExecute: (units: number) => Promise<{ success: boolean; message: string }>;
 }
 
 export function TradeModal({
@@ -25,6 +25,8 @@ export function TradeModal({
   onExecute,
 }: TradeModalProps) {
   const [units, setUnits] = useState<number>(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   if (!isOpen || !asset) return null;
 
@@ -34,54 +36,62 @@ export function TradeModal({
 
   const isBuy = mode === 'BUY';
   const isValid =
-    isBuy ? units > 0 && totalCost <= virtualCash : units > 0 && units <= maxCanSell;
+    Number.isSafeInteger(units) && units > 0 && (isBuy ? totalCost <= virtualCash : units <= maxCanSell);
 
-  const handleConfirm = () => {
-    if (!isValid) return;
-    onExecute(units);
-    onClose();
+  const handleConfirm = async () => {
+    if (!isValid || isSubmitting) return;
+    setError('');
+    setIsSubmitting(true);
+    try {
+      const result = await onExecute(units);
+      if (result.success) onClose();
+      else setError(result.message);
+    } catch { setError('The order could not be confirmed. Check your portfolio before retrying.'); }
+    finally { setIsSubmitting(false); }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#171717]/60 backdrop-blur-xs animate-in fade-in duration-100">
-      <div className="w-full max-w-md bg-[#FFFFFF] border-3 border-[#171717] rounded-xl p-6 shadow-[8px_8px_0px_#171717] relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--scrim)]/60 backdrop-blur-xs animate-in fade-in duration-100">
+      <div className="w-full max-w-md bg-[var(--surface)] border-3 border-[var(--border)] rounded-xl p-6 shadow-[8px_8px_0px_rgba(35,61,51,0.14)] relative">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b-2 border-[#171717] mb-5">
+        <div className="flex items-center justify-between pb-4 border-b-2 border-[var(--border)] mb-5">
           <div className="flex items-center gap-2.5">
             <span
-              className={`font-mono text-xs font-black px-2.5 py-0.5 rounded border-2 border-[#171717] ${
+              className={`font-mono text-xs font-black px-2.5 py-0.5 rounded border-2 border-[var(--border)] ${
                 isBuy
-                  ? 'bg-[#70E000] text-[#171717]'
-                  : 'bg-[#FF6B6B] text-[#171717]'
+                  ? 'bg-[var(--lime)] text-[var(--ink)]'
+                  : 'bg-[var(--coral)] text-[var(--ink)]'
               }`}
             >
               {mode} ORDER
             </span>
-            <span className="font-display font-black text-lg text-[#171717]">{asset.symbol}</span>
+            <span className="font-display font-black text-lg text-[var(--ink)]">{asset.symbol}</span>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1 rounded border-2 border-[#171717] hover:bg-[#E5E5DE] transition-colors cursor-pointer"
+            disabled={isSubmitting}
+            aria-label="Close order"
+            className="p-1 rounded border-2 border-[var(--border)] hover:bg-[var(--muted-light)] transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4 text-[#171717]" />
+            <X className="w-4 h-4 text-[var(--ink)]" />
           </button>
         </div>
 
         {/* Asset Details Card */}
-        <div className="p-4 rounded-lg bg-[#FAFAF7] border-2 border-[#171717] mb-5 shadow-[2px_2px_0px_#171717]">
+        <div className="p-4 rounded-lg bg-[var(--surface-raised)] border-2 border-[var(--border)] mb-5 shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <p className="font-display font-black text-sm text-[#171717]">{asset.name}</p>
-              <p className="text-xs text-[#6B6B6B] font-bold">{asset.category.toUpperCase()}</p>
+              <p className="font-display font-black text-sm text-[var(--ink)]">{asset.name}</p>
+              <p className="text-xs text-[var(--muted)] font-bold">{asset.category.toUpperCase()}</p>
             </div>
             <div className="text-right">
-              <p className="text-base font-mono font-black text-[#171717]">
+              <p className="text-base font-mono font-black text-[var(--ink)]">
                 {formatINR(asset.currentPrice)}
               </p>
               <p
                 className={`font-mono text-xs font-bold ${
-                  asset.changePercent >= 0 ? 'text-[#171717]' : 'text-[#FF6B6B]'
+                  asset.changePercent >= 0 ? 'text-[var(--ink)]' : 'text-[var(--negative)]'
                 }`}
               >
                 {asset.changePercent >= 0 ? '▲ +' : '▼ '}
@@ -91,7 +101,7 @@ export function TradeModal({
           </div>
 
           {existingHolding && (
-            <div className="text-xs text-[#171717] pt-2 border-t border-[#171717]/20 flex justify-between font-bold">
+            <div className="text-xs text-[var(--ink)] pt-2 border-t border-[var(--border)]/20 flex justify-between font-bold">
               <span>Owned Position:</span>
               <span className="font-mono">
                 {existingHolding.units} units (Avg {formatINR(existingHolding.avgBuyPrice)})
@@ -103,14 +113,17 @@ export function TradeModal({
         {/* Units Input & Quick Buttons */}
         <div className="space-y-3 mb-5">
           <div className="space-y-1.5">
-            <div className="flex justify-between items-center text-xs font-display font-bold text-[#171717]">
+            <div className="flex justify-between items-center text-xs font-display font-bold text-[var(--ink)]">
               <label>Number of Units</label>
-              <span className="font-mono text-[11px] text-[#6B6B6B]">
+              <span className="font-mono text-[11px] text-[var(--muted)]">
                 {isBuy ? `Max Buy: ${maxCanBuy} units` : `Max Sell: ${maxCanSell} units`}
               </span>
             </div>
             <input
               type="number"
+              aria-label="Number of units"
+              disabled={isSubmitting}
+              step="1"
               min="1"
               max={isBuy ? maxCanBuy : maxCanSell}
               value={units}
@@ -125,16 +138,18 @@ export function TradeModal({
               <button
                 key={preset}
                 type="button"
+                disabled={isSubmitting}
                 onClick={() => setUnits(preset)}
-                className="flex-1 py-1.5 text-xs font-mono font-bold rounded border-2 border-[#171717] bg-[#FFFFFF] hover:bg-[#FAFAF7] shadow-[2px_2px_0px_#171717] transition-all cursor-pointer"
+                className="flex-1 py-1.5 text-xs font-mono font-bold rounded border-2 border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] transition-all cursor-pointer"
               >
                 +{preset}
               </button>
             ))}
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => setUnits(isBuy ? Math.max(1, maxCanBuy) : Math.max(1, maxCanSell))}
-              className="flex-1 py-1.5 text-xs font-mono font-black rounded border-2 border-[#171717] bg-[#FFD84D] text-[#171717] shadow-[2px_2px_0px_#171717] transition-all cursor-pointer"
+              className="flex-1 py-1.5 text-xs font-mono font-black rounded border-2 border-[var(--border)] bg-[var(--yellow)] text-[var(--ink)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] transition-all cursor-pointer"
             >
               MAX
             </button>
@@ -142,20 +157,20 @@ export function TradeModal({
         </div>
 
         {/* Total Cost & Validation */}
-        <div className="p-3.5 rounded-lg bg-[#FAFAF7] border-2 border-[#171717] mb-5 space-y-1 shadow-[2px_2px_0px_#171717]">
-          <div className="flex justify-between text-xs text-[#171717] font-bold">
+        <div className="p-3.5 rounded-lg bg-[var(--surface-raised)] border-2 border-[var(--border)] mb-5 space-y-1 shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
+          <div className="flex justify-between text-xs text-[var(--ink)] font-bold">
             <span>{isBuy ? 'Total Investment Outflow' : 'Total Proceeds'}</span>
             <span className="text-base font-mono font-black">
               {formatINR(totalCost)}
             </span>
           </div>
-          <div className="flex justify-between text-xs text-[#6B6B6B] font-mono">
+          <div className="flex justify-between text-xs text-[var(--muted)] font-mono">
             <span>Virtual Cash Available</span>
-            <span className="font-bold text-[#171717]">{formatINR(virtualCash)}</span>
+            <span className="font-bold text-[var(--ink)]">{formatINR(virtualCash)}</span>
           </div>
 
           {!isValid && (
-            <div className="pt-2 text-xs text-[#FF6B6B] flex items-center gap-1.5 font-bold">
+            <div className="pt-2 text-xs text-[var(--negative)] flex items-center gap-1.5 font-bold">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {isBuy
@@ -169,20 +184,21 @@ export function TradeModal({
         {/* Submit Button */}
         <button
           onClick={handleConfirm}
-          disabled={!isValid}
+          disabled={!isValid || isSubmitting}
           className={`nb-btn w-full py-3.5 text-sm ${
             isValid
               ? isBuy
                 ? 'nb-btn-primary'
                 : 'nb-btn-coral'
-              : 'bg-[#E5E5DE] text-[#6B6B6B] border-2 border-[#171717] shadow-none cursor-not-allowed'
+              : 'bg-[var(--muted-light)] text-[var(--muted)] border-2 border-[var(--border)] shadow-none cursor-not-allowed'
           }`}
         >
-          <span>{isBuy ? `CONFIRM BUY • ${units} UNITS` : `CONFIRM SELL • ${units} UNITS`}</span>
+          <span>{isSubmitting ? 'Saving your order…' : isBuy ? `CONFIRM BUY • ${units} UNITS` : `CONFIRM SELL • ${units} UNITS`}</span>
           <ArrowRight className="w-4 h-4 stroke-[2.5]" />
         </button>
+        {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
 
-        <p className="text-[11px] font-mono text-[#6B6B6B] text-center mt-3">
+        <p className="text-[11px] font-mono text-[var(--muted)] text-center mt-3">
           Virtual simulation order • Zero real funds involved
         </p>
       </div>

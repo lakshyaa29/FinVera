@@ -43,6 +43,25 @@ export interface LessonContentSection {
   visualHint?: string;
 }
 
+export type MicroInteractionType =
+  | 'text'
+  | 'decision-card'
+  | 'scenario-simulation'
+  | 'quick-fire'
+  | 'matching'
+  | 'slider'
+  | 'prediction'
+  | 'boss-challenge';
+
+export interface MicroInteraction {
+  id: string;
+  type: MicroInteractionType;
+  title?: string;
+  content?: string;
+  data?: any; // flexible payload for the specific interaction
+  xpReward?: number;
+}
+
 export interface ScenarioChoice {
   text: string;
   explanation: string;
@@ -78,12 +97,21 @@ export interface Lesson {
   interactivePrompt?: string;
   interactiveInitialValues?: Record<string, number>;
   contentSections: LessonContentSection[];
+  microInteractions?: MicroInteraction[]; // NEW Gamified Flow
   realLifeScenario: RealLifeScenario;
   quiz: QuizQuestion[];
 }
 
+export interface QuizAttempt {
+  lessonId: string;
+  correct: number;
+  total: number;
+  completedAt: string;
+}
+
 export interface UserProgress {
   xp: number;
+  quizAttempts?: QuizAttempt[];
   levelTitle: string;
   streakDays: number;
   lastActiveDate: string;
@@ -93,6 +121,9 @@ export interface UserProgress {
   exploredCalculators: string[];
   achievements: string[];
   weeklyActivity: boolean[]; // 7 days (Sun-Sat or Mon-Sun)
+  comboCount: number; // NEW
+  aiInteractions: number; // NEW
+  dailyQuests: { id: string; type: string; current: number; target: number; completed: boolean }[]; // NEW
 }
 
 export interface Achievement {

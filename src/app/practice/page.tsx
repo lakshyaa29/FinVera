@@ -29,21 +29,23 @@ export default function PracticePage() {
     setFeedbackMessage(null);
   };
 
-  const handleExecuteTrade = (units: number) => {
-    if (!activeAsset) return;
+  const handleExecuteTrade = async (units: number) => {
+    if (!activeAsset) return { success: false, message: 'Select an asset first.' };
 
     if (tradeMode === 'BUY') {
-      const res = buyAsset(
+      const res = await buyAsset(
         activeAsset.id,
         activeAsset.symbol,
         activeAsset.name,
         units,
         activeAsset.currentPrice
       );
-      setFeedbackMessage(res.message);
+      if (res.success) setFeedbackMessage(res.message);
+      return res;
     } else {
-      const res = sellAsset(activeAsset.id, units, activeAsset.currentPrice);
-      setFeedbackMessage(res.message);
+      const res = await sellAsset(activeAsset.id, units, activeAsset.currentPrice);
+      if (res.success) setFeedbackMessage(res.message);
+      return res;
     }
   };
 
@@ -51,15 +53,15 @@ export default function PracticePage() {
     <AppShell>
       <div className="space-y-8 max-w-6xl mx-auto pb-12">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#171717]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[var(--border)]">
           <div>
-            <span className="nb-tag bg-[#70E000] text-[#171717] mb-2">
+            <span className="nb-tag bg-[var(--lime)] text-[var(--ink)] mb-2">
               SIMULATED INVESTING PLAYGROUND
             </span>
-            <h1 className="font-display font-black text-3xl sm:text-4xl text-[#171717] tracking-tight">
+            <h1 className="font-display font-black text-3xl sm:text-4xl text-[var(--ink)] tracking-tight">
               Your investing playground
             </h1>
-            <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+            <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
               Try investing with ₹1,00,000 in virtual money. Explore assets, make practice trades, and learn as you go.
             </p>
           </div>
@@ -68,7 +70,7 @@ export default function PracticePage() {
             href="/practice/missions"
             className="nb-btn nb-btn-yellow text-xs self-start sm:self-auto py-2.5 px-4"
           >
-            <Target className="w-4 h-4 text-[#171717]" />
+            <Target className="w-4 h-4 text-[var(--ink)]" />
             <span>Money Missions</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -76,7 +78,7 @@ export default function PracticePage() {
 
         {/* Feedback Alert if trade executed */}
         {feedbackMessage && (
-          <div className="p-3.5 rounded-lg bg-[#70E000] border-2 border-[#171717] text-[#171717] text-xs font-display font-black flex items-center gap-2 shadow-[3px_3px_0px_#171717]">
+          <div className="p-3.5 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] text-[var(--ink)] text-xs font-display font-black flex items-center gap-2 shadow-[3px_3px_0px_rgba(35,61,51,0.14)]">
             <Check className="w-4 h-4 stroke-[3]" />
             <span>{feedbackMessage}</span>
           </div>
@@ -93,15 +95,15 @@ export default function PracticePage() {
         />
 
         {/* 3. Market Assets Catalog */}
-        <div className="bg-[#FFFFFF] border-3 border-[#171717] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_#171717] space-y-5">
-          <div className="flex items-center justify-between pb-3.5 border-b-2 border-[#171717]">
+        <div className="bg-[var(--surface)] border-3 border-[var(--border)] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_rgba(35,61,51,0.14)] space-y-5">
+          <div className="flex items-center justify-between pb-3.5 border-b-2 border-[var(--border)]">
             <div>
-              <h3 className="font-display font-black text-xl text-[#171717]">MARKET ASSET CATALOG</h3>
-              <p className="text-xs text-[#6B6B6B] font-medium">
+              <h3 className="font-display font-black text-xl text-[var(--ink)]">MARKET ASSET CATALOG</h3>
+              <p className="text-xs text-[var(--muted)] font-medium">
                 Simulated Indian equities, sovereign gold bonds, and index funds with live price math.
               </p>
             </div>
-            <span className="font-mono text-xs font-black px-2 py-0.5 rounded bg-[#FFD84D] border-2 border-[#171717]">
+            <span className="font-mono text-xs font-black px-2 py-0.5 rounded bg-[var(--yellow)] border-2 border-[var(--border)]">
               {SIMULATED_ASSETS.length} Assets
             </span>
           </div>
@@ -122,49 +124,49 @@ export default function PracticePage() {
               return (
                 <div
                   key={asset.id}
-                  className="p-5 rounded-lg bg-[#FAFAF7] border-2 border-[#171717] hover:bg-[#FFFFFF] shadow-[3px_3px_0px_#171717] hover:shadow-[5px_5px_0px_#171717] transition-all flex flex-col justify-between"
+                  className="p-5 rounded-lg bg-[var(--surface-raised)] border-2 border-[var(--border)] hover:bg-[var(--surface)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] hover:shadow-[5px_5px_0px_rgba(35,61,51,0.14)] transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2.5">
                         <AssetTypeIcon type={assetIconType} />
                         <div>
-                          <span className="font-display font-black text-sm text-[#171717]">
+                          <span className="font-display font-black text-sm text-[var(--ink)]">
                             {asset.symbol}
                           </span>
-                          <h4 className="text-xs text-[#6B6B6B] font-bold line-clamp-1">
+                          <h4 className="text-xs text-[var(--muted)] font-bold line-clamp-1">
                             {asset.name}
                           </h4>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#FFFFFF] border border-[#171717] text-[#171717]">
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)]">
                         {asset.category}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#6B6B6B] leading-relaxed line-clamp-2 mb-3 font-medium">
+                    <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2 mb-3 font-medium">
                       {asset.description}
                     </p>
 
-                    <div className="flex items-baseline justify-between pt-2.5 border-t-2 border-[#171717]/20 mb-3 font-mono">
+                    <div className="flex items-baseline justify-between pt-2.5 border-t-2 border-[var(--border)]/20 mb-3 font-mono">
                       <div>
-                        <span className="text-lg font-black text-[#171717]">
+                        <span className="text-lg font-black text-[var(--ink)]">
                           {formatINR(asset.currentPrice)}
                         </span>
                         <span
                           className={`text-xs ml-2 font-black ${
-                            isProfit ? 'text-[#171717]' : 'text-[#FF6B6B]'
+                            isProfit ? 'text-[var(--ink)]' : 'text-[var(--negative)]'
                           }`}
                         >
                           {isProfit ? '▲ +' : '▼ '}
                           {asset.changePercent}%
                         </span>
                       </div>
-                      <span className="text-[11px] text-[#6B6B6B] font-bold">{asset.navOrPe}</span>
+                      <span className="text-[11px] text-[var(--muted)] font-bold">{asset.navOrPe}</span>
                     </div>
 
                     {holding && holding.units > 0 && (
-                      <div className="mb-3 text-[11px] text-[#171717] bg-[#70E000] px-2.5 py-1 rounded border-2 border-[#171717] flex justify-between font-bold">
+                      <div className="mb-3 text-[11px] text-[var(--ink)] bg-[var(--lime)] px-2.5 py-1 rounded border-2 border-[var(--border)] flex justify-between font-bold">
                         <span>Owned:</span>
                         <span className="font-mono">{holding.units} units</span>
                       </div>
@@ -175,7 +177,7 @@ export default function PracticePage() {
                   <div className="flex items-center gap-2 pt-2">
                     <button
                       onClick={() => handleOpenTrade(asset.id, 'BUY')}
-                      className="flex-1 py-1.5 px-3 rounded bg-[#70E000] text-[#171717] border-2 border-[#171717] font-display font-bold text-xs shadow-[2px_2px_0px_#171717] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#171717] transition-all flex items-center justify-center gap-1 cursor-pointer"
+                      className="flex-1 py-1.5 px-3 rounded bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] font-display font-bold text-xs shadow-[2px_2px_0px_rgba(35,61,51,0.14)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_rgba(35,61,51,0.14)] transition-all flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[3]" />
                       <span>Buy</span>
@@ -184,7 +186,7 @@ export default function PracticePage() {
                     {holding && holding.units > 0 && (
                       <button
                         onClick={() => handleOpenTrade(asset.id, 'SELL')}
-                        className="flex-1 py-1.5 px-3 rounded bg-[#FF6B6B] text-[#171717] border-2 border-[#171717] font-display font-bold text-xs shadow-[2px_2px_0px_#171717] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#171717] transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 py-1.5 px-3 rounded bg-[var(--coral)] text-[var(--ink)] border-2 border-[var(--border)] font-display font-bold text-xs shadow-[2px_2px_0px_rgba(35,61,51,0.14)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_rgba(35,61,51,0.14)] transition-all flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Sell</span>
@@ -199,6 +201,7 @@ export default function PracticePage() {
 
         {/* Trade Execution Modal */}
         <TradeModal
+          key={`${selectedAssetId}-${tradeMode}-${isTradeModalOpen}`}
           isOpen={isTradeModalOpen}
           asset={activeAsset}
           mode={tradeMode}

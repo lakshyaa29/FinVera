@@ -62,9 +62,9 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
   };
 
   return (
-    <div className="p-5 sm:p-7 rounded-xl bg-[#FFFFFF] border-2 border-[#171717] space-y-6 shadow-sm">
+    <div className="p-5 sm:p-7 rounded-xl bg-[var(--surface)] border-2 border-[var(--border)] space-y-6 shadow-sm">
       {/* Sandbox Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#171717]">
+      <div className="flex items-center justify-between pb-4 border-b border-[var(--border)]">
         <div className="flex items-center gap-2">
           <span className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
             <Sliders className="w-4 h-4" />
@@ -73,17 +73,17 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
             <span className="text-[10px] font-bold uppercase tracking-wider text-teal-600 font-mono">
               Hands-On Simulation Sandbox
             </span>
-            <h4 className="text-base sm:text-lg font-extrabold text-[#171717] mt-0.5">
+            <h4 className="text-base sm:text-lg font-extrabold text-[var(--ink)] mt-0.5">
               {concept.interactiveWidget.title}
             </h4>
           </div>
         </div>
-        <span className="text-[11px] font-mono text-[#6B6B6B] hidden sm:inline-block">
+        <span className="text-[11px] font-mono text-[var(--muted)] hidden sm:inline-block">
           Interactive Math Model
         </span>
       </div>
 
-      <p className="text-xs text-[#171717]/80">{concept.interactiveWidget.instruction}</p>
+      <p className="text-xs text-[var(--ink)]/80">{concept.interactiveWidget.instruction}</p>
 
       {/* ========================================================= */}
       {/* WIDGET: 1. INFLATION SLIDER */}
@@ -92,7 +92,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Current Basket Cost: {formatINR(infAmount)}
               </label>
               <input
@@ -109,7 +109,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               />
             </div>
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Annual Inflation: {infRate}%
               </label>
               <input
@@ -126,7 +126,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               />
             </div>
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Time Horizon: {infYears} Years
               </label>
               <input
@@ -148,21 +148,21 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
             const purchasingLoss = Math.round(((futureCost - infAmount) / futureCost) * 100);
 
             return (
-              <div className="p-4 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="p-4 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
-                  <span className="text-xs text-[#6B6B6B]">Future Cost for Same Goods</span>
+                  <span className="text-xs text-[var(--muted)]">Future Cost for Same Goods</span>
                   <h3 className="text-2xl font-extrabold text-amber-600 font-mono">
                     {formatINR(futureCost)}
                   </h3>
                 </div>
                 <div className="text-right text-xs space-y-0.5">
-                  <p className="text-[#171717]/80">
+                  <p className="text-[var(--ink)]/80">
                     Additional Money Needed:{' '}
                     <span className="text-rose-600 font-bold font-mono">
                       +{formatINR(futureCost - infAmount)}
                     </span>
                   </p>
-                  <p className="text-[#6B6B6B]">
+                  <p className="text-[var(--muted)]">
                     Purchasing Power Eroded:{' '}
                     <span className="font-mono text-amber-600 font-bold">~{purchasingLoss}%</span>
                   </p>
@@ -180,7 +180,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Initial: {formatINR(compInitial)}
               </label>
               <input
@@ -197,7 +197,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               />
             </div>
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Monthly SIP: {formatINR(compMonthly)}
               </label>
               <input
@@ -214,7 +214,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               />
             </div>
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Expected Return: {compRate}%
               </label>
               <input
@@ -231,7 +231,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               />
             </div>
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Tenure: {compYears} Years
               </label>
               <input
@@ -258,17 +258,17 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
             const gains = Math.max(0, totalWealth - totalInvested);
 
             return (
-              <div className="p-4 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="p-4 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
-                  <span className="text-xs text-[#6B6B6B]">Projected Future Wealth</span>
+                  <span className="text-xs text-[var(--muted)]">Projected Future Wealth</span>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-mono">
                     {formatINR(totalWealth)}
                   </h3>
                 </div>
                 <div className="text-right text-xs space-y-1">
-                  <p className="text-[#6B6B6B]">
+                  <p className="text-[var(--muted)]">
                     Total Deposited:{' '}
-                    <span className="text-[#171717] font-mono font-bold">
+                    <span className="text-[var(--ink)] font-mono font-bold">
                       {formatINR(totalInvested)}
                     </span>
                   </p>
@@ -289,8 +289,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
       {widgetType === 'diversify-basket' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] text-center">
-              <span className="text-xs text-[#171717]/80 block mb-1 font-semibold">📈 Stocks ({stocksPct}%)</span>
+            <div className="p-3 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] text-center">
+              <span className="text-xs text-[var(--ink)]/80 block mb-1 font-semibold">📈 Stocks ({stocksPct}%)</span>
               <input
                 type="range"
                 min="0"
@@ -302,13 +302,13 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                 }}
                 className="w-full h-1.5 bg-slate-200 rounded appearance-none cursor-pointer accent-teal-500"
               />
-              <span className="text-xs font-mono font-bold text-[#171717] mt-1 block">
+              <span className="text-xs font-mono font-bold text-[var(--ink)] mt-1 block">
                 {formatINR((10000 * stocksPct) / 100)}
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] text-center">
-              <span className="text-xs text-[#171717]/80 block mb-1 font-semibold">🏦 Bonds ({bondsPct}%)</span>
+            <div className="p-3 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] text-center">
+              <span className="text-xs text-[var(--ink)]/80 block mb-1 font-semibold">🏦 Bonds ({bondsPct}%)</span>
               <input
                 type="range"
                 min="0"
@@ -320,13 +320,13 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                 }}
                 className="w-full h-1.5 bg-slate-200 rounded appearance-none cursor-pointer accent-blue-500"
               />
-              <span className="text-xs font-mono font-bold text-[#171717] mt-1 block">
+              <span className="text-xs font-mono font-bold text-[var(--ink)] mt-1 block">
                 {formatINR((10000 * bondsPct) / 100)}
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] text-center">
-              <span className="text-xs text-[#171717]/80 block mb-1 font-semibold">🥇 Gold ({goldPct}%)</span>
+            <div className="p-3 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] text-center">
+              <span className="text-xs text-[var(--ink)]/80 block mb-1 font-semibold">🥇 Gold ({goldPct}%)</span>
               <input
                 type="range"
                 min="0"
@@ -338,13 +338,13 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                 }}
                 className="w-full h-1.5 bg-slate-200 rounded appearance-none cursor-pointer accent-amber-500"
               />
-              <span className="text-xs font-mono font-bold text-[#171717] mt-1 block">
+              <span className="text-xs font-mono font-bold text-[var(--ink)] mt-1 block">
                 {formatINR((10000 * goldPct) / 100)}
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] text-center">
-              <span className="text-xs text-[#171717]/80 block mb-1 font-semibold">💰 Cash ({cashPct}%)</span>
+            <div className="p-3 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] text-center">
+              <span className="text-xs text-[var(--ink)]/80 block mb-1 font-semibold">💰 Cash ({cashPct}%)</span>
               <input
                 type="range"
                 min="0"
@@ -356,15 +356,15 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                 }}
                 className="w-full h-1.5 bg-slate-200 rounded appearance-none cursor-pointer accent-emerald-500"
               />
-              <span className="text-xs font-mono font-bold text-[#171717] mt-1 block">
+              <span className="text-xs font-mono font-bold text-[var(--ink)] mt-1 block">
                 {formatINR((10000 * cashPct) / 100)}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg bg-[#F8F8F3] border-2 border-[#171717]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)]">
             <div>
-              <p className="text-xs text-[#6B6B6B]">Total Portfolio Value (Initial: ₹10,000)</p>
+              <p className="text-xs text-[var(--muted)]">Total Portfolio Value (Initial: ₹10,000)</p>
               {(() => {
                 // Scenario: Stock crash (-30%), Bonds (+4%), Gold (+10%), Cash (0%)
                 const stockVal = shockActive ? (10000 * (stocksPct / 100)) * 0.70 : (10000 * stocksPct) / 100;
@@ -377,7 +377,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                 return (
                   <h3
                     className={`text-2xl font-extrabold font-mono ${
-                      shockActive ? (pnl >= 0 ? 'text-emerald-600' : 'text-amber-600') : 'text-[#171717]'
+                      shockActive ? (pnl >= 0 ? 'text-emerald-600' : 'text-amber-600') : 'text-[var(--ink)]'
                     }`}
                   >
                     {formatINR(currentTotal)}{' '}
@@ -399,8 +399,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               }}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs transition-all ${
                 shockActive
-                  ? 'bg-slate-100 text-[#171717] hover:bg-slate-200:bg-slate-700'
-                  : 'bg-rose-500 text-white shadow-md shadow-rose-500/20 hover:scale-105'
+                  ? 'bg-slate-100 text-[var(--ink)] hover:bg-slate-200:bg-slate-700'
+                  : 'bg-rose-500 text-[var(--on-primary)] shadow-md shadow-rose-500/20 hover:scale-105'
               }`}
             >
               {shockActive ? 'Reset Market Shock' : 'Simulate Stock Market Crash (-30%)'}
@@ -415,7 +415,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
       {widgetType === 'sip-planner' && (
         <div className="space-y-5">
           <div className="space-y-2">
-            <label className="text-xs text-[#171717]/80 font-semibold block">
+            <label className="text-xs text-[var(--ink)]/80 font-semibold block">
               Choose Monthly SIP Amount:
             </label>
             <div className="flex flex-wrap gap-2">
@@ -428,8 +428,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                   }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
                     sipMonthly === amt
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-sm'
-                      : 'bg-slate-100 text-[#171717] hover:bg-slate-200:bg-slate-700'
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-[var(--on-primary)] shadow-sm'
+                      : 'bg-slate-100 text-[var(--ink)] hover:bg-slate-200:bg-slate-700'
                   }`}
                 >
                   {formatINR(amt)}
@@ -440,7 +440,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Duration: {sipYears} Years
               </label>
               <input
@@ -456,7 +456,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               />
             </div>
             <div>
-              <label className="text-xs text-[#171717]/80 font-semibold block mb-1">
+              <label className="text-xs text-[var(--ink)]/80 font-semibold block mb-1">
                 Expected Annual Return: {sipRate}%
               </label>
               <input
@@ -483,16 +483,16 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
             const totalInvested = sipMonthly * months;
 
             return (
-              <div className="p-4 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="p-4 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
-                  <span className="text-xs text-[#6B6B6B]">Total Accumulated Corpus</span>
+                  <span className="text-xs text-[var(--muted)]">Total Accumulated Corpus</span>
                   <h3 className="text-2xl font-extrabold text-emerald-600 font-mono">
                     {formatINR(totalWealth)}
                   </h3>
                 </div>
                 <div className="text-right text-xs space-y-1">
-                  <p className="text-[#6B6B6B]">
-                    Your Total Contribution: <strong className="text-[#171717] font-mono">{formatINR(totalInvested)}</strong>
+                  <p className="text-[var(--muted)]">
+                    Your Total Contribution: <strong className="text-[var(--ink)] font-mono">{formatINR(totalInvested)}</strong>
                   </p>
                   <p className="text-teal-600">
                     Net Wealth Gains: <strong className="font-mono font-bold">+{formatINR(totalWealth - totalInvested)}</strong>
@@ -509,7 +509,7 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
       {/* ========================================================= */}
       {widgetType === 'cibil-simulator' && (
         <div className="space-y-5">
-          <p className="text-xs text-[#171717]/80">
+          <p className="text-xs text-[var(--ink)]/80">
             Toggle personal credit habits to see the resulting CIBIL score:
           </p>
 
@@ -521,8 +521,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               }}
               className={`p-3.5 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
                 onTimePay
-                  ? 'bg-emerald-50 border-[#171717] text-emerald-800'
-                  : 'bg-rose-50 border-[#171717] text-rose-800'
+                  ? 'bg-emerald-50 border-[var(--border)] text-emerald-800'
+                  : 'bg-rose-50 border-[var(--border)] text-rose-800'
               }`}
             >
               <span>100% On-Time Repayments</span>
@@ -536,8 +536,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               }}
               className={`p-3.5 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
                 lowUtil
-                  ? 'bg-emerald-50 border-[#171717] text-emerald-800'
-                  : 'bg-rose-50 border-[#171717] text-rose-800'
+                  ? 'bg-emerald-50 border-[var(--border)] text-emerald-800'
+                  : 'bg-rose-50 border-[var(--border)] text-rose-800'
               }`}
             >
               <span>Credit Card Utilization &lt; 30%</span>
@@ -551,8 +551,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               }}
               className={`p-3.5 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
                 oldCard
-                  ? 'bg-emerald-50 border-[#171717] text-emerald-800'
-                  : 'bg-[#F8F8F3] border-[#171717] text-[#171717]/80'
+                  ? 'bg-emerald-50 border-[var(--border)] text-emerald-800'
+                  : 'bg-[var(--bg)] border-[var(--border)] text-[var(--ink)]/80'
               }`}
             >
               <span>Long Credit History (5+ Yrs)</span>
@@ -566,8 +566,8 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
               }}
               className={`p-3.5 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
                 !tooManyLoans
-                  ? 'bg-emerald-50 border-[#171717] text-emerald-800'
-                  : 'bg-rose-50 border-[#171717] text-rose-800'
+                  ? 'bg-emerald-50 border-[var(--border)] text-emerald-800'
+                  : 'bg-rose-50 border-[var(--border)] text-rose-800'
               }`}
             >
               <span>Multiple Simultaneous Loan Enquiries</span>
@@ -586,9 +586,9 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
             const isPrime = score >= 750;
 
             return (
-              <div className="p-4 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] flex justify-between items-center">
+              <div className="p-4 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] flex justify-between items-center">
                 <div>
-                  <span className="text-xs text-[#6B6B6B]">Simulated CIBIL Score</span>
+                  <span className="text-xs text-[var(--muted)]">Simulated CIBIL Score</span>
                   <h3
                     className={`text-3xl font-extrabold font-mono ${
                       isPrime ? 'text-emerald-600' : 'text-amber-600'
@@ -601,13 +601,13 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
                   <span
                     className={`px-3 py-1 rounded-full font-bold inline-block mb-1 ${
                       isPrime
-                        ? 'bg-emerald-50 text-emerald-700 border-2 border-[#171717]'
-                        : 'bg-amber-50 text-amber-700 border-2 border-[#171717]'
+                        ? 'bg-emerald-50 text-emerald-700 border-2 border-[var(--border)]'
+                        : 'bg-amber-50 text-amber-700 border-2 border-[var(--border)]'
                     }`}
                   >
                     {isPrime ? 'Prime / Instant Approvals' : 'High Risk / Higher EMI'}
                   </span>
-                  <p className="text-[11px] text-[#6B6B6B]">
+                  <p className="text-[11px] text-[var(--muted)]">
                     {isPrime ? 'Eligible for lowest home loan rates' : 'Banks may ask for extra collateral'}
                   </p>
                 </div>
@@ -621,19 +621,19 @@ export function TryItSandbox({ concept, onActivityComplete }: TryItSandboxProps)
       {/* GENERIC / DEFAULT SANDBOX */}
       {/* ========================================================= */}
       {widgetType === 'generic' && (
-        <div className="p-6 rounded-lg bg-[#F8F8F3] text-center space-y-4 border-2 border-[#171717]">
+        <div className="p-6 rounded-lg bg-[var(--bg)] text-center space-y-4 border-2 border-[var(--border)]">
           <div className="w-12 h-12 rounded-lg bg-teal-50 text-teal-600 mx-auto flex items-center justify-center font-bold text-xl">
             {concept.categoryIcon}
           </div>
           <div>
-            <h5 className="font-bold text-[#171717] text-sm">{concept.interactiveWidget.title}</h5>
-            <p className="text-xs text-[#171717]/80 mt-1 max-w-md mx-auto">
+            <h5 className="font-bold text-[var(--ink)] text-sm">{concept.interactiveWidget.title}</h5>
+            <p className="text-xs text-[var(--ink)]/80 mt-1 max-w-md mx-auto">
               {concept.interactiveWidget.instruction}
             </p>
           </div>
           <button
             onClick={markInteracted}
-            className="px-4 py-2 rounded-xl bg-teal-500 text-white font-bold text-xs hover:scale-105 transition-transform shadow-xs"
+            className="px-4 py-2 rounded-xl bg-teal-500 text-[var(--on-primary)] font-bold text-xs hover:scale-105 transition-transform shadow-xs"
           >
             Mark Activity Completed
           </button>

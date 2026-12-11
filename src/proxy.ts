@@ -17,7 +17,7 @@ const PROTECTED_PREFIXES = [
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  
+
   let token: string | undefined;
   for (const name of COOKIE_NAMES) {
     const val = request.cookies.get(name)?.value;

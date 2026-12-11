@@ -3,17 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "db:migrate": "node scripts/migrate.cjs",
     "launch": "node scripts/launch.cjs",
     "launcher:build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-launcher.ps1",
-    "dev": "next dev",
-    "build": "next build",
-    "db:migrate": "node scripts/migrate.cjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/review-iii.cjs"
   },
   "dependencies": {
+    "@google/genai": "^2.23.0",
     "bcryptjs": "^3.0.2",
     "canvas-confetti": "1.9.4",
+    "groq-sdk": "^1.6.0",
     "jose": "6.2.12",
     "lucide-react": "1.44.0",
     "next": "16.3.4",

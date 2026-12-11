@@ -95,7 +95,7 @@ export function calculateSIP(
 ): SipResult {
   const p = Math.max(100, monthlySip);
   const t = Math.max(1, Math.min(40, years));
-  const annualRate = Math.max(0.1, expectedReturnPercent) / 100;
+  const annualRate = Math.max(0, expectedReturnPercent) / 100;
   const i = annualRate / 12;
 
   const yearlyBreakdown: GrowthDataPoint[] = [];
@@ -194,7 +194,7 @@ export function calculateEMI(
   tenureYears: number
 ): EmiResult {
   const p = Math.max(1000, loanAmount);
-  const annualRate = Math.max(0.1, interestRatePercent);
+  const annualRate = Math.max(0, interestRatePercent);
   const tenureMonths = Math.max(1, Math.min(40, tenureYears)) * 12;
   const r = annualRate / (12 * 100);
 

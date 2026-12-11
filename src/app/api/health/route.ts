@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from '../../../lib/auth';
 import { saveHealthAnswers } from '../../../lib/db';
+import { validateHealthAnswers } from '../../../lib/input-validation';
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,8 +10,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized. Please log in.' }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { scores = {}, overallScore = 0 } = body;
+    let validated;
+    try { validated = validateHealthAnswers((await req.json())?.scores); }
+    catch (error) { return NextResponse.json({ error: error instanceof SyntaxError ? 'Provide valid JSON.' : (error as Error).message }, { status: 400 }); }
+    const { scores, overallScore } = validated;
 
     await saveHealthAnswers(session.userId, scores, overallScore);
 

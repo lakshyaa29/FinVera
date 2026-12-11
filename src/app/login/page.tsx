@@ -274,77 +274,77 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F8F3] text-[#171717] flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12">
       <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* ========================================================================= */}
         {/* LEFT COLUMN: BRAND HERO & HIGHLIGHTS                                      */}
         {/* ========================================================================= */}
         <div className="lg:col-span-6 space-y-6">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-[#70E000] border-3 border-[#171717] shadow-[3px_3px_0px_#171717] flex items-center justify-center font-black text-[#171717] text-2xl">
+            <div className="w-12 h-12 rounded-xl bg-[var(--lime)] border-3 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] flex items-center justify-center font-black text-[var(--ink)] text-2xl">
               ₹
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-black font-space-grotesk tracking-tight text-[#171717]">
+                <span className="text-2xl font-black font-space-grotesk tracking-tight text-[var(--ink)]">
                   FINVERA
                 </span>
-                <span className="text-[10px] uppercase tracking-wider font-black px-2 py-0.5 rounded bg-[#FFD84D] text-[#171717] border border-[#171717]">
+                <span className="text-[10px] uppercase tracking-wider font-black px-2 py-0.5 rounded bg-[var(--yellow)] text-[var(--ink)] border border-[var(--border)]">
                   PRO EDU
                 </span>
               </div>
-              <p className="font-mono text-xs font-bold text-[#6B6B6B] uppercase tracking-wider">
+              <p className="font-mono text-xs font-bold text-[var(--muted)] uppercase tracking-wider">
                 Financial Learning & Investing OS
               </p>
             </div>
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl font-black font-space-grotesk text-[#171717] leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-black font-space-grotesk text-[var(--ink)] leading-tight">
               Master Money & Investing by Doing.
             </h1>
-            <p className="text-sm font-medium text-[#171717]/80 leading-relaxed max-w-md">
+            <p className="text-sm font-medium text-[var(--ink)]/80 leading-relaxed max-w-md">
               Step into interactive financial simulations, 25+ playable concepts, portfolio risk sandboxes, and real-time Indian market mastery.
             </p>
           </div>
 
           {/* Feature Badges */}
           <div className="grid grid-cols-2 gap-3 pt-2">
-            <div className="p-3 rounded-xl bg-[#FFFFFF] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-[#FFD84D] border border-[#171717] flex items-center justify-center shrink-0">
-                <TrendingUp className="w-4 h-4 text-[#171717]" />
+            <div className="p-3 rounded-xl bg-[var(--surface)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[var(--yellow)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                <TrendingUp className="w-4 h-4 text-[var(--ink)]" />
               </span>
               <div>
-                <p className="text-xs font-black font-space-grotesk text-[#171717]">₹1,00,000</p>
-                <p className="text-[10px] text-[#6B6B6B] font-bold">Virtual Capital</p>
+                <p className="text-xs font-black font-space-grotesk text-[var(--ink)]">₹1,00,000</p>
+                <p className="text-[10px] text-[var(--muted)] font-bold">Virtual Capital</p>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#FFFFFF] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-[#70E000] border border-[#171717] flex items-center justify-center shrink-0">
-                <Sparkles className="w-4 h-4 text-[#171717]" />
+            <div className="p-3 rounded-xl bg-[var(--surface)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[var(--lime)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4 text-[var(--ink)]" />
               </span>
               <div>
-                <p className="text-xs font-black font-space-grotesk text-[#171717]">25+ Playables</p>
-                <p className="text-[10px] text-[#6B6B6B] font-bold">Interactive Nodes</p>
+                <p className="text-xs font-black font-space-grotesk text-[var(--ink)]">25+ Playables</p>
+                <p className="text-[10px] text-[var(--muted)] font-bold">Interactive Nodes</p>
               </div>
             </div>
           </div>
 
           {/* 1-Click Demo Callout */}
-          <div className="p-4 rounded-xl bg-[#FFF9E6] border-3 border-[#171717] shadow-[4px_4px_0px_#171717] space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--tone-f4efe5)] border-3 border-[var(--border)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)] space-y-2">
             <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#171717] fill-[#FFD84D]" />
+              <Zap className="w-4 h-4 text-[var(--ink)] fill-[var(--yellow)]" />
               <span className="text-xs font-black font-space-grotesk uppercase">Just Exploring?</span>
             </div>
-            <p className="text-xs text-[#171717]/80 font-medium">
+            <p className="text-xs text-[var(--ink)]/80 font-medium">
               You can jump straight into the full FinVera experience without typing any credentials.
             </p>
             <button
               type="button"
               onClick={handleGuestLogin}
               disabled={guestLoading}
-              className="w-full py-2.5 px-4 rounded-lg bg-[#70E000] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] hover:bg-[#FFD84D] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[#171717] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] hover:bg-[var(--yellow)] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[var(--ink)] transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {guestLoading ? (
                 <span>INITIALIZING DEMO ACCOUNT...</span>
@@ -362,20 +362,20 @@ function LoginFormContent() {
         {/* RIGHT COLUMN: INTERACTIVE AUTH CARD                                      */}
         {/* ========================================================================= */}
         <div className="lg:col-span-6">
-          <div className="bg-[#FFFFFF] border-3 border-[#171717] rounded-xl shadow-[6px_6px_0px_#171717] p-6 sm:p-8 space-y-6">
+          <div className="bg-[var(--surface)] border-3 border-[var(--border)] rounded-xl shadow-[6px_6px_0px_rgba(35,61,51,0.14)] p-6 sm:p-8 space-y-6">
             {/* Header / Tabs */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl sm:text-2xl font-black font-space-grotesk text-[#171717]">
+                <h2 className="text-xl sm:text-2xl font-black font-space-grotesk text-[var(--ink)]">
                   {authMethod === 'otp' ? 'Instant OTP Sign In' : isRegisterMode ? 'Create New Account' : 'Welcome Back'}
                 </h2>
-                <span className="w-8 h-8 rounded-lg bg-[#F8F8F3] border-2 border-[#171717] flex items-center justify-center text-[#171717]">
+                <span className="w-8 h-8 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)] flex items-center justify-center text-[var(--ink)]">
                   {authMethod === 'otp' ? <Smartphone className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
                 </span>
               </div>
 
               {/* Method Switcher Tabs */}
-              <div className={`grid ${process.env.NODE_ENV === 'production' ? 'grid-cols-1' : 'grid-cols-2'} gap-2 p-1 rounded-lg bg-[#F8F8F3] border-2 border-[#171717]`}>
+              <div className={`grid ${process.env.NODE_ENV === 'production' ? 'grid-cols-1' : 'grid-cols-2'} gap-2 p-1 rounded-lg bg-[var(--bg)] border-2 border-[var(--border)]`}>
                 {process.env.NODE_ENV !== 'production' && (
                 <button
                   type="button"
@@ -385,8 +385,8 @@ function LoginFormContent() {
                   }}
                   className={`py-2 rounded text-xs font-space-grotesk font-black transition-all cursor-pointer ${
                     authMethod === 'otp'
-                      ? 'bg-[#70E000] text-[#171717] border-2 border-[#171717] shadow-[2px_2px_0px_#171717]'
-                      : 'text-[#6B6B6B] hover:text-[#171717]'
+                      ? 'bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   📱 MOBILE OTP
@@ -400,8 +400,8 @@ function LoginFormContent() {
                   }}
                   className={`py-2 rounded text-xs font-space-grotesk font-black transition-all cursor-pointer ${
                     authMethod === 'email'
-                      ? 'bg-[#70E000] text-[#171717] border-2 border-[#171717] shadow-[2px_2px_0px_#171717]'
-                      : 'text-[#6B6B6B] hover:text-[#171717]'
+                      ? 'bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   ✉️ EMAIL & PASSWORD
@@ -411,16 +411,16 @@ function LoginFormContent() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-3 rounded-lg bg-[#FFD4DF] border-2 border-[#171717] text-xs font-bold text-[#171717] flex items-center gap-2 shadow-[2px_2px_0px_#171717]">
-                <AlertCircle className="w-4 h-4 text-[#171717] shrink-0" />
+              <div className="p-3 rounded-lg bg-[var(--tone-eee3e7)] border-2 border-[var(--border)] text-xs font-bold text-[var(--ink)] flex items-center gap-2 shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
+                <AlertCircle className="w-4 h-4 text-[var(--ink)] shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {/* Success Message */}
             {successMessage && (
-              <div className="p-3 rounded-lg bg-[#E7F9D1] border-2 border-[#171717] text-xs font-bold text-[#171717] flex items-center gap-2 shadow-[2px_2px_0px_#171717]">
-                <CheckCircle2 className="w-4 h-4 text-[#171717] shrink-0" />
+              <div className="p-3 rounded-lg bg-[var(--tone-e1f1e9)] border-2 border-[var(--border)] text-xs font-bold text-[var(--ink)] flex items-center gap-2 shadow-[2px_2px_0px_rgba(35,61,51,0.14)]">
+                <CheckCircle2 className="w-4 h-4 text-[var(--ink)] shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
@@ -431,14 +431,14 @@ function LoginFormContent() {
                 {!otpSent ? (
                   <form onSubmit={handleSendOtp} className="space-y-4">
                     <div>
-                      <label className="text-xs font-black font-mono text-[#171717] block mb-1.5 uppercase">
+                      <label className="text-xs font-black font-mono text-[var(--ink)] block mb-1.5 uppercase">
                         Phone Number
                       </label>
                       <div className="flex gap-2">
                         <select
                           value={countryCode}
                           onChange={(e) => setCountryCode(e.target.value)}
-                          className="bg-[#FFFFFF] border-2 border-[#171717] px-2 py-2.5 rounded-lg text-xs font-bold font-mono text-[#171717] shadow-[2px_2px_0px_#171717] focus:outline-none"
+                          className="bg-[var(--surface)] border-2 border-[var(--border)] px-2 py-2.5 rounded-lg text-xs font-bold font-mono text-[var(--ink)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] focus:outline-none"
                         >
                           {COUNTRY_CODES.map((c) => (
                             <option key={c.code} value={c.code}>
@@ -451,7 +451,7 @@ function LoginFormContent() {
                           value={phoneNumber}
                           onChange={(e) => setPhoneNumber(e.target.value)}
                           placeholder="98765 43210"
-                          className="flex-1 bg-[#FFFFFF] border-2 border-[#171717] px-3.5 py-2.5 rounded-lg text-sm font-mono font-bold text-[#171717] placeholder-[#6B6B6B] shadow-[2px_2px_0px_#171717] focus:outline-none focus:bg-[#FFF9E6]"
+                          className="flex-1 bg-[var(--surface)] border-2 border-[var(--border)] px-3.5 py-2.5 rounded-lg text-sm font-mono font-bold text-[var(--ink)] placeholder-[var(--muted)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] focus:outline-none focus:bg-[var(--tone-f4efe5)]"
                         />
                       </div>
                     </div>
@@ -459,7 +459,7 @@ function LoginFormContent() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full py-3 px-4 rounded-lg bg-[#70E000] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] hover:bg-[#FFD84D] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[#171717] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 px-4 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] hover:bg-[var(--yellow)] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[var(--ink)] transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isLoading ? <span>SENDING OTP...</span> : <span>SEND VERIFICATION OTP</span>}
                     </button>
@@ -468,17 +468,17 @@ function LoginFormContent() {
                   <form onSubmit={handleVerifyOtp} className="space-y-4">
                     {/* Sandbox OTP Callout */}
                     {sandboxOtp && (
-                      <div className="p-3 rounded-lg bg-[#FFD84D] border-2 border-[#171717] shadow-[2px_2px_0px_#171717] text-xs space-y-1">
+                      <div className="p-3 rounded-lg bg-[var(--yellow)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] text-xs space-y-1">
                         <p className="font-mono font-black uppercase text-[10px]">🛠️ Sandbox Environment Code:</p>
-                        <p className="font-mono font-black text-base tracking-widest text-[#171717]">
+                        <p className="font-mono font-black text-base tracking-widest text-[var(--ink)]">
                           {sandboxOtp}
                         </p>
-                        <p className="text-[10px] text-[#171717]/80">Use this instant code to complete login.</p>
+                        <p className="text-[10px] text-[var(--ink)]/80">Use this instant code to complete login.</p>
                       </div>
                     )}
 
                     <div>
-                      <label className="text-xs font-black font-mono text-[#171717] block mb-2 uppercase">
+                      <label className="text-xs font-black font-mono text-[var(--ink)] block mb-2 uppercase">
                         Enter 6-Digit OTP Code
                       </label>
                       <div className="flex justify-between gap-1.5 sm:gap-2" onPaste={handleOtpPaste}>
@@ -494,7 +494,7 @@ function LoginFormContent() {
                             value={digit}
                             onChange={(e) => handleOtpChange(idx, e.target.value)}
                             onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                            className="w-11 h-12 text-center text-lg font-mono font-black rounded-lg bg-[#FFFFFF] border-2 border-[#171717] text-[#171717] shadow-[2px_2px_0px_#171717] focus:outline-none focus:bg-[#FFF9E6]"
+                            className="w-11 h-12 text-center text-lg font-mono font-black rounded-lg bg-[var(--surface)] border-2 border-[var(--border)] text-[var(--ink)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] focus:outline-none focus:bg-[var(--tone-f4efe5)]"
                           />
                         ))}
                       </div>
@@ -507,18 +507,18 @@ function LoginFormContent() {
                           setOtpSent(false);
                           setSandboxOtp(null);
                         }}
-                        className="text-[#6B6B6B] hover:text-[#171717] underline cursor-pointer"
+                        className="text-[var(--muted)] hover:text-[var(--ink)] underline cursor-pointer"
                       >
                         Change Number
                       </button>
 
                       {countdown > 0 ? (
-                        <span className="text-[#6B6B6B]">Resend in {countdown}s</span>
+                        <span className="text-[var(--muted)]">Resend in {countdown}s</span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => handleSendOtp()}
-                          className="text-[#171717] underline cursor-pointer"
+                          className="text-[var(--ink)] underline cursor-pointer"
                         >
                           Resend OTP
                         </button>
@@ -528,7 +528,7 @@ function LoginFormContent() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full py-3 px-4 rounded-lg bg-[#70E000] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] hover:bg-[#FFD84D] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[#171717] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 px-4 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] hover:bg-[var(--yellow)] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[var(--ink)] transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isLoading ? <span>VERIFYING...</span> : <span>VERIFY & ENTER FINVERA</span>}
                     </button>
@@ -542,7 +542,7 @@ function LoginFormContent() {
               <form onSubmit={handleEmailAuth} className="space-y-4">
                 {isRegisterMode && (
                   <div>
-                    <label className="text-xs font-black font-mono text-[#171717] block mb-1 uppercase">
+                    <label className="text-xs font-black font-mono text-[var(--ink)] block mb-1 uppercase">
                       Your Full Name
                     </label>
                     <input
@@ -550,13 +550,13 @@ function LoginFormContent() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Aarav Sharma"
-                      className="w-full bg-[#FFFFFF] border-2 border-[#171717] px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#171717] placeholder-[#6B6B6B] shadow-[2px_2px_0px_#171717] focus:outline-none focus:bg-[#FFF9E6]"
+                      className="w-full bg-[var(--surface)] border-2 border-[var(--border)] px-3.5 py-2.5 rounded-lg text-sm font-medium text-[var(--ink)] placeholder-[var(--muted)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] focus:outline-none focus:bg-[var(--tone-f4efe5)]"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="text-xs font-black font-mono text-[#171717] block mb-1 uppercase">
+                  <label className="text-xs font-black font-mono text-[var(--ink)] block mb-1 uppercase">
                     Email Address
                   </label>
                   <input
@@ -564,12 +564,12 @@ function LoginFormContent() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-[#FFFFFF] border-2 border-[#171717] px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#171717] placeholder-[#6B6B6B] shadow-[2px_2px_0px_#171717] focus:outline-none focus:bg-[#FFF9E6]"
+                    className="w-full bg-[var(--surface)] border-2 border-[var(--border)] px-3.5 py-2.5 rounded-lg text-sm font-medium text-[var(--ink)] placeholder-[var(--muted)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] focus:outline-none focus:bg-[var(--tone-f4efe5)]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-black font-mono text-[#171717] block mb-1 uppercase">
+                  <label className="text-xs font-black font-mono text-[var(--ink)] block mb-1 uppercase">
                     Password
                   </label>
                   <div className="relative">
@@ -578,12 +578,12 @@ function LoginFormContent() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-[#FFFFFF] border-2 border-[#171717] pl-3.5 pr-10 py-2.5 rounded-lg text-sm font-medium text-[#171717] placeholder-[#6B6B6B] shadow-[2px_2px_0px_#171717] focus:outline-none focus:bg-[#FFF9E6]"
+                      className="w-full bg-[var(--surface)] border-2 border-[var(--border)] pl-3.5 pr-10 py-2.5 rounded-lg text-sm font-medium text-[var(--ink)] placeholder-[var(--muted)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] focus:outline-none focus:bg-[var(--tone-f4efe5)]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6B6B] hover:text-[#171717] cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -593,7 +593,7 @@ function LoginFormContent() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 px-4 rounded-lg bg-[#70E000] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] hover:bg-[#FFD84D] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[#171717] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-4 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] hover:bg-[var(--yellow)] active:translate-x-0.5 active:translate-y-0.5 text-xs font-black font-space-grotesk text-[var(--ink)] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isLoading ? (
                     <span>PROCESSING...</span>
@@ -609,7 +609,7 @@ function LoginFormContent() {
                       setIsRegisterMode(!isRegisterMode);
                       setError(null);
                     }}
-                    className="text-xs font-mono font-bold text-[#171717] hover:underline cursor-pointer"
+                    className="text-xs font-mono font-bold text-[var(--ink)] hover:underline cursor-pointer"
                   >
                     {isRegisterMode
                       ? 'Already have an account? Sign in'
@@ -620,7 +620,7 @@ function LoginFormContent() {
             )}
 
             {/* Privacy note */}
-            <div className="pt-2 border-t-2 border-[#171717] text-center text-[10px] font-mono text-[#6B6B6B]">
+            <div className="pt-2 border-t-2 border-[var(--border)] text-center text-[10px] font-mono text-[var(--muted)]">
               <p>FinVera Educational Sandbox • Bank-grade simulated security</p>
             </div>
           </div>
@@ -632,7 +632,7 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="text-[#171717] font-mono text-sm p-8">Loading FinVera Login...</div>}>
+    <Suspense fallback={<div className="text-[var(--ink)] font-mono text-sm p-8">Loading FinVera Login...</div>}>
       <LoginFormContent />
     </Suspense>
   );

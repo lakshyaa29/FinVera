@@ -65,15 +65,15 @@ function CalculatorsContent() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="nb-sticker bg-[#FFD84D] text-[#171717]">
-            <Sparkles className="w-3.5 h-3.5 text-[#171717]" />
+          <span className="nb-sticker bg-[var(--yellow)] text-[var(--ink)]">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--ink)]" />
             TRY THE POSSIBILITIES
           </span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black font-space-grotesk text-[#171717] tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black font-space-grotesk text-[var(--ink)] tracking-tight">
           Make your money plans clearer
         </h1>
-        <p className="text-sm font-medium text-[#171717]/75 mt-1 max-w-2xl">
+        <p className="text-sm font-medium text-[var(--ink)]/75 mt-1 max-w-2xl">
           Choose a calculator, adjust the numbers, and see what changes. Explore savings, investments, and loans in rupees.
         </p>
       </div>
@@ -92,13 +92,13 @@ function CalculatorsContent() {
               aria-controls="calculator-content"
               className={`py-4 px-3 rounded-xl text-sm font-semibold transition-all flex flex-col items-start justify-start gap-2 cursor-pointer text-left border ${
                 isActive
-                  ? 'bg-[#F0FDD4] border-[#171717] text-[#171717] shadow-[3px_3px_0px_#171717]'
-                  : 'bg-[#FFFFFF] border-[#d6d6cc] text-[#171717] hover:bg-[#FFF9E0]'
+                  ? 'bg-[var(--lime-light)] border-[var(--border)] text-[var(--ink)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)]'
+                  : 'bg-[var(--surface)] border-[var(--tone-d6d6cc)] text-[var(--ink)] hover:bg-[var(--yellow-light)]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-[#171717]' : 'text-[#171717]/70'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-[var(--ink)]' : 'text-[var(--ink)]/70'}`} />
               <span className="font-space-grotesk tracking-tight leading-tight">{tab.title}</span>
-              <span className="text-xs font-normal text-[#6B6B6B] leading-relaxed">{tab.desc}</span>
+              <span className="text-xs font-normal text-[var(--muted)] leading-relaxed">{tab.desc}</span>
             </button>
           );
         })}

@@ -65,24 +65,24 @@ export default function OnboardingPage() {
   const selectedAgeCohort = AGE_CURRICULUM_DATA[ageGroup];
 
   return (
-    <div className="min-h-screen bg-[#F8F8F3] text-[#171717] flex flex-col justify-center items-center p-4 sm:p-6 nb-pattern-grid selection:bg-[#70E000] selection:text-[#171717]">
-      <div className="w-full max-w-xl bg-[#FFFFFF] border-3 border-[#171717] rounded-xl p-6 sm:p-9 shadow-[6px_6px_0px_#171717] relative z-10">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col justify-center items-center p-4 sm:p-6 nb-pattern-grid selection:bg-[var(--lime)] selection:text-[var(--ink)]">
+      <div className="w-full max-w-xl bg-[var(--surface)] border-3 border-[var(--border)] rounded-xl p-6 sm:p-9 shadow-[6px_6px_0px_rgba(35,61,51,0.14)] relative z-10">
         {/* Brand Logo Header */}
-        <div className="flex items-center justify-between pb-4 border-b-2 border-[#171717] mb-6">
+        <div className="flex items-center justify-between pb-4 border-b-2 border-[var(--border)] mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#70E000] border-2 border-[#171717] shadow-[2px_2px_0px_#171717] flex items-center justify-center font-display font-black text-lg text-[#171717]">
+            <div className="w-9 h-9 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] flex items-center justify-center font-display font-black text-lg text-[var(--ink)]">
               ₹
             </div>
             <div>
-              <span className="font-display font-black text-base tracking-tight text-[#171717]">
+              <span className="font-display font-black text-base tracking-tight text-[var(--ink)]">
                 FINVERA
               </span>
-              <p className="font-mono text-[10px] text-[#6B6B6B] font-bold">Personalized Onboarding</p>
+              <p className="font-mono text-[10px] text-[var(--muted)] font-bold">Personalized Onboarding</p>
             </div>
           </div>
 
           {step <= 7 && (
-            <span className="nb-tag bg-[#FFD84D] text-[#171717]">
+            <span className="nb-tag bg-[var(--yellow)] text-[var(--ink)]">
               STEP {step} / {totalSteps}
             </span>
           )}
@@ -90,10 +90,10 @@ export default function OnboardingPage() {
 
         {/* Step Progress Bar */}
         {step <= 7 && (
-          <div className="w-full h-3 bg-[#E5E5DE] border-2 border-[#171717] rounded-full overflow-hidden mb-6">
+          <div className="w-full h-3 bg-[var(--muted-light)] border-2 border-[var(--border)] rounded-full overflow-hidden mb-6">
             <div
               style={{ width: `${(step / totalSteps) * 100}%` }}
-              className="h-full bg-[#70E000] transition-all duration-200"
+              className="h-full bg-[var(--lime)] transition-all duration-200"
             />
           </div>
         )}
@@ -102,17 +102,17 @@ export default function OnboardingPage() {
         {step === 1 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#6C8CFF] text-[#171717] mb-2">LET&apos;S GET STARTED</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--blue)] text-[var(--ink)] mb-2">LET&apos;S GET STARTED</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 WHAT SHOULD WE CALL YOU?
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 Your name will appear on your learning dashboard, certificate rank, and simulation holdings.
               </p>
             </div>
 
             <div>
-              <label className="font-display font-bold text-xs uppercase tracking-wider text-[#171717] block mb-2">
+              <label className="font-display font-bold text-xs uppercase tracking-wider text-[var(--ink)] block mb-2">
                 Your First Name / Nickname
               </label>
               <input
@@ -139,11 +139,11 @@ export default function OnboardingPage() {
         {step === 2 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#B99CFF] text-[#171717] mb-2">PERSONALIZED COHORT</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--lavender)] text-[var(--ink)] mb-2">PERSONALIZED COHORT</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 WHAT&apos;S YOUR LIFE STAGE?
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 We calibrate curriculum priorities, tax regimes, and simulations to your stage.
               </p>
             </div>
@@ -160,24 +160,24 @@ export default function OnboardingPage() {
                 <button
                   key={opt.id}
                   onClick={() => setAgeGroup(opt.id)}
-                  className={`p-4 rounded-lg border-2 border-[#171717] text-left transition-all cursor-pointer ${
+                  className={`p-4 rounded-lg border-2 border-[var(--border)] text-left transition-all cursor-pointer ${
                     ageGroup === opt.id
-                      ? 'bg-[#70E000] shadow-[4px_4px_0px_#171717] translate-x-[-1px] translate-y-[-1px]'
-                      : 'bg-[#FFFFFF] hover:bg-[#FAFAF7]'
+                      ? 'bg-[var(--lime)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)] translate-x-[-1px] translate-y-[-1px]'
+                      : 'bg-[var(--surface)] hover:bg-[var(--surface-raised)]'
                   }`}
                 >
-                  <p className="font-display font-black text-base text-[#171717]">{opt.label}</p>
-                  <p className="text-xs text-[#171717] opacity-80 mt-0.5">{opt.desc}</p>
+                  <p className="font-display font-black text-base text-[var(--ink)]">{opt.label}</p>
+                  <p className="text-xs text-[var(--ink)] opacity-80 mt-0.5">{opt.desc}</p>
                 </button>
               ))}
             </div>
 
             {/* Preview Banner */}
-            <div className="p-3.5 bg-[#FAFAF7] border-2 border-[#171717] rounded-lg text-xs">
-              <span className="font-display font-bold text-[#171717] block mb-1">
+            <div className="p-3.5 bg-[var(--surface-raised)] border-2 border-[var(--border)] rounded-lg text-xs">
+              <span className="font-display font-bold text-[var(--ink)] block mb-1">
                 Target Pathway: {selectedAgeCohort.title}
               </span>
-              <p className="text-[#6B6B6B]">{selectedAgeCohort.tagline}</p>
+              <p className="text-[var(--muted)]">{selectedAgeCohort.tagline}</p>
             </div>
 
             <div className="flex gap-3">
@@ -201,11 +201,11 @@ export default function OnboardingPage() {
         {step === 3 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#FFD84D] text-[#171717] mb-2">CASH FLOW SOURCE</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--yellow)] text-[var(--ink)] mb-2">CASH FLOW SOURCE</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 WHAT IS YOUR CURRENT STATUS?
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 Helps us explain emergency funds, salary slips, or variable freelance revenue.
               </p>
             </div>
@@ -222,17 +222,17 @@ export default function OnboardingPage() {
                 <button
                   key={opt.id}
                   onClick={() => setOccupation(opt.id)}
-                  className={`w-full p-3.5 rounded-lg border-2 border-[#171717] text-left transition-all flex items-center justify-between cursor-pointer ${
+                  className={`w-full p-3.5 rounded-lg border-2 border-[var(--border)] text-left transition-all flex items-center justify-between cursor-pointer ${
                     occupation === opt.id
-                      ? 'bg-[#FFD84D] shadow-[3px_3px_0px_#171717]'
-                      : 'bg-[#FFFFFF] hover:bg-[#FAFAF7]'
+                      ? 'bg-[var(--yellow)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)]'
+                      : 'bg-[var(--surface)] hover:bg-[var(--surface-raised)]'
                   }`}
                 >
                   <div>
-                    <p className="font-display font-black text-sm text-[#171717]">{opt.title}</p>
-                    <p className="text-xs text-[#6B6B6B] mt-0.5">{opt.desc}</p>
+                    <p className="font-display font-black text-sm text-[var(--ink)]">{opt.title}</p>
+                    <p className="text-xs text-[var(--muted)] mt-0.5">{opt.desc}</p>
                   </div>
-                  {occupation === opt.id && <Check className="w-5 h-5 text-[#171717] stroke-[3]" />}
+                  {occupation === opt.id && <Check className="w-5 h-5 text-[var(--ink)] stroke-[3]" />}
                 </button>
               ))}
             </div>
@@ -258,11 +258,11 @@ export default function OnboardingPage() {
         {step === 4 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#6C8CFF] text-[#171717] mb-2">STARTING LINE</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--blue)] text-[var(--ink)] mb-2">STARTING LINE</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 HOW FAMILIAR ARE YOU WITH FINANCE?
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 Zero shame. We calibrate plain-English explanations accordingly.
               </p>
             </div>
@@ -278,17 +278,17 @@ export default function OnboardingPage() {
                 <button
                   key={opt.id}
                   onClick={() => setKnowledgeLevel(opt.id)}
-                  className={`w-full p-4 rounded-lg border-2 border-[#171717] text-left transition-all flex items-center justify-between cursor-pointer ${
+                  className={`w-full p-4 rounded-lg border-2 border-[var(--border)] text-left transition-all flex items-center justify-between cursor-pointer ${
                     knowledgeLevel === opt.id
-                      ? 'bg-[#70E000] shadow-[4px_4px_0px_#171717]'
-                      : 'bg-[#FFFFFF] hover:bg-[#FAFAF7]'
+                      ? 'bg-[var(--lime)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)]'
+                      : 'bg-[var(--surface)] hover:bg-[var(--surface-raised)]'
                   }`}
                 >
                   <div>
-                    <p className="font-display font-black text-base text-[#171717]">{opt.title}</p>
-                    <p className="text-xs text-[#171717] opacity-80 mt-0.5">{opt.desc}</p>
+                    <p className="font-display font-black text-base text-[var(--ink)]">{opt.title}</p>
+                    <p className="text-xs text-[var(--ink)] opacity-80 mt-0.5">{opt.desc}</p>
                   </div>
-                  {knowledgeLevel === opt.id && <Check className="w-5 h-5 text-[#171717] stroke-[3]" />}
+                  {knowledgeLevel === opt.id && <Check className="w-5 h-5 text-[var(--ink)] stroke-[3]" />}
                 </button>
               ))}
             </div>
@@ -314,11 +314,11 @@ export default function OnboardingPage() {
         {step === 5 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#B99CFF] text-[#171717] mb-2">CURRICULUM PRIORITIES</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--lavender)] text-[var(--ink)] mb-2">CURRICULUM PRIORITIES</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 WHAT WOULD YOU LIKE TO MASTER FIRST?
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 Select as many as you like. We will prioritize these modules on your dashboard.
               </p>
             </div>
@@ -330,10 +330,10 @@ export default function OnboardingPage() {
                   <button
                     key={topic}
                     onClick={() => toggleTopic(topic)}
-                    className={`px-3.5 py-2 rounded-lg border-2 border-[#171717] text-xs font-display font-bold transition-all cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-lg border-2 border-[var(--border)] text-xs font-display font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#70E000] text-[#171717] shadow-[3px_3px_0px_#171717] translate-x-[-1px] translate-y-[-1px]'
-                        : 'bg-[#FFFFFF] text-[#6B6B6B] hover:text-[#171717]'
+                        ? 'bg-[var(--lime)] text-[var(--ink)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] translate-x-[-1px] translate-y-[-1px]'
+                        : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {isSelected ? '✓ ' : '+ '}
@@ -364,11 +364,11 @@ export default function OnboardingPage() {
         {step === 6 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#FF6B6B] text-[#171717] mb-2">VOLATILITY DISCIPLINE</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--coral)] text-[var(--ink)] mb-2">VOLATILITY DISCIPLINE</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 HOW DO YOU REACT TO VOLATILITY?
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 If the stock market falls 10% in a week, what is your instinct?
               </p>
             </div>
@@ -384,17 +384,17 @@ export default function OnboardingPage() {
                 <button
                   key={opt.id}
                   onClick={() => setRiskComfort(opt.id)}
-                  className={`w-full p-4 rounded-lg border-2 border-[#171717] text-left transition-all flex items-center justify-between cursor-pointer ${
+                  className={`w-full p-4 rounded-lg border-2 border-[var(--border)] text-left transition-all flex items-center justify-between cursor-pointer ${
                     riskComfort === opt.id
-                      ? 'bg-[#FFD84D] shadow-[4px_4px_0px_#171717]'
-                      : 'bg-[#FFFFFF] hover:bg-[#FAFAF7]'
+                      ? 'bg-[var(--yellow)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)]'
+                      : 'bg-[var(--surface)] hover:bg-[var(--surface-raised)]'
                   }`}
                 >
                   <div>
-                    <p className="font-display font-black text-base text-[#171717]">{opt.title}</p>
-                    <p className="text-xs text-[#171717] opacity-80 mt-0.5">{opt.desc}</p>
+                    <p className="font-display font-black text-base text-[var(--ink)]">{opt.title}</p>
+                    <p className="text-xs text-[var(--ink)] opacity-80 mt-0.5">{opt.desc}</p>
                   </div>
-                  {riskComfort === opt.id && <Check className="w-5 h-5 text-[#171717] stroke-[3]" />}
+                  {riskComfort === opt.id && <Check className="w-5 h-5 text-[var(--ink)] stroke-[3]" />}
                 </button>
               ))}
             </div>
@@ -420,33 +420,33 @@ export default function OnboardingPage() {
         {step === 7 && (
           <div className="space-y-6">
             <div>
-              <span className="nb-tag bg-[#70E000] text-[#171717] mb-2">READY TO LAUNCH</span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#171717] mt-1">
+              <span className="nb-tag bg-[var(--lime)] text-[var(--ink)] mb-2">READY TO LAUNCH</span>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[var(--ink)] mt-1">
                 YOUR LEARNER PROFILE
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 font-medium">
                 Everything is personalized and ready for your first financial milestone.
               </p>
             </div>
 
-            <div className="bg-[#FAFAF7] border-2 border-[#171717] rounded-xl p-4 space-y-3">
-              <div className="flex justify-between items-center text-xs pb-2 border-b border-[#171717]/20">
-                <span className="font-medium text-[#6B6B6B]">Display Name:</span>
-                <span className="font-display font-extrabold text-[#171717]">{name}</span>
+            <div className="bg-[var(--surface-raised)] border-2 border-[var(--border)] rounded-xl p-4 space-y-3">
+              <div className="flex justify-between items-center text-xs pb-2 border-b border-[var(--border)]/20">
+                <span className="font-medium text-[var(--muted)]">Display Name:</span>
+                <span className="font-display font-extrabold text-[var(--ink)]">{name}</span>
               </div>
-              <div className="flex justify-between items-center text-xs pb-2 border-b border-[#171717]/20">
-                <span className="font-medium text-[#6B6B6B]">Age Cohort:</span>
-                <span className="font-display font-extrabold text-[#171717]">{ageGroup}</span>
+              <div className="flex justify-between items-center text-xs pb-2 border-b border-[var(--border)]/20">
+                <span className="font-medium text-[var(--muted)]">Age Cohort:</span>
+                <span className="font-display font-extrabold text-[var(--ink)]">{ageGroup}</span>
               </div>
-              <div className="flex justify-between items-center text-xs pb-2 border-b border-[#171717]/20">
-                <span className="font-medium text-[#6B6B6B]">Starting Capital:</span>
-                <span className="font-mono font-black text-[#70E000] bg-[#171717] px-2 py-0.5 rounded">
+              <div className="flex justify-between items-center text-xs pb-2 border-b border-[var(--border)]/20">
+                <span className="font-medium text-[var(--muted)]">Starting Capital:</span>
+                <span className="font-mono font-black text-[var(--positive)] bg-[var(--ink)] px-2 py-0.5 rounded">
                   ₹1,00,000 Virtual Cash
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="font-medium text-[#6B6B6B]">Starting XP:</span>
-                <span className="font-mono font-bold text-[#171717]">50 Bonus XP</span>
+                <span className="font-medium text-[var(--muted)]">Starting XP:</span>
+                <span className="font-mono font-bold text-[var(--ink)]">50 Bonus XP</span>
               </div>
             </div>
 
@@ -471,25 +471,25 @@ export default function OnboardingPage() {
         {/* STEP 8: CELEBRATION / FINISHED */}
         {step === 8 && (
           <div className="text-center space-y-6 py-4">
-            <div className="w-16 h-16 rounded-xl bg-[#70E000] border-3 border-[#171717] shadow-[4px_4px_0px_#171717] flex items-center justify-center font-display font-black text-3xl mx-auto">
+            <div className="w-16 h-16 rounded-xl bg-[var(--lime)] border-3 border-[var(--border)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)] flex items-center justify-center font-display font-black text-3xl mx-auto">
               ✓
             </div>
 
             <div>
-              <span className="nb-sticker bg-[#FFD84D] text-[#171717]">
+              <span className="nb-sticker bg-[var(--yellow)] text-[var(--ink)]">
                 PROFILE ACTIVATED!
               </span>
-              <h2 className="font-display font-black text-3xl text-[#171717] mt-2">
+              <h2 className="font-display font-black text-3xl text-[var(--ink)] mt-2">
                 WELCOME ABOARD, {name.toUpperCase()}!
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 max-w-sm mx-auto font-medium">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 max-w-sm mx-auto font-medium">
                 Your ₹1,00,000 virtual portfolio has been credited, and Level 1 lessons are unlocked.
               </p>
             </div>
 
             <button
               onClick={() => router.push('/dashboard')}
-              className="nb-btn nb-btn-primary w-full py-4 text-base shadow-[5px_5px_0px_#171717]"
+              className="nb-btn nb-btn-primary w-full py-4 text-base shadow-[5px_5px_0px_rgba(35,61,51,0.14)]"
             >
               <span>ENTER YOUR DASHBOARD</span>
               <ArrowRight className="w-5 h-5 stroke-[2.5]" />

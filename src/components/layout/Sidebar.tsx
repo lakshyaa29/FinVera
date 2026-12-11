@@ -16,6 +16,7 @@ import {
   Zap,
   ChevronRight,
   LogOut,
+  Gamepad2,
 } from 'lucide-react';
 import { useUserState } from '../../context/UserStateContext';
 
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: '/calculators', label: 'Calculators', icon: Calculator, badge: '5 Tools' },
   { href: '/glossary', label: 'Glossary', icon: BookOpen },
   { href: '/health', label: 'Money Health', icon: Activity },
+  { href: '/games', label: 'Game Center', icon: Gamepad2, badge: '4 Games' },
   { href: '/achievements', label: 'Achievements', icon: Award },
   { href: '/profile', label: 'Profile & Settings', icon: User },
 ];
@@ -41,19 +43,19 @@ export function Sidebar() {
         <Link href="/dashboard" className="group block">
           <div className="flex items-center gap-2.5">
             {/* FinVera Neo-Brutalist Emblem */}
-            <div className="w-10 h-10 rounded-lg bg-[#70E000] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] flex items-center justify-center font-display font-black text-xl text-[#171717] group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-[1px_1px_0px_#171717] transition-all">
+            <div className="w-10 h-10 rounded-lg bg-[var(--lime)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] flex items-center justify-center font-display font-black text-xl text-[var(--ink)] group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-[1px_1px_0px_rgba(35,61,51,0.14)] transition-all">
               ₹
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-display font-black text-lg tracking-tight text-[#171717]">
+                <span className="font-display font-black text-lg tracking-tight text-[var(--ink)]">
                   FINVERA
                 </span>
-                <span className="font-mono text-[10px] font-bold px-1.5 py-0.2 bg-[#FFD84D] text-[#171717] border border-[#171717] rounded">
+                <span className="font-mono text-[10px] font-bold px-1.5 py-0.2 bg-[var(--yellow)] text-[var(--ink)] border border-[var(--border)] rounded">
                   EDU
                 </span>
               </div>
-              <p className="font-mono text-[10px] text-[#6B6B6B] font-bold uppercase tracking-wider">
+              <p className="font-mono text-[10px] text-[var(--muted)] font-bold uppercase tracking-wider">
                 Financial Learning
               </p>
             </div>
@@ -62,21 +64,21 @@ export function Sidebar() {
       </div>
 
       {/* Gamification Status Widget */}
-      <div className="mb-4 p-3.5 bg-[#FFFFFF] border border-[#d9d9cf] rounded-xl">
+      <div className="mb-4 p-3.5 bg-[var(--surface)] border border-[var(--tone-d9d9cf)] rounded-xl">
         <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-1 text-[#171717] font-display font-extrabold text-xs">
-            <Flame className="w-4 h-4 fill-[#FFD84D] text-[#171717]" />
+          <div className="flex items-center gap-1 text-[var(--ink)] font-display font-extrabold text-xs">
+            <Flame className="w-4 h-4 fill-[var(--yellow)] text-[var(--ink)]" />
             <span>{progress.streakDays} Day Streak</span>
           </div>
-          <div className="flex items-center gap-1 font-mono font-black text-xs text-[#171717] bg-[#70E000] px-1.5 py-0.5 border border-[#171717] rounded">
-            <Zap className="w-3 h-3 fill-[#171717]" />
+          <div className="flex items-center gap-1 font-mono font-black text-xs text-[var(--ink)] bg-[var(--lime)] px-1.5 py-0.5 border border-[var(--border)] rounded">
+            <Zap className="w-3 h-3 fill-[var(--ink)]" />
             <span>{progress.xp} XP</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#171717]/20">
-          <span className="font-medium text-[#6B6B6B]">Your level</span>
-          <span className="font-display font-bold text-[#171717]">
+        <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[var(--border)]/20">
+          <span className="font-medium text-[var(--muted)]">Your level</span>
+          <span className="font-display font-bold text-[var(--ink)]">
             {progress.levelTitle}
           </span>
         </div>
@@ -95,14 +97,14 @@ export function Sidebar() {
               aria-current={isActive ? 'page' : undefined}
               className={`flex items-center justify-between px-3 py-3 rounded-lg text-sm font-display font-semibold transition-all duration-100 ${
                 isActive
-                  ? 'bg-[#70E000] text-[#171717] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] translate-x-0.5'
-                  : 'text-[#171717] hover:bg-[#E5E5DE] border-2 border-transparent'
+                  ? 'bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] translate-x-0.5'
+                  : 'text-[var(--ink)] hover:bg-[var(--muted-light)] border-2 border-transparent'
               }`}
             >
               <div className="flex items-center gap-2.5">
                 <Icon
                   className={`w-4 h-4 ${
-                    isActive ? 'stroke-[2.5px] text-[#171717]' : 'stroke-2 text-[#6B6B6B]'
+                    isActive ? 'stroke-[2.5px] text-[var(--ink)]' : 'stroke-2 text-[var(--muted)]'
                   }`}
                 />
                 <span>{item.label}</span>
@@ -111,8 +113,8 @@ export function Sidebar() {
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-bold border ${
                     isActive
-                      ? 'bg-[#FFFFFF] text-[#171717] border-[#171717]'
-                      : 'bg-[#E5E5DE] text-[#6B6B6B] border-transparent'
+                      ? 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]'
+                      : 'bg-[var(--muted-light)] text-[var(--muted)] border-transparent'
                   }`}
                 >
                   {item.badge}
@@ -124,26 +126,26 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom Profile Widget */}
-      <div className="pt-4 mt-auto border-t border-[#d6d6cb] flex items-center gap-2">
+      <div className="pt-4 mt-auto border-t border-[var(--tone-cdd9d1)] flex items-center gap-2">
         <Link
           href="/profile"
-          className="flex-1 flex items-center gap-2.5 p-2 bg-[#FFFFFF] border-2 border-[#171717] rounded-lg shadow-[2px_2px_0px_#171717] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#171717] transition-all group min-w-0"
+          className="flex-1 flex items-center gap-2.5 p-2 bg-[var(--surface)] border-2 border-[var(--border)] rounded-lg shadow-[2px_2px_0px_rgba(35,61,51,0.14)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_rgba(35,61,51,0.14)] transition-all group min-w-0"
         >
-          <div className="w-8 h-8 rounded-md bg-[#dcd2f1] border border-[#171717] flex items-center justify-center font-display font-black text-[#171717] text-xs shrink-0">
+          <div className="w-8 h-8 rounded-md bg-[var(--tone-dcd2f1)] border border-[var(--border)] flex items-center justify-center font-display font-black text-[var(--ink)] text-xs shrink-0">
             {profile.name ? profile.name[0].toUpperCase() : 'U'}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-display font-extrabold text-[#171717] truncate">
+            <p className="text-xs font-display font-extrabold text-[var(--ink)] truncate">
               {profile.name}
             </p>
-            <p className="font-mono text-[10px] text-[#6B6B6B]">Age: {profile.ageGroup}</p>
+            <p className="font-mono text-[10px] text-[var(--muted)]">Age: {profile.ageGroup}</p>
           </div>
-          <ChevronRight className="w-4 h-4 text-[#171717] shrink-0" />
+          <ChevronRight className="w-4 h-4 text-[var(--ink)] shrink-0" />
         </Link>
 
         <button
           onClick={() => logout()}
-          className="w-9 h-9 rounded-lg bg-[#FFFFFF] border-2 border-[#171717] shadow-[2px_2px_0px_#171717] hover:bg-[#FF8FAB] flex items-center justify-center text-[#171717] transition-colors shrink-0 cursor-pointer"
+          className="w-9 h-9 rounded-lg bg-[var(--surface)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] hover:bg-[var(--tone-dec9cf)] flex items-center justify-center text-[var(--ink)] transition-colors shrink-0 cursor-pointer"
           title="Logout"
           aria-label="Logout"
         >

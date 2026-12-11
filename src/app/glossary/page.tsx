@@ -138,41 +138,41 @@ function PlayableGlossaryContent() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto pb-12">
       {/* 1. Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b-3 border-[#171717]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b-3 border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="nb-sticker bg-[#70E000] text-[#171717]">
+            <span className="nb-sticker bg-[var(--lime)] text-[var(--ink)]">
               <Sparkles className="w-3.5 h-3.5" />
               MONEY WORDS, MADE SIMPLE
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black font-space-grotesk text-[#171717] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black font-space-grotesk text-[var(--ink)] tracking-tight">
             Make sense of money terms
           </h1>
-          <p className="text-xs sm:text-sm font-medium text-[#171717]/80 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm font-medium text-[var(--ink)]/80 mt-1 max-w-2xl">
             Find a term, see how it works, and try it yourself. Everyday examples make new concepts easier to remember.
           </p>
         </div>
 
         {/* Global Progress Metrics Card */}
-        <div className="p-4 rounded-xl bg-[#FFFFFF] border-3 border-[#171717] shadow-[4px_4px_0px_#171717] flex items-center gap-5 shrink-0">
+        <div className="p-4 rounded-xl bg-[var(--surface)] border-3 border-[var(--border)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)] flex items-center gap-5 shrink-0">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#171717] mb-1">
-              <Star className="w-4 h-4 fill-[#FFD84D] text-[#171717]" />
+            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--ink)] mb-1">
+              <Star className="w-4 h-4 fill-[var(--yellow)] text-[var(--ink)]" />
               <span>MASTERY: {masteredCount} / {totalConceptsCount}</span>
             </div>
-            <div className="w-36 bg-[#E5E5DE] border-2 border-[#171717] rounded-full h-3 overflow-hidden">
+            <div className="w-36 bg-[var(--muted-light)] border-2 border-[var(--border)] rounded-full h-3 overflow-hidden">
               <div
                 style={{ width: `${masteryPercentage}%` }}
-                className="bg-[#70E000] h-full transition-all duration-300 border-r border-[#171717]"
+                className="bg-[var(--lime)] h-full transition-all duration-300 border-r border-[var(--border)]"
               />
             </div>
           </div>
 
-          <div className="border-l-2 border-[#171717] pl-4 space-y-0.5 text-right">
-            <span className="text-[10px] text-[#6B6B6B] font-mono font-bold uppercase block">Total XP</span>
-            <span className="text-sm font-black font-space-grotesk text-[#171717] bg-[#FFD84D] px-2 py-0.5 rounded border border-[#171717] flex items-center justify-end gap-1">
-              <Zap className="w-3.5 h-3.5 fill-[#171717]" />
+          <div className="border-l-2 border-[var(--border)] pl-4 space-y-0.5 text-right">
+            <span className="text-[10px] text-[var(--muted)] font-mono font-bold uppercase block">Total XP</span>
+            <span className="text-sm font-black font-space-grotesk text-[var(--ink)] bg-[var(--yellow)] px-2 py-0.5 rounded border border-[var(--border)] flex items-center justify-end gap-1">
+              <Zap className="w-3.5 h-3.5 fill-[var(--ink)]" />
               {progress.xp} XP
             </span>
           </div>
@@ -187,18 +187,18 @@ function PlayableGlossaryContent() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Smart Search Bar */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#171717] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.5]" />
+            <Search className="w-4 h-4 text-[var(--ink)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.5]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search concepts or try 'money growing', 'putting money every month'..."
-              className="w-full bg-[#FFFFFF] border-3 border-[#171717] pl-11 pr-14 py-3 rounded-xl text-xs sm:text-sm font-medium text-[#171717] placeholder-[#6B6B6B] shadow-[3px_3px_0px_#171717] focus:outline-none focus:bg-[#FFF9E6] transition-colors"
+              className="w-full bg-[var(--surface)] border-3 border-[var(--border)] pl-11 pr-14 py-3 rounded-xl text-xs sm:text-sm font-medium text-[var(--ink)] placeholder-[var(--muted)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] focus:outline-none focus:bg-[var(--tone-f4efe5)] transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold bg-[#E5E5DE] px-2 py-0.5 rounded border border-[#171717] text-[#171717] hover:bg-[#FF8FAB] cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold bg-[var(--muted-light)] px-2 py-0.5 rounded border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--tone-dec9cf)] cursor-pointer"
               >
                 CLEAR
               </button>
@@ -206,13 +206,13 @@ function PlayableGlossaryContent() {
           </div>
 
           {/* View Mode Toggle */}
-          <div className="flex p-1 rounded-xl bg-[#F8F8F3] border-3 border-[#171717] shadow-[3px_3px_0px_#171717] self-start sm:self-auto shrink-0 gap-1">
+          <div className="flex p-1 rounded-xl bg-[var(--bg)] border-3 border-[var(--border)] shadow-[3px_3px_0px_rgba(35,61,51,0.14)] self-start sm:self-auto shrink-0 gap-1">
             <button
               onClick={() => setViewMode('map')}
               className={`px-3.5 py-2 rounded-lg text-xs font-space-grotesk font-black transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === 'map'
-                  ? 'bg-[#70E000] text-[#171717] border-2 border-[#171717] shadow-[2px_2px_0px_#171717]'
-                  : 'text-[#171717] hover:bg-[#FFFFFF] border-2 border-transparent'
+                  ? 'bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--surface)] border-2 border-transparent'
               }`}
             >
               <Map className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -222,8 +222,8 @@ function PlayableGlossaryContent() {
               onClick={() => setViewMode('cards')}
               className={`px-3.5 py-2 rounded-lg text-xs font-space-grotesk font-black transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === 'cards'
-                  ? 'bg-[#70E000] text-[#171717] border-2 border-[#171717] shadow-[2px_2px_0px_#171717]'
-                  : 'text-[#171717] hover:bg-[#FFFFFF] border-2 border-transparent'
+                  ? 'bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--surface)] border-2 border-transparent'
               }`}
             >
               <Grid className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -233,8 +233,8 @@ function PlayableGlossaryContent() {
               onClick={() => setViewMode('compare')}
               className={`px-3.5 py-2 rounded-lg text-xs font-space-grotesk font-black transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === 'compare'
-                  ? 'bg-[#70E000] text-[#171717] border-2 border-[#171717] shadow-[2px_2px_0px_#171717]'
-                  : 'text-[#171717] hover:bg-[#FFFFFF] border-2 border-transparent'
+                  ? 'bg-[var(--lime)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--surface)] border-2 border-transparent'
               }`}
             >
               <Scale className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -245,13 +245,13 @@ function PlayableGlossaryContent() {
 
         {/* Smart Search Suggestion Chips */}
         {!searchQuery && (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#171717] pt-0.5">
-            <span className="text-[11px] font-mono font-bold text-[#6B6B6B]">Try searching:</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--ink)] pt-0.5">
+            <span className="text-[11px] font-mono font-bold text-[var(--muted)]">Try searching:</span>
             {SEARCH_SUGGESTIONS.map((s) => (
               <button
                 key={s.label}
                 onClick={() => setSearchQuery(s.query)}
-                className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border-2 border-[#171717] shadow-[1px_1px_0px_#171717] text-[#171717] hover:bg-[#FFD84D] text-[11px] font-bold transition-all cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[var(--surface)] border-2 border-[var(--border)] shadow-[1px_1px_0px_rgba(35,61,51,0.14)] text-[var(--ink)] hover:bg-[var(--yellow)] text-[11px] font-bold transition-all cursor-pointer"
               >
                 &ldquo;{s.label}&rdquo;
               </button>
@@ -273,15 +273,15 @@ function PlayableGlossaryContent() {
                 <button
                   key={c.label}
                   onClick={() => setSelectedCategory(c.cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-space-grotesk font-black whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 border-2 border-[#171717] cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-space-grotesk font-black whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 border-2 border-[var(--border)] cursor-pointer ${
                     isSelected
-                      ? 'bg-[#FFD84D] text-[#171717] shadow-[2px_2px_0px_#171717] -translate-y-0.5'
-                      : 'bg-[#FFFFFF] text-[#171717] shadow-[1px_1px_0px_#171717] hover:bg-[#F8F8F3]'
+                      ? 'bg-[var(--yellow)] text-[var(--ink)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] -translate-y-0.5'
+                      : 'bg-[var(--surface)] text-[var(--ink)] shadow-[1px_1px_0px_rgba(35,61,51,0.14)] hover:bg-[var(--bg)]'
                   }`}
                 >
                   <span>{c.emoji}</span>
                   <span>{c.label}</span>
-                  <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[#F8F8F3] border border-[#171717]">
+                  <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[var(--bg)] border border-[var(--border)]">
                     {count}
                   </span>
                 </button>
@@ -303,10 +303,10 @@ function PlayableGlossaryContent() {
       {viewMode === 'cards' && (
         <div>
           {filteredConcepts.length === 0 ? (
-            <div className="p-12 rounded-xl bg-[#FFFFFF] border-3 border-[#171717] shadow-[4px_4px_0px_#171717] text-center space-y-3">
-              <BookMarked className="w-10 h-10 text-[#171717] mx-auto stroke-[2]" />
-              <p className="text-base font-black font-space-grotesk text-[#171717]">No financial concepts match your search</p>
-              <p className="text-xs text-[#6B6B6B] font-medium">
+            <div className="p-12 rounded-xl bg-[var(--surface)] border-3 border-[var(--border)] shadow-[4px_4px_0px_rgba(35,61,51,0.14)] text-center space-y-3">
+              <BookMarked className="w-10 h-10 text-[var(--ink)] mx-auto stroke-[2]" />
+              <p className="text-base font-black font-space-grotesk text-[var(--ink)]">No financial concepts match your search</p>
+              <p className="text-xs text-[var(--muted)] font-medium">
                 Try searching for &apos;SIP&apos;, &apos;Inflation&apos;, &apos;Compounding&apos;, or &apos;Diversification&apos;.
               </p>
               <button
@@ -314,7 +314,7 @@ function PlayableGlossaryContent() {
                   setSearchQuery('');
                   setSelectedCategory('All');
                 }}
-                className="mt-2 px-4 py-2 rounded-lg bg-[#FFD84D] border-2 border-[#171717] shadow-[2px_2px_0px_#171717] text-xs font-black font-space-grotesk text-[#171717] hover:bg-[#70E000] transition-colors cursor-pointer"
+                className="mt-2 px-4 py-2 rounded-lg bg-[var(--yellow)] border-2 border-[var(--border)] shadow-[2px_2px_0px_rgba(35,61,51,0.14)] text-xs font-black font-space-grotesk text-[var(--ink)] hover:bg-[var(--lime)] transition-colors cursor-pointer"
               >
                 RESET FILTERS
               </button>
@@ -353,7 +353,7 @@ function PlayableGlossaryContent() {
 export default function GlossaryPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="text-[#171717] font-mono text-sm">Loading Playable Glossary...</div>}>
+      <Suspense fallback={<div className="text-[var(--ink)] font-mono text-sm">Loading Playable Glossary...</div>}>
         <PlayableGlossaryContent />
       </Suspense>
     </AppShell>

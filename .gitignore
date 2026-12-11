@@ -1,5 +1,8 @@
 node_modules/
 .next/
+.next-review3/
+.next-review3-build/
+.data-review3/
 .env*
 *.tsbuildinfo
 /data/

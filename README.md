@@ -1,23 +1,65 @@
 # FinVera
 
-An interactive financial learning app built with Next.js, React, and PostgreSQL.
+FinVera is an educational financial-literacy app with interactive lessons, calculations, games, and a virtual investment portfolio. The Review III update adds quiz-evidence recommendations, a calmer green and neutral palette with Light/Dark/System themes, server-confirmed trades, recoverable progress saves, and targeted correctness and access fixes.
 
-## Local development
+## Deployed Review III version
 
-Run `npm ci` and `npm run dev`. Without a database URL, development data is stored in the ignored `.data` directory.
+This repository root contains the Groww-inspired PBL 3 application from `PBL3/FInVera API/FInVera/FInVera`. The original local Review III copy and its presentation evidence remain in the PBL3 folder.
 
-## Vercel deployment
+The website deploys from `main` to Vercel at https://finvera-nine.vercel.app. Production uses the connected Neon Free PostgreSQL database and private `JWT_SECRET` and `GEMINI_API_KEY` environment variables. After pulling the database environment, run `npm run db:migrate` to apply the idempotent base schema and Review III progress columns. Environment files and local accounts are excluded from Git.
 
-Import this GitHub repository into Vercel with the Next.js preset and repository root as the root directory. Use `npm ci` for installation and `npm run build` for builds.
+## Run locally
 
-Connect the Neon Free database and configure a private `JWT_SECRET` environment variable for production and preview. The app accepts `DATABASE_URL` or `POSTGRES_URL`. Keep secrets in Vercel and ignored local environment files.
+Use the existing Node.js installation and dependencies. If installing on another machine, run `npm ci` first. Copy `.env.example` to `.env.local` and supply your own Gemini key and session secret. Never share `.env.local`.
 
-Pull development environment variables with `vercel env pull .env.local`, then run `npm run db:migrate` once to create the tables. The migration is idempotent. Accounts, progress, portfolios, and assessment results are saved in PostgreSQL; hosted deployments never fall back to local files.
+```powershell
+npm run dev -- --port 3013
+```
 
-Email/password signup and guest access are available in production. Simulated SMS, Google, and Apple sign-in endpoints are disabled in production until real identity verification is implemented.
+Open http://localhost:3013. The Windows demonstration uses Webpack and a fresh `.next-review3` output folder because the original ZIP contains build caches from another machine. `FINVERA_DIST_DIR` can override the output folder. The default data store is `.data/finvera_db.json`; `FINVERA_DATA_DIR` can select an isolated demonstration folder.
 
-Pushes to `main` deploy automatically through the Vercel GitHub integration.
+## Check the project
 
-## Validation
+```powershell
+npm run typecheck
+npm test
+npm run build
+```
 
-Run `npm run typecheck` and `npm run build`.
+For a build while the dev server is running, set a separate output folder first:
+
+```powershell
+$env:FINVERA_DIST_DIR='.next-review3-build'
+npm run build
+Remove-Item Env:FINVERA_DIST_DIR
+```
+
+## Implemented educational scope
+
+- 30 lessons over six levels, four money missions, four games, 14 playable glossary concepts, five calculators, and seven illustrative assets.
+- Guest and email/password sessions, learner preferences and onboarding, progress, XP, achievements, and a five-question self-reported health check.
+- Server-graded lesson checks with saved attempts, an explained rule-based recommendation, and six topic summaries. Quiz accuracy is activity evidence, not a validated financial-readiness measure.
+- Virtual buy/sell execution using catalog prices, validated integer units, serialized learner mutations, confirmed balances, and transaction history.
+- Zero-return SIP and zero-interest EMI boundaries, with beginning-of-month deposits in the SIP/compound-growth estimate.
+- Vera's contextual streaming explanations, explicit answer completion, recoverable interruption handling, and retry controls. The external Gemini service requires a valid key and internet.
+- Ordered progress/profile/health saves with a visible retry banner, and a confirmed server reset of learning progress, health answers and the virtual portfolio. Reset preserves the learner profile.
+
+## Appearance
+
+Use the sun/moon button in the landing or application header to switch light/dark. Profile & Settings > Appearance offers Light, Dark and System. The choice stays in this browser, survives reloads and synchronizes across tabs. System follows device changes; theme initialization runs before paint. Shared colors cover the existing pages, charts, games, dialogs and tutor. Theme storage is separate from account learning data.
+
+The dedicated browser suite in `../../../review-3/verify-dark-mode.cjs` passed 28/28 checks; evidence includes real captures and six selected text-color contrast pairs. This is targeted verification, not a full accessibility audit.
+
+## Visual refinement
+
+The dashboard shows actual level completion in a theme-aware SVG ring. Growth projections use proportional principal/gain bars, exact selected-year values and a complete annual table. Select a bar by click or touch; use Left/Right, Home and End keys to move between years. The calculations are unchanged, and projections are illustrative. Dedicated browser checks passed 10/10; see `../../../review-3/evidence/visual-improvement-results.json`.
+
+## Access and storage boundaries
+
+The OTP screen is a development demonstration. It generates a single-use local code and sends no SMS. The universal `123456` bypass has been removed, and OTP endpoints are disabled in production. Unverified Google/Apple placeholder endpoints are disabled; a complete provider integration is future deployment work. Use email/password or guest access for the demonstration.
+
+Local JSON supports a single-process demo; it is not a multi-server database. Hosted deployments use PostgreSQL and never fall back to local files. `npm run db:migrate` applies the base schema and `migrations/003-review-iii-assessments.sql`, including quiz evidence and gamification fields. No live market feed, real-money transaction, or bank/broker connection is part of this educational scope.
+
+## Review III materials
+
+See `../../../review-3/` for the comparison with Review II, captured UI evidence, browser/API test report, presentation, report, user manual, and demonstration notes. The previous handover describes the earlier architecture; this README and the Review III evidence describe the updated behavior.

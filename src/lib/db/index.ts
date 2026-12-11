@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
+import { applySimulatedTrade, type TradeOrder } from '../trading';
+import { withUserLock } from '../server-lock';
 import {
   AgeGroup,
   Occupation,
@@ -40,66 +43,99 @@ export interface DbUserFullData {
   healthScores: Record<string, number>;
 }
 
-const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-const pgPool = connectionString
-  ? new Pool({ connectionString, max: 5, connectionTimeoutMillis: 10000 })
+const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const connectionUrl = databaseUrl ? new URL(databaseUrl) : null;
+if (connectionUrl?.searchParams.get('sslmode') === 'require') {
+  connectionUrl.searchParams.set('sslmode', 'verify-full');
+}
+const pgPool = connectionUrl
+  ? new Pool({ connectionString: connectionUrl.toString(), max: 5, connectionTimeoutMillis: 10000 })
   : null;
 
-// Local persistent JSON database file for zero-friction local development
-const LOCAL_DB_DIR = path.join(process.cwd(), '.data');
+import os from 'os';
+
+// Local persistent JSON database file for zero-friction local development & Vercel serverless
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const LOCAL_DB_DIR = process.env.FINVERA_DATA_DIR || (isServerless
+  ? path.join(os.tmpdir(), 'finvera_data')
+  : path.join(process.cwd(), '.data'));
 const LOCAL_DB_PATH = path.join(LOCAL_DB_DIR, 'finvera_db.json');
+const SEED_DATA_PATH = path.join(process.cwd(), 'src', 'data', 'initialDb.json');
 
 interface LocalDatabaseSchema {
   users: Record<string, DbUser>;
   user_progress: Record<string, UserProgress>;
   simulated_portfolios: Record<string, SimulatedPortfolio>;
   health_quiz_answers: Record<string, { scores: Record<string, number>; overallScore: number }>;
-  otps?: Record<string, { code: string; expiresAt: number }>;
+  otps?: Record<string, { code: string; expiresAt: number; attempts?: number }>;
+}
+
+let inMemoryDbCache: LocalDatabaseSchema | null = null;
+
+function getSeedDatabase(): LocalDatabaseSchema {
+  try {
+    if (fs.existsSync(SEED_DATA_PATH)) {
+      const seedContent = fs.readFileSync(SEED_DATA_PATH, 'utf-8');
+      const parsed = JSON.parse(seedContent);
+      if (!parsed.otps) parsed.otps = {};
+      return parsed;
+    }
+  } catch (err) {
+    console.warn('[FinVera DB] Seed database load skipped:', err);
+  }
+  return {
+    users: {},
+    user_progress: {},
+    simulated_portfolios: {},
+    health_quiz_answers: {},
+    otps: {},
+  };
 }
 
 function readLocalDb(): LocalDatabaseSchema {
-  if (process.env.VERCEL) {
+  if (isServerless) {
     throw new Error('Configure DATABASE_URL before using accounts on Vercel.');
   }
+  if (inMemoryDbCache) {
+    return structuredClone(inMemoryDbCache);
+  }
+
   try {
     if (!fs.existsSync(LOCAL_DB_DIR)) {
       fs.mkdirSync(LOCAL_DB_DIR, { recursive: true });
     }
     if (!fs.existsSync(LOCAL_DB_PATH)) {
-      const initial: LocalDatabaseSchema = {
-        users: {},
-        user_progress: {},
-        simulated_portfolios: {},
-        health_quiz_answers: {},
-        otps: {},
-      };
-      fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(initial, null, 2), 'utf-8');
-      return initial;
+      const initial = getSeedDatabase();
+      try {
+        fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(initial, null, 2), 'utf-8');
+      } catch {
+        // In read-only environments, write to disk may fail gracefully
+      }
+      inMemoryDbCache = initial;
+      return structuredClone(initial);
     }
     const data = fs.readFileSync(LOCAL_DB_PATH, 'utf-8');
     const parsed = JSON.parse(data);
     if (!parsed.otps) parsed.otps = {};
-    return parsed;
+    inMemoryDbCache = parsed;
+    return structuredClone(parsed);
   } catch (err) {
-    console.error('[FinVera DB] Error reading local db:', err);
-    return {
-      users: {},
-      user_progress: {},
-      simulated_portfolios: {},
-      health_quiz_answers: {},
-      otps: {},
-    };
+    console.error('[FinVera DB] Error reading local db, using seed fallback:', err);
+    const fallback = getSeedDatabase();
+    inMemoryDbCache = fallback;
+    return structuredClone(fallback);
   }
 }
 
 function writeLocalDb(db: LocalDatabaseSchema): void {
+  fs.mkdirSync(LOCAL_DB_DIR, { recursive: true });
+  const temporaryPath = `${LOCAL_DB_PATH}.${randomUUID()}.tmp`;
   try {
-    if (!fs.existsSync(LOCAL_DB_DIR)) {
-      fs.mkdirSync(LOCAL_DB_DIR, { recursive: true });
-    }
-    fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(db, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[FinVera DB] Error writing local db:', err);
+    fs.writeFileSync(temporaryPath, JSON.stringify(db, null, 2), 'utf-8');
+    fs.renameSync(temporaryPath, LOCAL_DB_PATH);
+    inMemoryDbCache = structuredClone(db);
+  } finally {
+    if (fs.existsSync(temporaryPath)) fs.unlinkSync(temporaryPath);
   }
 }
 
@@ -238,9 +274,6 @@ export async function verifyOtpCode(phone: string, code: string): Promise<boolea
   const cleanPhone = phone.replace(/\D/g, '');
   const trimmed = code.trim();
 
-  // Sandbox fallback for local development
-  if (process.env.NODE_ENV !== 'production' && trimmed === '123456') return true;
-
   const db = readLocalDb();
   if (!db.otps || !db.otps[cleanPhone]) {
     return false;
@@ -254,10 +287,11 @@ export async function verifyOtpCode(phone: string, code: string): Promise<boolea
   }
 
   const matches = record.code === trimmed;
-  if (matches) {
+  record.attempts = (record.attempts || 0) + 1;
+  if (matches || record.attempts >= 5) {
     delete db.otps[cleanPhone];
-    writeLocalDb(db);
   }
+  writeLocalDb(db);
   return matches;
 }
 
@@ -304,6 +338,9 @@ export async function createUser(params: {
     exploredCalculators: [],
     achievements: [],
     weeklyActivity: [false, false, false, false, false, false, false],
+    comboCount: 0,
+    aiInteractions: 0,
+    dailyQuests: [],
   };
 
   const initialPortfolio: SimulatedPortfolio = {
@@ -427,6 +464,9 @@ export async function createOAuthOrMobileUser(params: {
     exploredCalculators: [],
     achievements: [],
     weeklyActivity: [false, false, false, false, false, false, false],
+    comboCount: 0,
+    aiInteractions: 0,
+    dailyQuests: [],
   };
 
   const initialPortfolio: SimulatedPortfolio = {
@@ -527,7 +567,8 @@ export async function getUserFullData(userId: string): Promise<DbUserFullData | 
         `SELECT xp, level_title as "levelTitle", streak_days as "streakDays", last_active_date as "lastActiveDate",
                 completed_lessons as "completedLessonIds", unlocked_levels as "unlockedLevels",
                 completed_missions as "completedMissions", explored_calculators as "exploredCalculators",
-                achievements, weekly_activity as "weeklyActivity"
+                achievements, weekly_activity as "weeklyActivity", quiz_attempts as "quizAttempts",
+                combo_count as "comboCount", ai_interactions as "aiInteractions", daily_quests as "dailyQuests"
          FROM user_progress WHERE user_id = $1 LIMIT 1`,
         [userId]
       );
@@ -620,6 +661,9 @@ export async function getUserFullData(userId: string): Promise<DbUserFullData | 
     exploredCalculators: [],
     achievements: [],
     weeklyActivity: [false, false, false, false, false, false, false],
+    comboCount: 0,
+    aiInteractions: 0,
+    dailyQuests: [],
   };
 
   const defaultPortfolio: SimulatedPortfolio = {
@@ -642,9 +686,11 @@ export async function getUserFullData(userId: string): Promise<DbUserFullData | 
  */
 export async function updateUserProgress(
   userId: string,
-  updates: Partial<UserProgress>
+  updates: Partial<UserProgress> | ((current: UserProgress) => Partial<UserProgress>)
 ): Promise<UserProgress> {
+  return withUserLock(userId, async () => {
   const current = await getUserFullData(userId);
+  if (!current) throw new Error('Learner not found.');
   const nextProgress: UserProgress = {
     ...(current?.progress || {
       xp: 0,
@@ -657,8 +703,11 @@ export async function updateUserProgress(
       exploredCalculators: [],
       achievements: [],
       weeklyActivity: [false, false, false, false, false, false, false],
+      comboCount: 0,
+      aiInteractions: 0,
+      dailyQuests: [],
     }),
-    ...updates,
+    ...(typeof updates === 'function' ? updates(current.progress) : updates),
   };
 
   if (pgPool) {
@@ -667,7 +716,8 @@ export async function updateUserProgress(
         `UPDATE user_progress
          SET xp = $1, level_title = $2, streak_days = $3, last_active_date = $4,
              completed_lessons = $5, unlocked_levels = $6, completed_missions = $7,
-             explored_calculators = $8, achievements = $9, weekly_activity = $10, updated_at = now()
+             explored_calculators = $8, achievements = $9, weekly_activity = $10, quiz_attempts = $12::jsonb,
+             combo_count = $13, ai_interactions = $14, daily_quests = $15::jsonb, updated_at = now()
          WHERE user_id = $11`,
         [
           nextProgress.xp,
@@ -681,11 +731,14 @@ export async function updateUserProgress(
           nextProgress.achievements,
           nextProgress.weeklyActivity,
           userId,
+          JSON.stringify(nextProgress.quizAttempts || []),
+          nextProgress.comboCount || 0,
+          nextProgress.aiInteractions || 0,
+          JSON.stringify(nextProgress.dailyQuests || []),
         ]
       );
     } catch (err) {
-      console.error('[FinVera DB] Postgres updateUserProgress error:', err);
-      throw err;
+      throw new Error('Progress could not be saved to PostgreSQL.', { cause: err });
     }
   }
 
@@ -696,158 +749,91 @@ export async function updateUserProgress(
   }
 
   return nextProgress;
+  });
 }
 
 /**
  * Execute a simulated trade on the server:
  * Validates available cash, computes new balance, updates holdings and logs transaction.
  */
-export async function executeServerTrade(
-  userId: string,
-  params: {
-    assetId: string;
-    symbol: string;
-    name: string;
-    action: 'BUY' | 'SELL';
-    units: number;
-    price: number;
-  }
-): Promise<{ success: boolean; message: string; portfolio: SimulatedPortfolio }> {
-  const current = await getUserFullData(userId);
-  if (!current) {
-    throw new Error('User not found');
-  }
-
-  const portfolio = current.portfolio;
-  const totalCost = params.units * params.price;
-
-  if (params.action === 'BUY') {
-    if (portfolio.virtualCash < totalCost) {
-      return {
-        success: false,
-        message: 'Insufficient virtual cash to complete order.',
-        portfolio,
-      };
-    }
-
-    const currentHolding = portfolio.holdings[params.assetId] || {
-      assetId: params.assetId,
-      units: 0,
-      avgBuyPrice: 0,
-      totalInvested: 0,
+export async function resetUserLearning(userId: string) {
+  return withUserLock(userId, async () => {
+    const progress: UserProgress = {
+      xp: 0, levelTitle: 'Money Beginner', streakDays: 1, lastActiveDate: new Date().toISOString().slice(0, 10),
+      completedLessonIds: [], unlockedLevels: [1], completedMissions: [], exploredCalculators: [], achievements: [],
+      weeklyActivity: [false, false, false, false, false, false, false], comboCount: 0, aiInteractions: 0, dailyQuests: [], quizAttempts: [],
     };
-
-    const newUnits = currentHolding.units + params.units;
-    const newTotalInvested = currentHolding.totalInvested + totalCost;
-    const newAvgBuyPrice = newUnits > 0 ? newTotalInvested / newUnits : 0;
-
-    portfolio.virtualCash -= totalCost;
-    portfolio.holdings[params.assetId] = {
-      assetId: params.assetId,
-      units: newUnits,
-      avgBuyPrice: newAvgBuyPrice,
-      totalInvested: newTotalInvested,
-    };
-  } else {
-    // SELL
-    const currentHolding = portfolio.holdings[params.assetId];
-    if (!currentHolding || currentHolding.units < params.units) {
-      return {
-        success: false,
-        message: 'You do not own enough units of this asset to sell.',
-        portfolio,
-      };
-    }
-
-    const newUnits = currentHolding.units - params.units;
-    const proportionSold = params.units / currentHolding.units;
-    const newTotalInvested = Math.max(0, currentHolding.totalInvested * (1 - proportionSold));
-    const newAvgBuyPrice = newUnits > 0 ? currentHolding.avgBuyPrice : 0;
-
-    portfolio.virtualCash += totalCost;
-
-    if (newUnits === 0) {
-      delete portfolio.holdings[params.assetId];
+    const portfolio: SimulatedPortfolio = { virtualCash: 100000, holdings: {}, transactions: [] };
+    if (pgPool) {
+      const client = await pgPool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query('SELECT user_id FROM simulated_portfolios WHERE user_id = $1 FOR UPDATE', [userId]);
+        await client.query(`UPDATE user_progress SET xp = 0, level_title = 'Money Beginner', streak_days = 1,
+          last_active_date = $2, completed_lessons = '{}', unlocked_levels = '{1}', completed_missions = '{}',
+          explored_calculators = '{}', achievements = '{}', weekly_activity = '{false,false,false,false,false,false,false}',
+          quiz_attempts = '[]'::jsonb, combo_count = 0, ai_interactions = 0, daily_quests = '[]'::jsonb WHERE user_id = $1`, [userId, progress.lastActiveDate]);
+        await client.query('DELETE FROM portfolio_holdings WHERE user_id = $1', [userId]);
+        await client.query('DELETE FROM simulated_transactions WHERE user_id = $1', [userId]);
+        await client.query('DELETE FROM money_health_scores WHERE user_id = $1', [userId]);
+        await client.query('UPDATE simulated_portfolios SET virtual_cash = 100000, updated_at = now() WHERE user_id = $1', [userId]);
+        await client.query('COMMIT');
+      } catch (error) { await client.query('ROLLBACK'); throw error; }
+      finally { client.release(); }
     } else {
-      portfolio.holdings[params.assetId] = {
-        assetId: params.assetId,
-        units: newUnits,
-        avgBuyPrice: newAvgBuyPrice,
-        totalInvested: newTotalInvested,
-      };
+      const db = readLocalDb();
+      if (!db.users[userId]) throw new Error('Learner not found.');
+      db.user_progress[userId] = progress;
+      db.simulated_portfolios[userId] = portfolio;
+      delete db.health_quiz_answers[userId];
+      writeLocalDb(db);
     }
-  }
+    return { progress, portfolio, healthScores: {} };
+  });
+}
 
-  const newTx: SimulatedTransaction = {
-    id: `tx_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-    timestamp: new Date().toISOString(),
-    assetId: params.assetId,
-    assetSymbol: params.symbol,
-    assetName: params.name,
-    type: params.action,
-    units: params.units,
-    price: params.price,
-    totalAmount: totalCost,
-  };
-
-  portfolio.transactions.unshift(newTx);
-
-  if (pgPool) {
+export async function executeServerTrade(userId: string, params: TradeOrder): Promise<{ success: boolean; message: string; portfolio: SimulatedPortfolio }> {
+  return withUserLock(userId, async () => {
+    const client = pgPool ? await pgPool.connect() : null;
     try {
-      await pgPool.query(
-        `UPDATE simulated_portfolios SET virtual_cash = $1, updated_at = now() WHERE user_id = $2`,
-        [portfolio.virtualCash, userId]
-      );
-
-      const holding = portfolio.holdings[params.assetId];
-      if (holding) {
-        await pgPool.query(
-          `INSERT INTO portfolio_holdings (user_id, asset_id, units, avg_buy_price, total_invested, updated_at)
-           VALUES ($1, $2, $3, $4, $5, now())
-           ON CONFLICT (user_id, asset_id)
-           DO UPDATE SET units = $3, avg_buy_price = $4, total_invested = $5, updated_at = now()`,
-          [userId, holding.assetId, holding.units, holding.avgBuyPrice, holding.totalInvested]
-        );
-      } else {
-        await pgPool.query(
-          `DELETE FROM portfolio_holdings WHERE user_id = $1 AND asset_id = $2`,
-          [userId, params.assetId]
-        );
+      if (client) {
+        await client.query('BEGIN');
+        await client.query('SELECT user_id FROM simulated_portfolios WHERE user_id = $1 FOR UPDATE', [userId]);
       }
-
-      await pgPool.query(
-        `INSERT INTO simulated_transactions (id, user_id, asset_id, asset_symbol, asset_name, type, units, price, total_amount, created_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-        [
-          newTx.id,
-          userId,
-          newTx.assetId,
-          newTx.assetSymbol,
-          newTx.assetName,
-          newTx.type,
-          newTx.units,
-          newTx.price,
-          newTx.totalAmount,
-          newTx.timestamp,
-        ]
-      );
-    } catch (err) {
-      console.error('[FinVera DB] Postgres trade execution error:', err);
-      throw err;
-    }
-  }
-
-  if (!pgPool) {
-    const db = readLocalDb();
-    db.simulated_portfolios[userId] = portfolio;
-    writeLocalDb(db);
-  }
-
-  return {
-    success: true,
-    message: `Successfully ${params.action === 'BUY' ? 'purchased' : 'sold'} ${params.units} units of ${params.symbol}.`,
-    portfolio,
-  };
+      const current = await getUserFullData(userId);
+      if (!current) throw new Error('Learner not found.');
+      let result;
+      try { result = applySimulatedTrade(current.portfolio, params, randomUUID(), new Date().toISOString()); }
+      catch (error) {
+        if (client) await client.query('ROLLBACK');
+        return { success: false, message: (error as Error).message, portfolio: current.portfolio };
+      }
+      const { portfolio, message } = result;
+      const transaction = portfolio.transactions[0];
+      if (client) {
+        await client.query('UPDATE simulated_portfolios SET virtual_cash = $1, updated_at = now() WHERE user_id = $2', [portfolio.virtualCash, userId]);
+        const holding = portfolio.holdings[params.assetId];
+        if (holding) {
+          await client.query(`INSERT INTO portfolio_holdings (user_id, asset_id, units, avg_buy_price, total_invested, updated_at)
+            VALUES ($1, $2, $3, $4, $5, now()) ON CONFLICT (user_id, asset_id)
+            DO UPDATE SET units = $3, avg_buy_price = $4, total_invested = $5, updated_at = now()`,
+            [userId, holding.assetId, holding.units, holding.avgBuyPrice, holding.totalInvested]);
+        } else await client.query('DELETE FROM portfolio_holdings WHERE user_id = $1 AND asset_id = $2', [userId, params.assetId]);
+        await client.query(`INSERT INTO simulated_transactions (id, user_id, asset_id, asset_symbol, asset_name, type, units, price, total_amount, created_at)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+          [transaction.id, userId, transaction.assetId, transaction.assetSymbol, transaction.assetName, transaction.type, transaction.units, transaction.price, transaction.totalAmount, transaction.timestamp]);
+        await client.query('COMMIT');
+      } else {
+        const db = readLocalDb();
+        db.simulated_portfolios[userId] = portfolio;
+        writeLocalDb(db);
+      }
+      return { success: true, message, portfolio };
+    } catch (error) {
+      if (client) await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally { client?.release(); }
+  });
 }
 
 /**
@@ -868,8 +854,7 @@ export async function saveHealthAnswers(
         [userId, JSON.stringify(scores), overallScore]
       );
     } catch (err) {
-      console.error('[FinVera DB] Postgres saveHealthAnswers error:', err);
-      throw err;
+      throw new Error('Health answers could not be saved.', { cause: err });
     }
   }
 
@@ -885,13 +870,14 @@ export async function saveHealthAnswers(
  */
 export async function updateUserProfile(
   userId: string,
-  updates: { name?: string; ageGroup?: AgeGroup; occupation?: Occupation }
+  updates: Pick<Partial<UserProfile>, 'name' | 'ageGroup' | 'occupation' | 'knowledgeLevel' | 'learningGoals' | 'riskComfort' | 'onboarded'>
 ): Promise<UserProfile> {
   const current = await getUserFullData(userId);
   if (!current) throw new Error('User not found');
 
   const updatedUser: DbUser = {
     ...current.user,
+    ...updates,
     ...(updates.name ? { name: updates.name.trim() } : {}),
     ...(updates.ageGroup ? { ageGroup: updates.ageGroup } : {}),
     ...(updates.occupation ? { occupation: updates.occupation } : {}),
@@ -902,13 +888,14 @@ export async function updateUserProfile(
     try {
       await pgPool.query(
         `UPDATE users
-         SET name = $1, age_group = $2, occupation = $3, updated_at = now()
+         SET name = $1, age_group = $2, occupation = $3, knowledge_level = $5,
+             learning_goals = $6, risk_comfort = $7, onboarded = $8, updated_at = now()
          WHERE id = $4`,
-        [updatedUser.name, updatedUser.ageGroup, updatedUser.occupation, userId]
+        [updatedUser.name, updatedUser.ageGroup, updatedUser.occupation, userId,
+          updatedUser.knowledgeLevel, updatedUser.learningGoals, updatedUser.riskComfort, updatedUser.onboarded]
       );
     } catch (err) {
-      console.error('[FinVera DB] Postgres updateUserProfile error:', err);
-      throw err;
+      throw new Error('Profile could not be saved.', { cause: err });
     }
   }
 

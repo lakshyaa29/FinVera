@@ -60,6 +60,38 @@ export const ALL_LESSONS: Lesson[] = [
         },
       ],
     },
+    microInteractions: [
+      {
+        id: 'mi-101-1',
+        type: 'decision-card',
+        title: 'First Paycheck Dilemma',
+        content: 'You receive your first internship stipend of ₹15,000. Your friends invite you to an upscale cafe celebration costing ₹4,000.',
+        data: {
+          choices: [
+            { text: 'Spend the ₹4,000 immediately to celebrate; you earned it!', explanation: 'Celebrating is fine, but spending over 25% of your total monthly income on one meal establishes an instant lifestyle inflation habit.', isOptimal: false },
+            { text: 'Suggest an enjoyable, budget-friendly celebration and allocate ₹1,000, reserving the rest.', explanation: 'Perfect balance! You honor social connection while protecting 93% of your stipend for future leverage.', isOptimal: true },
+            { text: 'Stay home alone and save every single rupee.', explanation: 'Too extreme. Extreme deprivation causes financial burnout. Healthy financial plans leave room for intentional fun.', isOptimal: false }
+          ]
+        }
+      },
+      {
+        id: 'mi-101-2',
+        type: 'text',
+        title: 'The Origin of Value',
+        content: 'Before currency, humans used barter. If you had rice and wanted shoes, you had to find a cobbler who also happened to want rice at that exact moment. Money solved this double coincidence of wants.\n\nMoney is trust solidified into numbers. Fiat currency has value because the government guarantees it and society accepts it.'
+      },
+      {
+        id: 'mi-101-3',
+        type: 'quick-fire',
+        title: 'Money Functions Quick Check',
+        data: {
+          questions: [
+            { question: 'Does money inherently have value if nobody trusts it?', options: [{ text: 'Yes', isCorrect: false }, { text: 'No', isCorrect: true }] },
+            { question: 'Which is a function of money?', options: [{ text: 'Store of Value', isCorrect: true }, { text: 'Infinite returns', isCorrect: false }] }
+          ]
+        }
+      }
+    ],
     quiz: [
       {
         question: 'What fundamental economic problem did the invention of money solve?',
@@ -135,6 +167,47 @@ export const ALL_LESSONS: Lesson[] = [
         },
       ],
     },
+    microInteractions: [
+      {
+        id: 'mi-102-1',
+        type: 'scenario-simulation',
+        title: 'The Gadget Temptation',
+        content: 'Your phone works fine, but a new model launched for ₹45,000 on no-cost EMI.',
+        data: {
+          initialState: 'Savings: ₹10,000. Monthly free cash: ₹5,000.',
+          event: 'You are tempted to buy a ₹45,000 phone on EMI (₹3,750/mo).',
+          choices: [
+            { text: 'Buy it on EMI', consequence: 'Your free cash drops to ₹1,250/mo. An emergency next month forces you into credit card debt.', isOptimal: false },
+            { text: 'Wait 30 days', consequence: 'The urge passes. You keep your ₹5,000/mo cash flow and avoid a debt trap.', isOptimal: true }
+          ]
+        }
+      },
+      {
+        id: 'mi-102-2',
+        type: 'text',
+        title: 'The 50/30/20 Rule',
+        content: 'Divide your money into three buckets:\n\n50% Needs: Rent, Groceries, Utility Bills\n30% Wants: Dining out, Subscriptions\n20% Savings: Investments, Emergency Fund, Debt Payoff.'
+      },
+      {
+        id: 'mi-102-3',
+        type: 'boss-challenge',
+        title: 'First Salary Allocation',
+        content: 'You got your first salary of ₹50,000. Give every rupee a job using the 50/30/20 rule.',
+        data: {
+          initialCapital: 50000,
+          allocations: [
+            { id: 'needs', name: 'Needs (Rent, Food)', default: 0, min: 0, max: 50000 },
+            { id: 'wants', name: 'Wants (Fun, Tech)', default: 0, min: 0, max: 50000 },
+            { id: 'savings', name: 'Savings & Investing', default: 0, min: 0, max: 50000 }
+          ],
+          rules: [
+            { eval: (allocations: Record<string, number>) => allocations.needs <= 25000, errorMessage: 'Your needs shouldn\'t exceed 50% (₹25,000).' },
+            { eval: (allocations: Record<string, number>) => allocations.wants <= 15000, errorMessage: 'Keep your wants under 30% (₹15,000).' },
+            { eval: (allocations: Record<string, number>) => allocations.savings >= 10000, errorMessage: 'You must save at least 20% (₹10,000).' }
+          ]
+        }
+      }
+    ],
     quiz: [
       {
         question: 'In the classic 50/30/20 budgeting rule, what does the 20% represent?',

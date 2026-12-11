@@ -1,12 +1,13 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
 import {
   UserProfile,
   UserProgress,
   SimulatedPortfolio,
   AgeGroup,
   LessonLevel,
+  QuizAttempt,
 } from '../types';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS } from '../lib/storage';
 import { ALL_LESSONS } from '../data/lessonsData';
@@ -22,7 +23,7 @@ export function getLevelTitleForXP(xp: number): string {
 }
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: 'Aarav',
+  name: 'Learner',
   ageGroup: '18-24',
   occupation: 'student',
   knowledgeLevel: 'beginner',
@@ -33,16 +34,19 @@ const DEFAULT_PROFILE: UserProfile = {
 };
 
 const DEFAULT_PROGRESS: UserProgress = {
-  xp: 150,
+  xp: 0,
   levelTitle: 'Money Beginner',
-  streakDays: 5,
+  streakDays: 0,
   lastActiveDate: new Date().toISOString().split('T')[0],
-  completedLessonIds: ['money-101'],
+  completedLessonIds: [],
   unlockedLevels: [1],
   completedMissions: [],
-  exploredCalculators: ['compound-interest'],
-  achievements: ['first-lesson'],
-  weeklyActivity: [true, true, true, true, true, false, false],
+  exploredCalculators: [],
+  achievements: [],
+  weeklyActivity: [false, false, false, false, false, false, false],
+  comboCount: 0,
+  aiInteractions: 0,
+  dailyQuests: [],
 };
 
 const DEFAULT_PORTFOLIO: SimulatedPortfolio = {
@@ -51,13 +55,7 @@ const DEFAULT_PORTFOLIO: SimulatedPortfolio = {
   transactions: [],
 };
 
-const DEFAULT_HEALTH_SCORES: Record<string, number> = {
-  'hq-1': 10,
-  'hq-2': 18,
-  'hq-3': 17,
-  'hq-4': 18,
-  'hq-5': 10,
-};
+const DEFAULT_HEALTH_SCORES: Record<string, number> = {};
 
 interface UserStateContextType {
   profile: UserProfile;
@@ -65,17 +63,22 @@ interface UserStateContextType {
   portfolio: SimulatedPortfolio;
   healthScores: Record<string, number>;
   isLoaded: boolean;
+  syncStatus: 'saving' | 'saved' | 'error' | 'local';
+  retrySync: () => void;
+  recordAssessment: (lessonId: string, answers: number[]) => Promise<QuizAttempt>;
   updateProfile: (updates: Partial<UserProfile>) => void;
   setAgeGroup: (age: AgeGroup) => void;
   completeLesson: (lessonId: string, xpEarned: number) => { newAchievements: string[] };
   completeMission: (missionId: string, xpEarned: number) => void;
   exploreCalculator: (calcId: string) => void;
   recordQuizPass: () => void;
-  buyAsset: (assetId: string, symbol: string, name: string, units: number, price: number) => { success: boolean; message: string };
-  sellAsset: (assetId: string, units: number, price: number) => { success: boolean; message: string };
+  buyAsset: (assetId: string, symbol: string, name: string, units: number, price: number) => Promise<{ success: boolean; message: string }>;
+  sellAsset: (assetId: string, units: number, price: number) => Promise<{ success: boolean; message: string }>;
   setHealthScore: (questionId: string, points: number) => void;
   awardGlossaryXp: (conceptId: string, stage: string, xpAmount: number) => void;
-  resetAllData: () => void;
+  addMicroXp: (amount: number, reason: string) => { xpAwarded: number; comboBonus: number };
+  addAIInteraction: () => void;
+  resetAllData: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -87,6 +90,46 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
   const [portfolio, setPortfolioState] = useState<SimulatedPortfolio>(DEFAULT_PORTFOLIO);
   const [healthScores, setHealthScoresState] = useState<Record<string, number>>(DEFAULT_HEALTH_SCORES);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<'saving' | 'saved' | 'error' | 'local'>('local');
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const pendingSync = useRef(0);
+  const failedSync = useRef(new Map<string, unknown>());
+  const tradePending = useRef(false);
+
+  // Full snapshots are sent in order, so an older response cannot replace a
+  // newer update. Failed writes remain visible and can be retried explicitly.
+  const syncState = (url: string, payload: unknown) => {
+    pendingSync.current++;
+    setSyncStatus('saving');
+    queue.current = queue.current.then(async () => {
+      try {
+        const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!response.ok) throw new Error('Save failed');
+        failedSync.current.delete(url);
+      } catch { failedSync.current.set(url, payload); }
+      finally {
+        pendingSync.current--;
+        if (!pendingSync.current) setSyncStatus(failedSync.current.size ? 'error' : 'saved');
+      }
+    });
+  };
+  const retrySync = () => {
+    for (const [url, payload] of failedSync.current) syncState(url, payload);
+  };
+
+  const recordAssessment = async (lessonId: string, answers: number[]) => {
+    await queue.current;
+    const response = await fetch('/api/assessment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, answers }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Your check could not be saved. Try again.');
+    setProgressState(previous => {
+      const next = { ...previous, quizAttempts: data.quizAttempts };
+      saveToStorage(STORAGE_KEYS.PROGRESS, next);
+      return next;
+    });
+    return data.attempt as QuizAttempt;
+  };
+
 
   // Load state from server session on initial mount, falling back to local storage
   useEffect(() => {
@@ -138,21 +181,14 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
             setPortfolioState(data.portfolio || DEFAULT_PORTFOLIO);
             setHealthScoresState(data.healthScores || {});
             setIsLoaded(true);
+            setSyncStatus('saved');
 
             saveToStorage(STORAGE_KEYS.PROFILE, data.profile);
             saveToStorage(STORAGE_KEYS.PROGRESS, activeProgress);
             saveToStorage(STORAGE_KEYS.PORTFOLIO, data.portfolio || DEFAULT_PORTFOLIO);
             saveToStorage(STORAGE_KEYS.HEALTH, data.healthScores || {});
 
-            fetch('/api/progress', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                streakDays: currentStreak,
-                lastActiveDate: today,
-                unlockedLevels: unlocked,
-              }),
-            }).catch(() => {});
+            syncState('/api/progress', { streakDays: currentStreak, lastActiveDate: today });
 
             return;
           }
@@ -220,11 +256,7 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
 
-    fetch('/api/profile', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(updates),
-    }).catch((e) => console.error('Error syncing profile:', e));
+    syncState('/api/profile', updates);
   };
 
   const setAgeGroup = (age: AgeGroup) => {
@@ -283,11 +315,7 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
 
       saveToStorage(STORAGE_KEYS.PROGRESS, nextProgress);
 
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(nextProgress),
-      }).catch((e) => console.error('Error syncing lesson progress:', e));
+      syncState('/api/progress', nextProgress);
 
       return nextProgress;
     });
@@ -308,11 +336,7 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
       };
       saveToStorage(STORAGE_KEYS.PROGRESS, next);
 
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(next),
-      }).catch((e) => console.error('Error syncing mission progress:', e));
+      syncState('/api/progress', next);
 
       return next;
     });
@@ -339,11 +363,7 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
       };
       saveToStorage(STORAGE_KEYS.PROGRESS, next);
 
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(next),
-      }).catch((e) => console.error('Error syncing calculator progress:', e));
+      syncState('/api/progress', next);
 
       return next;
     });
@@ -362,172 +382,37 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
       };
       saveToStorage(STORAGE_KEYS.PROGRESS, next);
 
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(next),
-      }).catch((e) => console.error('Error syncing quiz pass:', e));
+      syncState('/api/progress', next);
 
       return next;
     });
   };
 
-  const buyAsset = (
-    assetId: string,
-    symbol: string,
-    name: string,
-    units: number,
-    price: number
-  ) => {
-    const totalCost = units * price;
-    if (portfolio.virtualCash < totalCost) {
-      return { success: false, message: 'Insufficient virtual cash to complete order.' };
-    }
-
-    // Client-side instant state update
-    setPortfolioState((prev) => {
-      const currentHolding = prev.holdings[assetId] || {
-        assetId,
-        units: 0,
-        avgBuyPrice: 0,
-        totalInvested: 0,
-      };
-
-      const newUnits = currentHolding.units + units;
-      const newTotalInvested = currentHolding.totalInvested + totalCost;
-      const newAvgBuyPrice = newUnits > 0 ? newTotalInvested / newUnits : 0;
-
-      const newTransaction = {
-        id: `tx-${Date.now()}`,
-        timestamp: new Date().toISOString(),
-        assetId,
-        assetSymbol: symbol,
-        assetName: name,
-        type: 'BUY' as const,
-        units,
-        price,
-        totalAmount: totalCost,
-      };
-
-      const nextPortfolio: SimulatedPortfolio = {
-        virtualCash: prev.virtualCash - totalCost,
-        holdings: {
-          ...prev.holdings,
-          [assetId]: {
-            assetId,
-            units: newUnits,
-            avgBuyPrice: newAvgBuyPrice,
-            totalInvested: newTotalInvested,
-          },
-        },
-        transactions: [newTransaction, ...prev.transactions],
-      };
-
-      saveToStorage(STORAGE_KEYS.PORTFOLIO, nextPortfolio);
-      return nextPortfolio;
-    });
-
-    // Server-side asynchronous sync
-    fetch('/api/trade', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        assetId,
-        symbol,
-        name,
-        action: 'BUY',
-        units,
-        price,
-      }),
-    }).catch(() => {});
-
-    // Achievement check
-    setProgressState((prev) => {
-      if (prev.achievements.includes('first-simulation')) return prev;
-      const nextAchievements = [...prev.achievements, 'first-simulation'];
-      const nextXp = prev.xp + 100;
-      const next: UserProgress = {
-        ...prev,
-        achievements: nextAchievements,
-        xp: nextXp,
-        levelTitle: getLevelTitleForXP(nextXp),
-      };
-      saveToStorage(STORAGE_KEYS.PROGRESS, next);
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(next),
-      }).catch(() => {});
-      return next;
-    });
-
-    return { success: true, message: `Successfully purchased ${units} units of ${symbol}!` };
+  const executeTrade = async (assetId: string, action: 'BUY' | 'SELL', units: number) => {
+    if (tradePending.current) return { success: false, message: 'An order is already being saved.' };
+    if (!Number.isSafeInteger(units) || units <= 0) return { success: false, message: 'Enter a positive whole number of units.' };
+    tradePending.current = true;
+    try {
+      const response = await fetch('/api/trade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assetId, action, units }) });
+      const data = await response.json();
+      if (!response.ok) return { success: false, message: data.error || 'The order could not be saved. Please retry.' };
+      setPortfolioState(data.portfolio);
+      saveToStorage(STORAGE_KEYS.PORTFOLIO, data.portfolio);
+      if (action === 'BUY') setProgressState(previous => {
+        if (previous.achievements.includes('first-simulation')) return previous;
+        const xp = previous.xp + 100;
+        const next = { ...previous, achievements: [...previous.achievements, 'first-simulation'], xp, levelTitle: getLevelTitleForXP(xp) };
+        saveToStorage(STORAGE_KEYS.PROGRESS, next);
+        syncState('/api/progress', next);
+        return next;
+      });
+      return { success: true, message: data.message as string };
+    } catch { return { success: false, message: 'Connection lost. Check your portfolio after reconnecting before retrying the order.' }; }
+    finally { tradePending.current = false; }
   };
 
-  const sellAsset = (assetId: string, units: number, price: number) => {
-    const currentHolding = portfolio.holdings[assetId];
-    if (!currentHolding || currentHolding.units < units) {
-      return { success: false, message: 'You do not own enough units of this asset to sell.' };
-    }
-
-    const totalReturn = units * price;
-
-    setPortfolioState((prev) => {
-      const newUnits = currentHolding.units - units;
-      const proportionSold = units / currentHolding.units;
-      const newTotalInvested = Math.max(0, currentHolding.totalInvested * (1 - proportionSold));
-      const newAvgBuyPrice = newUnits > 0 ? currentHolding.avgBuyPrice : 0;
-
-      const newHoldings = { ...prev.holdings };
-      if (newUnits === 0) {
-        delete newHoldings[assetId];
-      } else {
-        newHoldings[assetId] = {
-          assetId,
-          units: newUnits,
-          avgBuyPrice: newAvgBuyPrice,
-          totalInvested: newTotalInvested,
-        };
-      }
-
-      const newTransaction = {
-        id: `tx-${Date.now()}`,
-        timestamp: new Date().toISOString(),
-        assetId,
-        assetSymbol: currentHolding.assetId,
-        assetName: currentHolding.assetId,
-        type: 'SELL' as const,
-        units,
-        price,
-        totalAmount: totalReturn,
-      };
-
-      const nextPortfolio: SimulatedPortfolio = {
-        virtualCash: prev.virtualCash + totalReturn,
-        holdings: newHoldings,
-        transactions: [newTransaction, ...prev.transactions],
-      };
-
-      saveToStorage(STORAGE_KEYS.PORTFOLIO, nextPortfolio);
-      return nextPortfolio;
-    });
-
-    // Server-side asynchronous sync
-    fetch('/api/trade', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        assetId,
-        symbol: assetId,
-        name: assetId,
-        action: 'SELL',
-        units,
-        price,
-      }),
-    }).catch(() => {});
-
-    return { success: true, message: `Successfully sold ${units} units for ₹${totalReturn.toLocaleString('en-IN')}.` };
-  };
+  const buyAsset = (assetId: string, _symbol: string, _name: string, units: number, _price: number) => executeTrade(assetId, 'BUY', units);
+  const sellAsset = (assetId: string, units: number, _price: number) => executeTrade(assetId, 'SELL', units);
 
   const setHealthScore = (questionId: string, points: number) => {
     setHealthScoresState((prev) => {
@@ -535,11 +420,7 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
       saveToStorage(STORAGE_KEYS.HEALTH, next);
 
       const total = Object.values(next).reduce((sum, v) => sum + v, 0);
-      fetch('/api/health', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ scores: next, overallScore: total }),
-      }).catch(() => {});
+      syncState('/api/health', { scores: next, overallScore: total });
 
       return next;
     });
@@ -561,17 +442,64 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
       };
       saveToStorage(STORAGE_KEYS.PROGRESS, next);
 
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(next),
-      }).catch(() => {});
+      syncState('/api/progress', next);
 
       return next;
     });
   };
 
-  const resetAllData = () => {
+  const addMicroXp = (amount: number, reason: string) => {
+    let comboBonus = 0;
+
+    setProgressState((prev) => {
+      let nextComboCount = prev.comboCount;
+      if (reason === 'correct_answer') {
+        nextComboCount += 1;
+        if (nextComboCount >= 3) {
+          comboBonus = 10 + (Math.floor(nextComboCount / 3) * 5); // Example scaling bonus
+        }
+      } else if (reason === 'wrong_answer') {
+        nextComboCount = 0;
+      }
+
+      const nextXp = prev.xp + amount + comboBonus;
+      const next: UserProgress = {
+        ...prev,
+        comboCount: nextComboCount,
+        xp: nextXp,
+        levelTitle: getLevelTitleForXP(nextXp),
+      };
+
+      saveToStorage(STORAGE_KEYS.PROGRESS, next);
+
+      // Sync softly, without blocking
+      syncState('/api/progress', next);
+
+      return next;
+    });
+
+    return { xpAwarded: amount, comboBonus };
+  };
+
+  const addAIInteraction = () => {
+    setProgressState((prev) => {
+      const nextAi = prev.aiInteractions + 1;
+      // Award 5 XP for asking AI
+      const nextXp = prev.xp + 5;
+      const next: UserProgress = {
+        ...prev,
+        aiInteractions: nextAi,
+        xp: nextXp,
+        levelTitle: getLevelTitleForXP(nextXp),
+      };
+
+      saveToStorage(STORAGE_KEYS.PROGRESS, next);
+      syncState('/api/progress', next);
+      return next;
+    });
+  };
+
+  const clearLocalSession = () => {
     setProfileState(DEFAULT_PROFILE);
     setProgressState(DEFAULT_PROGRESS);
     setPortfolioState(DEFAULT_PORTFOLIO);
@@ -582,13 +510,28 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
     saveToStorage(STORAGE_KEYS.HEALTH, DEFAULT_HEALTH_SCORES);
   };
 
+  const resetAllData = async () => {
+    await queue.current;
+    const response = await fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirm: true }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Progress could not be reset.');
+    failedSync.current.clear();
+    setSyncStatus('saved');
+    setProgressState(data.progress);
+    setPortfolioState(data.portfolio);
+    setHealthScoresState(data.healthScores);
+    saveToStorage(STORAGE_KEYS.PROGRESS, data.progress);
+    saveToStorage(STORAGE_KEYS.PORTFOLIO, data.portfolio);
+    saveToStorage(STORAGE_KEYS.HEALTH, data.healthScores);
+  };
+
   const logout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } catch (e) {
       console.error('Logout error:', e);
     }
-    resetAllData();
+    clearLocalSession();
     window.location.href = '/login';
   };
 
@@ -600,6 +543,9 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
         portfolio,
         healthScores,
         isLoaded,
+        syncStatus,
+        retrySync,
+        recordAssessment,
         updateProfile,
         setAgeGroup,
         completeLesson,
@@ -610,6 +556,8 @@ export function UserStateProvider({ children }: { children: React.ReactNode }) {
         sellAsset,
         setHealthScore,
         awardGlossaryXp,
+        addMicroXp,
+        addAIInteraction,
         resetAllData,
         logout,
       }}

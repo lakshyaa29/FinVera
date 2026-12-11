@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { storeOtp } from '@/lib/db';
+import { randomInt } from 'crypto';
 
 // Rate-limiting map: phone -> lastSentTimestamp
 const lastSentTimestamps: Record<string, number> = {};
 
 export async function POST(req: NextRequest) {
-  if (process.env.NODE_ENV === 'production') {
-    return NextResponse.json({ error: 'SMS sign-in is not configured. Please use email and password.' }, { status: 503 });
-  }
+  if (process.env.NODE_ENV === 'production') return NextResponse.json({ error: 'Mobile sign-in is unavailable. Use email or guest access.' }, { status: 503 });
   try {
     const body = await req.json();
     const { phone } = body;
@@ -40,25 +39,16 @@ export async function POST(req: NextRequest) {
     }
 
     // Generate secure 6-digit numeric OTP
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = randomInt(100000, 1000000).toString();
     const expiresAt = now + 5 * 60 * 1000; // 5 minutes validity
 
     // Persist OTP
     await storeOtp(cleanPhone, otp, expiresAt);
     lastSentTimestamps[cleanPhone] = now;
 
-    console.log(`[FinVera OTP Sandbox] Generated OTP for ${phone}: ${otp}`);
-
-    // If an external SMS provider API is configured, dispatch SMS here
-    const smsApiKey = process.env.SMS_API_KEY;
-    if (smsApiKey) {
-      // Dispatch via external SMS gateway (Fast2SMS / Twilio)
-      // await sendExternalSms({ phone, otp });
-    }
-
     return NextResponse.json({
       success: true,
-      message: `OTP sent successfully to ${phone}`,
+      message: 'Development code generated. No SMS was sent.',
       // In development/sandbox mode, return devOtp for seamless testing
       devOtp: otp,
     });

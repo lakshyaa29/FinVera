@@ -1,210 +1,170 @@
-import { PlayableConcept, ConceptComparison, DailyFinanceChallenge } from '../types';
+import {
+  PlayableConcept,
+  ConceptComparison,
+  DailyFinanceChallenge,
+} from '../types';
 
 export const PLAYABLE_CONCEPTS: PlayableConcept[] = [
-  // ==========================================
-  // 1. 💰 MONEY BASICS
-  // ==========================================
+  // =================================================================
+  // 1. MONEY BASICS
+  // =================================================================
   {
     id: 'inflation',
     term: 'Inflation',
     category: 'Money Basics',
-    categoryIcon: '💰',
+    categoryIcon: '🔥',
     difficulty: 'Beginner',
-    simpleOneLiner: 'Your money slowly buys less as everyday prices rise over time.',
-    definition: 'The rate at which the general level of prices for goods and services rises, progressively eroding the purchasing power of currency.',
-    simpleExplanation: 'The reason why a plate of street samosas that cost ₹5 a decade ago costs ₹20 today.',
-    example: 'At 6% annual inflation, an item costing ₹100 today will cost ₹179 in 10 years.',
+    simpleOneLiner: 'The silent tax that makes everyday items cost more over time.',
+    definition:
+      'The gradual rate at which the general level of prices for goods and services rises, eroding the purchasing power of money over time.',
+    simpleExplanation:
+      'The reason a plate of samosas or movie ticket that cost ₹10 a decade ago costs ₹30 today. If your savings do not grow faster than inflation, you are effectively becoming poorer.',
+    example: 'At 6% inflation, an expenditure of ₹1,00,000 today will require ₹1,79,084 in 10 years to buy the identical basket of goods.',
     explanations: {
-      beginner: 'Imagine ₹100 in your pocket. Today it buys a tasty burger. Next year, because of inflation, that exact same burger costs ₹106. Your note stayed ₹100, but its buying muscle shrank.',
-      normal: 'Inflation is the annual percentage increase in the average price index (like India’s CPI). It means if your salary or investments don’t grow faster than 6%, you are actually losing purchasing power every year.',
-      deepDive: 'Driven by demand-pull (excess liquidity chasing scarce goods) or cost-push (rising input costs like crude oil). The Reserve Bank of India (RBI) uses the Monetary Policy Committee to target inflation within a 4% (+/- 2%) band.'
+      beginner: 'Imagine keeping ₹100 in a glass jar. After 10 years, it is still ₹100, but prices of groceries doubled. Your money lost half its power.',
+      normal: 'Inflation in India typically hovers around 5% to 7% per year, measured by the Consumer Price Index (CPI). Keeping savings in low-interest accounts causes negative real yields.',
+      deepDive: 'Central banks like the RBI maintain an inflation target band (4% +/- 2%). When inflation exceeds the tolerance band, RBI raises the Repo Rate to restrict money supply and cool demand.',
     },
     characterScenario: {
-      name: 'Meet Rahul',
-      avatar: '👨💼',
-      story: 'Rahul kept ₹1,00,000 in cash locked in his home almirah for 5 years because he thought banks were risky. General prices rose 6% every year.',
-      takeaway: 'After 5 years, Rahul still has ₹1,00,000 in paper notes, but that money can now only purchase what ₹74,725 could buy when he first hid it!'
+      name: 'Rohan (College Student)',
+      avatar: '👨‍🎓',
+      story: 'Rohan stashed ₹10,000 in his desk drawer in 2018 for a dream gaming console. In 2024, the exact same console model costs ₹16,500 due to inflation.',
+      takeaway: 'Cash stored under the mattress loses buying power every day. Invest to outpace inflation.',
     },
     visualDemo: {
       type: 'inflation',
-      title: 'The Shrinking Rupee Demonstration',
-      subtitle: 'Watch what happens to your purchasing power over 1, 5, and 10 years',
-      explanation: 'With 6% average inflation, ₹100 today covers a full ₹100 burger meal. In 10 years, that same meal costs ₹179, meaning your ₹100 only buys half a burger.'
+      title: 'Purchasing Power Degradation Model',
+      subtitle: 'Watch ₹1,00,000 buying power shrink over 5 to 20 years at Indian inflation averages',
+      explanation: 'See how a fixed rupee amount buys fewer baskets of goods every passing year at 6% inflation.',
     },
     interactiveWidget: {
       type: 'inflation-slider',
-      title: 'Interactive Purchasing Power Simulator',
-      instruction: 'Adjust the amount, inflation rate, and years to calculate what your money will genuinely be worth.',
-      defaultValues: { amount: 10000, rate: 6, years: 10 }
+      title: 'Inflation Cost Calculator',
+      instruction: 'Adjust the rate and tenure slider to see the future price of your current lifestyle.',
+      defaultValues: { amount: 10000, rate: 6, years: 10 },
     },
     quiz: {
-      question: 'Rahul has ₹50,000 cash in his locker for 10 years. Inflation averages 6% per year. What happens?',
-      scenario: 'Cash kept under a mattress earns 0% interest while everyday prices continue to climb.',
+      question: 'If annual inflation is 6% and your bank savings account earns 3%, what is happening to your wealth?',
+      scenario: 'You keep ₹5,00,000 in a savings account earning 3% while groceries and rent rise by 6% every year.',
       options: [
-        { text: 'His money grows because cash is safe from stock market crashes', isCorrect: false, explanation: 'Cash never grows on its own; it stays nominal.' },
-        { text: 'His ₹50,000 remains exactly ₹50,000 in purchasing power', isCorrect: false, explanation: 'The number on the note stays the same, but prices increase.' },
-        { text: 'His purchasing power falls significantly because goods cost more', isCorrect: true, explanation: 'Correct! At 6% inflation, ₹50,000 will only buy goods worth ~₹27,900 in today’s value.' },
-        { text: 'The government replaces his notes with interest', isCorrect: false, explanation: 'Governments do not pay interest on unbanked paper currency.' }
-      ]
+        { text: 'Your wealth is growing by 3% every year', isCorrect: false, explanation: 'Nominally you have more rupees, but their real purchasing power is smaller.' },
+        { text: 'You are losing roughly 3% real purchasing power every year', isCorrect: true, explanation: 'Correct! Real return = 3% - 6% = -3% per year.' },
+        { text: 'Your purchasing power remains completely balanced', isCorrect: false, explanation: 'Because inflation exceeds the return, your real buying power shrinks.' },
+      ],
     },
-    stillConfused: 'Think of inflation like a leaky bucket: if you don’t pour in fresh water through investment returns faster than the leak (inflation), your bucket slowly empties out.',
-    searchKeywords: ['prices rising', 'purchasing power', 'cpi', 'samosa index', 'money losing value', 'cost of living'],
-    relatedFeature: { label: 'Try Inflation Calculator', href: '/calculators?type=inflation', iconName: 'Calculator' },
+    stillConfused: 'Think of inflation like a treadmill moving backwards at 6 km/h. If you walk at 3 km/h (savings account), you are moving backwards!',
+    searchKeywords: ['inflation', 'purchasing power', 'cpi', 'prices rising', 'money losing value'],
+    relatedFeature: { label: 'Inflation Calculator', href: '/calculators?tab=inflation' },
     relatedLessonId: 'silent-tax-inflation',
     relatedCalculator: 'inflation',
-    order: 1
-  },
-  {
-    id: 'needs-vs-wants',
-    term: 'Needs vs Wants',
-    category: 'Money Basics',
-    categoryIcon: '💰',
-    difficulty: 'Beginner',
-    simpleOneLiner: 'Needs keep you alive and employed; wants make your life fun and comfortable.',
-    definition: 'The fundamental financial budgeting distinction between non-negotiable living essentials and discretionary lifestyle upgrades.',
-    simpleExplanation: 'Food, rent, and electricity are needs. Weekend dining out, latest flagship smartphones, and streaming subscriptions are wants.',
-    example: 'Buying groceries for dinner is a need; ordering ₹450 gourmet pasta on Zomato is a want.',
-    explanations: {
-      beginner: 'A need is something you cannot survive or work without (basic food, shelter, medicines). A want is anything you can live without for 30 days without serious harm.',
-      normal: 'Distinguishing needs from wants prevents lifestyle inflation. A common rule of thumb is using a 48-hour pause rule for any discretionary spend above ₹2,000.',
-      deepDive: 'Behavioral finance demonstrates that dopamine surges accompany impulse purchases of wants. Automating savings immediately upon salary credit eliminates willpower exhaustion.'
-    },
-    characterScenario: {
-      name: 'Meet Ananya',
-      avatar: '👩💻',
-      story: 'Ananya earns ₹40,000/month. She loves gadgets and bought an EMI smartphone for ₹60,000 while skipping her emergency fund contribution.',
-      takeaway: 'When her laptop broke down, she had to borrow from friends at high stress because she categorized an expensive want as an urgent priority.'
-    },
-    visualDemo: {
-      type: 'generic',
-      title: 'The Essential vs Lifestyle Filter',
-      subtitle: 'Categorizing daily spending items',
-      explanation: 'Needs form your foundation. Once needs are secured and savings automated, guilt-free spending on wants becomes sustainable.'
-    },
-    interactiveWidget: {
-      type: 'budget-503020',
-      title: '50/30/20 Budget Allocator',
-      instruction: 'Enter your monthly take-home salary to split it into Needs (50%), Wants (30%), and Savings (20%).',
-      defaultValues: { salary: 50000 }
-    },
-    quiz: {
-      question: 'Which of the following is an example of a genuine NEED rather than a WANT?',
-      scenario: 'You are analyzing your monthly bank statement to find places to cut back.',
-      options: [
-        { text: 'A premium OTT subscription package', isCorrect: false, explanation: 'Entertainment is discretionary and can be paused.' },
-        { text: 'Basic health insurance premium', isCorrect: true, explanation: 'Correct! Health insurance protects your life and prevents catastrophic medical bankruptcy.' },
-        { text: 'Branded running shoes on 50% discount', isCorrect: false, explanation: 'Discounts often tempt us into buying wants we wouldn’t otherwise need.' },
-        { text: 'Daily takeaway cappuccino', isCorrect: false, explanation: 'Coffee made at home costs ₹10 vs ₹250 at a cafe.' }
-      ]
-    },
-    stillConfused: 'If you had to survive on a desert island for a month, you would need water and shelter. You wouldn’t die without Netflix or sneakers.',
-    searchKeywords: ['budgeting', '50 30 20', 'lifestyle creep', 'expenses', 'frugal living'],
-    relatedFeature: { label: 'Open Savings Goal Calc', href: '/calculators?type=savings-goal', iconName: 'Calculator' },
-    relatedLessonId: 'needs-vs-wants',
-    order: 2
+    order: 1,
   },
   {
     id: 'emergency-fund',
     term: 'Emergency Fund',
     category: 'Money Basics',
-    categoryIcon: '💰',
+    categoryIcon: '🛡️',
     difficulty: 'Beginner',
-    simpleOneLiner: 'A financial shock-absorber keeping 3 to 6 months of living expenses safe.',
-    definition: 'A dedicated pool of highly liquid capital set aside solely to protect against unforeseen crises like medical emergencies, job loss, or urgent repairs.',
-    simpleExplanation: 'Your personal financial airbag. If life crashes, you walk away unharmed without taking high-interest loans.',
-    example: 'Keeping ₹1,50,000 in a sweep-in fixed deposit when your monthly mandatory expenses are ₹25,000.',
+    simpleOneLiner: 'A 3 to 6 month cash cushion to absorb life’s unpredictable shocks.',
+    definition:
+      'A dedicated pool of highly liquid cash set aside strictly for unanticipated financial crises, such as job loss, emergency medical bills, or urgent household repairs.',
+    simpleExplanation:
+      'A financial shock-absorber. Having 3 to 6 months of essential living expenses saved prevents you from taking predatory 40% interest loans or selling investments at a loss.',
+    example: 'If your essential monthly expenses (rent + groceries + bills) are ₹30,000, your emergency fund should be between ₹90,000 and ₹1,80,000.',
     explanations: {
-      beginner: 'Think of it as peace-of-mind money. You never invest it for risky stock returns; you keep it in a safe bank account where you can withdraw it at 2 AM.',
-      normal: 'An emergency fund should cover 3 to 6 months of mandatory needs (rent, groceries, utilities, existing EMIs, basic insurance).',
-      deepDive: 'Capital preservation and liquidity take precedence over yield. Optimal parking vehicles include savings accounts with sweep-in FDs or high-quality Liquid Mutual Funds.'
+      beginner: 'Think of an emergency fund like an umbrella. You hope it never rains, but when a storm hits, you are glad you brought it.',
+      normal: 'Keep this money in high-safety liquid instruments like high-interest savings accounts or sweep-in fixed deposits with zero penalty withdrawals.',
+      deepDive: 'Never invest emergency funds in volatile equities or locked long-term instruments like PPF or real estate. The primary objective is capital preservation and instant T+0 liquidity, not maximum returns.',
     },
     characterScenario: {
-      name: 'Meet Vikram',
-      avatar: '👨🎓',
-      story: 'Vikram had ₹2,00,000 savings and put 100% into speculative small-cap stocks. Two weeks later, his father needed an urgent ₹60,000 medical procedure while the market was down 20%.',
-      takeaway: 'Vikram was forced to sell his stocks at a ₹15,000 loss because he had zero liquid emergency cash!'
+      name: 'Priya (Graphic Designer)',
+      avatar: '👩‍💻',
+      story: 'Priya lost her laptop to water damage right before a major freelance deadline. Having an emergency fund of ₹60,000 allowed her to replace it within 2 hours without swiping credit card EMIs.',
+      takeaway: 'Emergency funds turn a life crisis into a minor temporary inconvenience.',
     },
     visualDemo: {
       type: 'emergency-fund',
-      title: 'The Financial Airbag in Action',
-      subtitle: 'How an emergency cushion prevents debt spirals',
-      explanation: 'Without a cushion, unexpected expenses force high-interest credit card debt (36–42% APR). With a cushion, life’s shocks are absorbed smoothly.'
+      title: 'Emergency Cushion Fortress',
+      subtitle: 'Simulating income disruption with vs without a 6-month liquidity buffer',
+      explanation: 'See how quickly debt accumulates when unexpected expenses hit an unprotected household.',
     },
     interactiveWidget: {
-      type: 'generic',
-      title: 'Calculate Your Emergency Shield',
-      instruction: 'Calculate the exact safety cushion required for your lifestyle.',
-      defaultValues: { rent: 15000, food: 8000, utilities: 4000, emi: 5000 }
+      type: 'budget-503020',
+      title: 'Emergency Fund Blueprint',
+      instruction: 'Enter your monthly essentials to calculate your personalized 3-month and 6-month safety targets.',
+      defaultValues: { essentials: 25000 },
     },
     quiz: {
-      question: 'Where is the ideal place to keep your 3–6 month emergency fund?',
-      scenario: 'You want maximum safety and immediate withdrawal capability within minutes.',
+      question: 'Where is the optimal place to park your primary emergency fund?',
+      scenario: 'You have accumulated ₹1,50,000 for your 6-month emergency reserve.',
       options: [
-        { text: 'In volatile crypto or high-growth penny stocks', isCorrect: false, explanation: 'Value could drop 50% just when you need the cash urgently.' },
-        { text: 'In a real estate property plot', isCorrect: false, explanation: 'Real estate takes months or years to sell and convert to cash.' },
-        { text: 'In a high-liquidity bank savings account or sweep-in FD', isCorrect: true, explanation: 'Correct! Zero market volatility and instantly withdrawable via UPI or ATM.' },
-        { text: 'In 10-year locked tax-saving ELSS funds', isCorrect: false, explanation: 'ELSS has a compulsory 3-year lock-in period with zero early withdrawal.' }
-      ]
+        { text: 'In high-risk small-cap stocks for maximum returns', isCorrect: false, explanation: 'Stocks can crash 30% right when an emergency strikes, forcing you to sell at the worst time.' },
+        { text: 'In a liquid mutual fund or auto-sweep bank FD with instant liquidity', isCorrect: true, explanation: 'Spot on! Emergency reserves prioritize instant accessibility and safety over high returns.' },
+        { text: 'In real estate property', isCorrect: false, explanation: 'Real estate takes months or years to liquidate.' },
+      ],
     },
-    stillConfused: 'You don’t buy a spare tire to make your car go faster; you keep it in the trunk so a flat tire doesn’t leave you stranded on the highway.',
-    searchKeywords: ['rainy day fund', 'financial safety', 'job loss protection', 'liquidity', 'medical buffer'],
-    relatedFeature: { label: 'Check Money Health', href: '/health', iconName: 'Activity' },
-    relatedLessonId: 'emergency-fund-basics',
-    order: 3
+    stillConfused: 'Think of your emergency fund like a spare tire in your trunk. It doesn’t make your car go faster, but without it, one puncture ruins your entire journey.',
+    searchKeywords: ['emergency fund', 'safety cushion', 'liquid savings', 'contingency fund'],
+    relatedFeature: { label: 'Savings Goal Calculator', href: '/calculators?tab=savings-goal' },
+    relatedLessonId: 'emergency-funds',
+    relatedCalculator: 'savings-goal',
+    order: 2,
+    prerequisiteId: 'inflation',
   },
 
-  // ==========================================
-  // 2. 🏦 BANKING
-  // ==========================================
+  // =================================================================
+  // 2. BANKING
+  // =================================================================
   {
     id: 'repo-rate',
     term: 'Repo Rate',
     category: 'Banking',
-    categoryIcon: '🏦',
+    categoryIcon: '🏛️',
     difficulty: 'Intermediate',
-    simpleOneLiner: 'The benchmark interest rate at which RBI lends short-term money to commercial banks.',
-    definition: 'The key policy interest rate set by the Reserve Bank of India (RBI) Monetary Policy Committee, governing credit availability and interest rates nationwide.',
-    simpleExplanation: 'When the RBI increases the repo rate, your home loan and car loan EMIs become more expensive, but your FD interest rates go up.',
-    example: 'RBI hikes repo rate by 50 bps (0.50%) → SBI increases lending rate → Your home loan EMI jumps from ₹24,000 to ₹25,200.',
+    simpleOneLiner: 'The master interest rate at which the RBI lends money to commercial banks.',
+    definition:
+      'The benchmark interest rate at which the Reserve Bank of India (RBI) lends short-term funds to commercial banks, directly influencing loan EMIs and fixed deposit rates nationwide.',
+    simpleExplanation:
+      'When RBI increases Repo Rate, loans (Home, Car, Personal) become more expensive, and FD deposit rates go up. When RBI cuts Repo Rate, borrowing gets cheaper.',
+    example: 'When RBI hiked repo rates by 2.50%, a 20-year home loan EMI on ₹50 Lakhs surged from ~₹40,000 to ~₹48,000 per month.',
     explanations: {
-      beginner: 'RBI is the bank for banks. If RBI charges banks higher interest to borrow, banks pass that extra cost directly onto you through higher loan rates.',
-      normal: 'When inflation is too high, RBI increases the repo rate to make borrowing expensive and cool down spending. When the economy slows, RBI cuts repo rates to stimulate borrowing.',
-      deepDive: 'Transmitted via Marginal Cost of Funds Based Lending Rate (MCLR) and External Benchmark Lending Rate (EBLR). Floating-rate retail loans reset automatically when repo rates change.'
+      beginner: 'Think of the RBI as the father bank. When it charges more interest to banks like HDFC or SBI, those banks pass the bill directly on to you.',
+      normal: 'The Monetary Policy Committee (MPC) meets bi-monthly to calibrate the Repo Rate to balance economic growth with inflation control.',
+      deepDive: 'Repo stands for "Repurchasing Option". Banks pledge government securities (G-Secs) to RBI as collateral with an agreement to buy them back. Reverse Repo is the opposite rate when banks park funds with RBI.',
     },
     characterScenario: {
-      name: 'Meet Suresh',
-      avatar: '👨💼',
-      story: 'Suresh took a ₹40 Lakh floating-rate home loan when the repo rate was 4.0%. Over the next two years, RBI increased the repo rate to 6.5% to combat inflation.',
-      takeaway: 'Suresh was shocked to discover his loan tenure extended by 7 additional years because his bank raised the interest rate from 6.8% to 9.3%!'
+      name: 'Vikram (Home Buyer)',
+      avatar: '👨‍💼',
+      story: 'Vikram took a floating rate home loan at 6.8%. Over 18 months, RBI raised the repo rate, and his loan interest jumped to 9.1%, adding 6 extra years to his loan tenure!',
+      takeaway: 'Floating rate loan borrowers must budget for repo rate hike cycles.',
     },
     visualDemo: {
       type: 'repo-rate',
-      title: 'The Monetary Policy Domino Effect',
-      subtitle: 'How RBI decisions flow down to your wallet',
-      explanation: 'RBI Hikes Rate (6.5%) → Banks Borrow at Higher Cost → Banks Hike Lending Rates → Loan EMIs Rise → People Spend Less → Inflation Cools Down.'
+      title: 'RBI Repo Rate Transmission Mechanism',
+      subtitle: 'Toggle the RBI interest rate lever to see loan EMIs and deposit rates react',
+      explanation: 'Observe how a 100 bps rate hike flows through commercial banks to consumer wallets.',
     },
     interactiveWidget: {
       type: 'repo-toggle',
-      title: 'RBI Rate Hike / Cut Simulator',
-      instruction: 'Toggle the RBI repo rate up or down to see the immediate effect on a ₹30 Lakh home loan EMI and 1-year FD returns.',
-      defaultValues: { loanAmount: 3000000, currentRate: 8.5 }
+      title: 'Repo Rate Impact Explorer',
+      instruction: 'Switch between Rate Hike and Rate Cut to see the ripple effect on your home loan EMI.',
+      defaultValues: { repoRate: 6.5 },
     },
     quiz: {
-      question: 'If the Reserve Bank of India (RBI) RAISES the repo rate by 0.50%, what is most likely to happen?',
-      scenario: 'The central bank is trying to bring high retail inflation under control.',
+      question: 'When the Reserve Bank of India hikes the Repo Rate, what typically happens to your Home Loan EMI?',
+      scenario: 'You hold a floating-rate home loan and RBI announces a 50 bps increase in the repo rate.',
       options: [
-        { text: 'Bank loan EMIs will decrease and credit cards become cheaper', isCorrect: false, explanation: 'Higher borrowing costs lead to higher EMIs, not lower.' },
-        { text: 'New fixed deposit (FD) interest rates and loan rates will tend to rise', isCorrect: true, explanation: 'Correct! Banks pay more on deposits and charge more on loans.' },
-        { text: 'Stock markets are guaranteed to double overnight', isCorrect: false, explanation: 'Rate hikes increase capital costs for companies and often cool stock valuations.' },
-        { text: 'The value of the Indian Rupee drops to zero', isCorrect: false, explanation: 'Rate hikes actually help strengthen and stabilize currency value.' }
-      ]
+        { text: 'Your monthly EMI or loan tenure increases', isCorrect: true, explanation: 'Correct! Commercial banks pass the higher borrowing cost to retail floating-rate loans.' },
+        { text: 'Your loan balance is automatically forgiven', isCorrect: false, explanation: 'Loans are never forgiven when repo rates rise.' },
+        { text: 'Your interest rate permanently drops', isCorrect: false, explanation: 'Hikes increase interest rates rather than dropping them.' },
+      ],
     },
-    stillConfused: 'If the wholesale price of milk increases for your local tea stall, your cup of chai will cost more the next morning. RBI is the wholesale lender for banks.',
-    searchKeywords: ['rbi', 'central bank', 'interest rate hike', 'monetary policy', 'home loan interest', 'fd rates'],
-    relatedFeature: { label: 'Calculate Loan EMI', href: '/calculators?type=emi', iconName: 'Calculator' },
-    relatedLessonId: 'banking-rbi-repo-rate',
+    stillConfused: 'The Repo Rate is like the wholesale cost of money. If the wholesaler charges more, the retail shopkeeper (your bank) charges you more.',
+    searchKeywords: ['repo rate', 'rbi', 'monetary policy', 'interest rate hike', 'floating loan emi'],
+    relatedFeature: { label: 'EMI Calculator', href: '/calculators?tab=emi' },
+    relatedLessonId: 'banking-upi-safety',
     relatedCalculator: 'emi',
-    order: 1
+    order: 3,
   },
   {
     id: 'fixed-deposit',
@@ -212,205 +172,211 @@ export const PLAYABLE_CONCEPTS: PlayableConcept[] = [
     category: 'Banking',
     categoryIcon: '🏦',
     difficulty: 'Beginner',
-    simpleOneLiner: 'Lending money to a bank for a fixed duration in return for guaranteed interest.',
-    definition: 'A term deposit offered by banks and NBFCs providing a predetermined, guaranteed interest rate until a designated maturity date.',
-    simpleExplanation: 'Locking away ₹50,000 with a bank for 1 year at 7% interest. You get back ₹53,500 guaranteed, rain or shine.',
-    example: 'Investing ₹1,00,000 in a 3-year senior citizen FD at 7.5% per annum.',
+    simpleOneLiner: 'Lock a lump sum in the bank for a fixed period at a guaranteed interest rate.',
+    definition:
+      'A low-risk financial instrument provided by banks and NBFCs where an investor deposits a sum of money for a fixed tenure in exchange for a predetermined interest rate.',
+    simpleExplanation:
+      'You lend your money to the bank for 1, 3, or 5 years. The bank guarantees your principal and pays you a fixed return (e.g. 7% per annum), regardless of stock market swings.',
+    example: 'Depositing ₹1,00,000 in a 1-year bank FD at 7.2% gives you ₹1,07,390 at maturity.',
     explanations: {
-      beginner: 'You promise not to touch your money for a fixed time (like 1 or 3 years). In exchange, the bank pays you a guaranteed return with zero stock market risk.',
-      normal: 'FD interest is fully taxable according to your income tax slab under "Income from Other Sources". Banks deduct 10% TDS if annual interest exceeds ₹40,000.',
-      deepDive: 'Insured up to ₹5,00,000 per bank by DICGC (Deposit Insurance and Credit Guarantee Corporation), covering both principal and accrued interest.'
+      beginner: 'A vault with a fixed return contract. You promise not to touch the money for a year, and the bank promises to add interest.',
+      normal: 'Under DICGC (RBI subsidiary), each depositor in a registered bank is insured up to ₹5,00,000 (principal + interest) in case of bank failure.',
+      deepDive: 'Interest earned on FDs is fully taxable under "Income from Other Sources" according to your income tax slab, reducing the post-tax return for high earners.',
     },
     characterScenario: {
-      name: 'Meet Ramesh Ji',
-      avatar: '👴',
-      story: 'Ramesh Ji is retired and needs guaranteed monthly income. He invested ₹20 Lakhs in high-interest bank FDs across two different banks.',
-      takeaway: 'He receives reliable monthly interest without worrying about whether the stock market is crashing or rallying.'
+      name: 'Grandmother Shanti',
+      avatar: '👵',
+      story: 'Shanti deposited her retirement savings in a Senior Citizen FD earning 7.75%. The predictable quarterly interest pays her monthly medicines reliably.',
+      takeaway: 'FDs provide peace of mind and steady capital preservation, ideal for senior citizens or near-term goals.',
     },
     visualDemo: {
-      type: 'generic',
-      title: 'Guaranteed Principal & Interest Growth',
-      subtitle: 'Predictable returns over fixed horizons',
-      explanation: 'Unlike equity markets which fluctuate wildly, an FD curve is a straight, predictable upward line.'
+      type: 'compounding',
+      title: 'Fixed Deposit Maturity Growth',
+      subtitle: 'Watch guaranteed principal + quarterly compounded interest grow predictably',
+      explanation: 'See how compound frequency impacts FD maturity values over 1 to 5 years.',
     },
     interactiveWidget: {
-      type: 'generic',
-      title: 'FD Maturity Calculator',
-      instruction: 'See your guaranteed returns across tenures.',
-      defaultValues: { principal: 100000, rate: 7.25, tenureYears: 3 }
+      type: 'compound-sandbox',
+      title: 'FD Return Simulator',
+      instruction: 'Compare returns between simple interest and quarterly compounded bank FDs.',
+      defaultValues: { principal: 100000, rate: 7, tenure: 3 },
     },
     quiz: {
-      question: 'Under RBI’s DICGC insurance scheme, up to how much bank deposit is insured per depositor in a bank?',
-      scenario: 'You want to know how safe your money is in an Indian commercial bank.',
+      question: 'Under the RBI’s DICGC insurance scheme, what is the maximum safety insurance per depositor per bank?',
+      scenario: 'You hold ₹8,00,000 in a single commercial bank that unfortunately collapses.',
       options: [
-        { text: '₹1,00,000 total', isCorrect: false, explanation: 'The limit was raised from ₹1 Lakh to ₹5 Lakhs in 2020.' },
-        { text: '₹5,00,000 (Principal + Interest combined)', isCorrect: true, explanation: 'Correct! Up to ₹5 Lakhs is 100% insured by the government per bank.' },
-        { text: '₹50,00,000', isCorrect: false, explanation: 'The statutory limit is currently capped at ₹5 Lakhs.' },
-        { text: 'Zero; banks offer no government protection', isCorrect: false, explanation: 'DICGC backed by RBI provides legal statutory protection.' }
-      ]
+        { text: '₹1,00,000 only', isCorrect: false, explanation: 'The insurance cap was upgraded from ₹1 Lakh to ₹5 Lakhs in 2020.' },
+        { text: '₹5,00,000 total (principal + interest)', isCorrect: true, explanation: 'Accurate! DICGC guarantees up to ₹5 Lakhs per depositor per licensed bank.' },
+        { text: 'Unlimited full government bailout', isCorrect: false, explanation: 'There is a statutory cap of ₹5,00,000.' },
+      ],
     },
-    stillConfused: 'It is like renting your room to a reliable tenant for 12 months with a signed contract guaranteeing the exact rent on the 1st of every month.',
-    searchKeywords: ['term deposit', 'dicgc', 'guaranteed return', 'bank interest', 'senior citizen fd'],
-    relatedFeature: { label: 'Explore Calculators', href: '/calculators', iconName: 'Calculator' },
-    relatedLessonId: 'fixed-vs-recurring-deposits',
-    order: 2
+    stillConfused: 'An FD is like an agreed lease contract. You lease your money to the bank, and they pay you fixed rent on that money.',
+    searchKeywords: ['fixed deposit', 'fd', 'dicgc', 'term deposit', 'guaranteed returns'],
+    relatedFeature: { label: 'Compound Interest Calculator', href: '/calculators?tab=compound-interest' },
+    relatedLessonId: 'simple-vs-compound',
+    relatedCalculator: 'compound-interest',
+    order: 4,
   },
 
-  // ==========================================
-  // 3. 💳 CREDIT
-  // ==========================================
+  // =================================================================
+  // 3. CREDIT
+  // =================================================================
   {
     id: 'cibil-score',
-    term: 'Credit Score (CIBIL)',
+    term: 'CIBIL Score',
     category: 'Credit',
     categoryIcon: '💳',
     difficulty: 'Beginner',
-    simpleOneLiner: 'A 3-digit score (300 to 900) representing your financial trustworthiness to lenders.',
-    definition: 'A numerical rating calculated by credit rating bureaus evaluating a borrower’s credit history, repayment track record, and default probability.',
-    simpleExplanation: 'Your financial report card. Scores above 750 get instant loan approvals and the lowest interest rates in India.',
-    example: 'Having a 790 CIBIL score allows you to secure a car loan at 8.7% instead of 11.5%, saving ₹45,000.',
+    simpleOneLiner: 'Your 3-digit financial reputation score (300 to 900) for getting loans.',
+    definition:
+      'A numerical summary of your credit history, rating, and repayment track record compiled by the TransUnion CIBIL bureau, used by lenders to evaluate loan risk.',
+    simpleExplanation:
+      'Your borrowing report card. A score above 750 opens the door to instant loan approvals and the lowest possible interest rates. A score below 650 gets your applications rejected.',
+    example: 'Maintaining a 790 score lets Amit get a car loan at 8.6%, while someone with 640 is charged 12.5% or rejected entirely.',
     explanations: {
-      beginner: 'Every time you borrow money or use a credit card, bureaus record whether you paid on time. Pay on time = score goes up. Miss a payment = score plummets.',
-      normal: 'The score is driven by: Payment history (35%), Credit utilization ratio (30%), Credit history duration (15%), Credit mix (10%), and Recent inquiries (10%).',
-      deepDive: 'Hard inquiries occur when you submit loan applications, temporarily shaving 5–10 points. Soft inquiries (checking your own score via credit apps) have zero negative impact.'
+      beginner: 'Think of it like an Uber rider rating, but for borrowing money. If you pay your bills on time, your score goes up and banks trust you.',
+      normal: 'Calculated from: Payment History (35%), Credit Utilization Ratio (30%), Credit Age & Mix (25%), and Recent Inquiries (10%).',
+      deepDive: 'Hard inquiries occur when lenders pull your score during a loan application, temporarily knocking off 5-10 points. Soft inquiries (checking your own score) have zero impact.',
     },
     characterScenario: {
-      name: 'Meet Priya',
-      avatar: '👩💼',
-      story: 'Priya always paid only the "Minimum Due" on her credit card for 8 months and maxed out her ₹1,00,000 limit to 95%. Her CIBIL dropped to 640.',
-      takeaway: 'When applying for her dream home loan, the bank rejected her application because her score indicated high credit strain and risk of default!'
+      name: 'Aman (Software Engineer)',
+      avatar: '👨‍💻',
+      story: 'Aman always paid his credit card "Minimum Amount Due" thinking it was enough. His utilization hit 85% and his CIBIL score plummeted to 620, blocking his dream apartment loan.',
+      takeaway: 'Pay 100% of your credit balance, not just the minimum amount due, to maintain a 750+ score.',
     },
     visualDemo: {
       type: 'cibil-score',
-      title: 'The 300 to 900 Credit Score Gauge',
-      subtitle: 'Understanding the credit ranges from Poor to Excellent',
-      explanation: '300-650: Poor (Loans rejected) | 650-749: Fair (Higher interest rates) | 750-900: Prime / Excellent (Instant approval, lowest rates).'
+      title: 'Credit Score Spectrum & Tier Impacts',
+      subtitle: 'Discover how scores from 300 to 900 change loan interest rates and rejection rates',
+      explanation: 'See the four tiers: Poor (300-600), Fair (600-700), Good (700-750), and Excellent (750-900).',
     },
     interactiveWidget: {
       type: 'cibil-simulator',
-      title: 'Credit Score Health Simulator',
-      instruction: 'Select positive or negative habits to see how your score needle responds.',
-      defaultValues: { initialScore: 720 }
+      title: 'CIBIL Factor Simulator',
+      instruction: 'Toggle timely payments, utilization percentage, and credit age to see your simulated score move.',
+      defaultValues: { onTime: 1, utilization: 25, inquiries: 1 },
     },
     quiz: {
-      question: 'What is the most effective single habit to build and protect a high 750+ CIBIL score?',
-      scenario: 'You recently got your first credit card and want to maintain pristine credit.',
+      question: 'What is the recommended maximum credit card utilization ratio to keep your CIBIL score healthy?',
+      scenario: 'You have a credit card with a total credit limit of ₹1,00,000.',
       options: [
-        { text: 'Paying only the Minimum Amount Due every month', isCorrect: false, explanation: 'Minimum due triggers 36–42% interest on the remaining balance!' },
-        { text: 'Paying the full bill on or before the due date every single month', isCorrect: true, explanation: 'Correct! 100% on-time repayment history accounts for 35% of your total credit score.' },
-        { text: 'Applying for 5 different credit cards simultaneously', isCorrect: false, explanation: 'Multiple hard inquiries raise red flags of credit hunger.' },
-        { text: 'Using 100% of your credit limit every month', isCorrect: false, explanation: 'High utilization (above 30%) damages your credit score.' }
-      ]
+        { text: 'Max out the entire ₹1,00,000 every month', isCorrect: false, explanation: 'Using 100% signals credit hunger and hurts your score.' },
+        { text: 'Keep spending under 30% (₹30,000)', isCorrect: true, explanation: 'Correct! Keeping utilization below 30% shows lenders you are not dependent on debt.' },
+        { text: 'Never use the card even once for 5 years', isCorrect: false, explanation: 'Zero activity means no payment history is reported.' },
+      ],
     },
-    stillConfused: 'If a friend borrows ₹500 and pays it back the very next day, you’ll gladly lend him ₹2,000 next time. If he makes excuses for months, you won’t lend him a single rupee.',
-    searchKeywords: ['cibil', 'credit rating', 'experian', 'crif', 'loan eligibility', 'credit card score'],
-    relatedFeature: { label: 'Check Credit Health', href: '/health', iconName: 'Activity' },
+    stillConfused: 'Think of CIBIL like your school attendance and exam record. If you never miss a submission, you get an A grade and top privileges.',
+    searchKeywords: ['cibil score', 'credit score', 'credit card limit', 'loan approval', 'transunion'],
+    relatedFeature: { label: 'Explore Missions', href: '/practice/missions' },
     relatedLessonId: 'credit-score-cibil',
-    order: 1
+    order: 5,
   },
   {
     id: 'emi',
     term: 'EMI (Equated Monthly Installment)',
     category: 'Credit',
-    categoryIcon: '💳',
+    categoryIcon: '🔢',
     difficulty: 'Beginner',
-    simpleOneLiner: 'A fixed monthly sum paid to clear both loan interest and principal over time.',
-    definition: 'A set payment amount made by a borrower to a financial institution on a fixed date each month to extinguish debt over a stated tenure.',
-    simpleExplanation: 'The fixed monthly amount you pay back to the bank so your car or apartment becomes 100% yours over time.',
-    example: 'Borrowing ₹25 Lakhs for 20 years at 8.5% interest results in an EMI of ₹21,696 each month.',
+    simpleOneLiner: 'A fixed monthly payment that chips away at both your loan principal and interest.',
+    definition:
+      'A fixed payment amount made by a borrower to a lender at a specified date each calendar month, designed to pay off both loan interest and principal in full over a specified tenure.',
+    simpleExplanation:
+      'Breaking a huge purchase (like a ₹50,000 smartphone or ₹40 Lakh home) into bite-sized monthly chunks. Early EMIs pay mostly interest; later EMIs pay mostly principal.',
+    example: 'A ₹10 Lakh home loan at 9% for 15 years results in an EMI of ₹10,143 per month.',
     explanations: {
-      beginner: 'Every EMI payment contains two parts: part of it pays the interest fee to the bank, and the remaining part reduces your original loan amount.',
-      normal: 'In the initial years of a long-term loan (like a home loan), up to 75% of your monthly EMI goes towards paying interest, with very little principal reduction.',
-      deepDive: 'Calculated using amortization: EMI = P × r × (1 + r)^n / [(1 + r)^n - 1]. Making extra prepayments directly against principal drastically slashes overall interest outgo.'
+      beginner: 'Instead of paying ₹60,000 upfront, you pay ₹5,000 every month for 12 months (plus interest).',
+      normal: 'Calculated using the formula: EMI = [P x R x (1+R)^N] / [(1+R)^N - 1], where P is principal, R is monthly interest rate, and N is number of months.',
+      deepDive: 'Amortization curves mean in the initial 30% of your loan tenure, up to 70% of your EMI goes toward bank interest rather than reducing your actual debt.',
     },
     characterScenario: {
-      name: 'Meet Amit',
-      avatar: '👨💼',
-      story: 'Amit took a ₹30 Lakh loan for 20 years. He decided to pay just 1 extra EMI every year (13 payments instead of 12).',
-      takeaway: 'That single extra payment every year cut his loan tenure by over 4 years and saved him more than ₹6,50,000 in pure interest!'
+      name: 'Sneha (Sales Executive)',
+      avatar: '👩‍💼',
+      story: 'Sneha stacked three "No-Cost EMI" purchases for shoes, a tablet, and a watch. Together they consumed 45% of her salary, leaving no money for groceries at month end.',
+      takeaway: 'Total EMIs across all your loans should ideally never exceed 35-40% of your net monthly income.',
     },
     visualDemo: {
       type: 'generic',
-      title: 'Principal vs Interest Split Across Tenure',
-      subtitle: 'Watch interest dominate early years and principal take over later',
-      explanation: 'Year 1: 75% Interest, 25% Principal. Year 15: 25% Interest, 75% Principal. Prepaying early delivers the biggest savings.'
+      title: 'Loan Amortization Journey',
+      subtitle: 'Watch how interest vs principal portions shift over the life of a loan',
+      explanation: 'See how paying extra principal early in your loan tenure saves huge sums in interest.',
     },
     interactiveWidget: {
       type: 'generic',
-      title: 'Live Loan EMI Visualizer',
-      instruction: 'Calculate your exact monthly EMI and total interest outgo.',
-      defaultValues: { principal: 2500000, rate: 8.5, tenureYears: 20 }
+      title: 'EMI Affordability Check',
+      instruction: 'Enter your loan details to calculate exact monthly outflow and total interest paid.',
+      defaultValues: { loanAmount: 500000, rate: 9, tenureYears: 5 },
     },
     quiz: {
-      question: 'During the first 3 years of a 20-year home loan, where does the majority of your monthly EMI go?',
-      scenario: 'You are looking at your annual home loan tax interest certificate.',
+      question: 'In the early years of a 20-year home loan, what makes up the biggest portion of each EMI?',
+      scenario: 'You just paid your 12th monthly EMI on a 20-year mortgage.',
       options: [
-        { text: 'Almost entirely towards clearing the principal loan amount', isCorrect: false, explanation: 'Principal reduction is very low in early loan years.' },
-        { text: 'Primarily towards paying accrued bank interest', isCorrect: true, explanation: 'Correct! Due to the reducing balance method, early EMIs are heavily front-loaded with interest.' },
-        { text: 'Straight into your savings account as profit', isCorrect: false, explanation: 'EMIs are debt payments, not deposits.' },
-        { text: 'Split equally 50% to principal and 50% to government taxes', isCorrect: false, explanation: 'Taxes are not part of basic loan amortization.' }
-      ]
+        { text: 'Mostly Principal repayment', isCorrect: false, explanation: 'Early on, the principal balance is very high, so interest dominates the payment.' },
+        { text: 'Mostly Interest charges', isCorrect: true, explanation: 'Correct! Due to compounding amortization math, initial EMIs pay mostly bank interest.' },
+        { text: 'Pure government tax fees', isCorrect: false, explanation: 'EMIs pay principal and interest to the lender, not taxes.' },
+      ],
     },
-    stillConfused: 'It is like paying off an expensive bike in 12 equal monthly instalments instead of paying the entire cash price on day one.',
-    searchKeywords: ['home loan emi', 'car loan', 'amortization', 'loan calculator', 'reducing balance interest'],
-    relatedFeature: { label: 'Open EMI Calculator', href: '/calculators?type=emi', iconName: 'Calculator' },
+    stillConfused: 'Imagine buying a pizza on credit. The first few bites are just the delivery fee; only at the end do you finally get to eat the actual crust.',
+    searchKeywords: ['emi', 'equated monthly installment', 'loan amortization', 'home loan emi', 'car loan'],
+    relatedFeature: { label: 'EMI Calculator', href: '/calculators?tab=emi' },
     relatedLessonId: 'demystifying-loans-emi',
     relatedCalculator: 'emi',
-    order: 2
+    order: 6,
+    prerequisiteId: 'cibil-score',
   },
 
-  // ==========================================
-  // 4. 📈 INVESTING
-  // ==========================================
+  // =================================================================
+  // 4. INVESTING
+  // =================================================================
   {
     id: 'compound-interest',
     term: 'Compound Interest',
     category: 'Investing',
-    categoryIcon: '📈',
+    categoryIcon: '🚀',
     difficulty: 'Beginner',
-    simpleOneLiner: 'Earning returns on your returns, creating an exponential wealth snowball.',
-    definition: 'Interest calculated on the initial principal capital as well as on the accumulated interest earned over previous investment periods.',
-    simpleExplanation: 'The mathematical miracle where your money works for you, and then the money it earned starts working for you too.',
-    example: '₹1,00,000 invested at 12% annual return for 30 years multiplies by nearly 30x into ₹29,95,992 without adding any extra cash!',
+    simpleOneLiner: 'Earning interest on your interest, creating an exponential wealth snowball.',
+    definition:
+      'The addition of interest to the principal sum of an investment or deposit, such that the accumulated interest also earns interest from that point forward.',
+    simpleExplanation:
+      'Your money hires little money workers. Then those workers hire more workers. Over 15-20 years, the workers make far more money than you ever deposited yourself.',
+    example: 'Investing ₹10,000 monthly at 12% for 25 years: you deposit ₹30 Lakhs, but your final balance becomes a massive ₹1.90 Crores!',
     explanations: {
-      beginner: 'Year 1: ₹100 earns ₹10 → you have ₹110. Year 2: You earn 10% on ₹110 → you get ₹11! Your returns grow bigger and bigger each year automatically.',
-      normal: 'Simple interest grows in a straight line; compound interest curves upward exponentially. The secret ingredient is TIME—the final 10 years produce 70% of total wealth.',
-      deepDive: 'Expressed as A = P(1 + r/n)^(nt). Warren Buffett famously attributed 99% of his personal wealth to starting at age 11 and allowing compounding to run uninterrupted for 70+ years.'
+      beginner: 'Think of a tiny snowball rolling down a snowy mountain. At first it barely grows, but as it rolls further, it doubles in size every few seconds.',
+      normal: 'Albert Einstein famously called compound interest the 8th wonder of the world: "He who understands it, earns it; he who doesn’t, pays it."',
+      deepDive: 'The Rule of 72 lets you calculate how quickly your money doubles: 72 divided by the annual return rate. At 12%, your wealth doubles roughly every 6 years.',
     },
     characterScenario: {
-      name: 'Meet Aryan vs Karan',
+      name: 'Sameer & Kunal (Age 22 vs 32)',
       avatar: '👬',
-      story: 'Aryan invested ₹5,000/month from age 20 to 30 (10 years) and stopped. Karan started at age 30 and invested ₹5,000/month until age 60 (30 years).',
-      takeaway: 'At age 60 (at 12% return), Aryan had ₹2.3 Crore despite investing only ₹6 Lakhs, beating Karan who invested ₹18 Lakhs! Time in the market beats timing the market.'
+      story: 'Sameer started investing ₹5,000/month at age 22. Kunal waited until age 32 and invested ₹10,000/month. By age 55, Sameer had ₹2.8 Crores while Kunal had only ₹1.8 Crores despite putting in twice as much cash!',
+      takeaway: 'Time in the market beats timing the market. Start early, even with ₹500.',
     },
     visualDemo: {
       type: 'compounding',
-      title: 'The Compounding Snowball',
-      subtitle: 'Watch interest overtake your principal investment',
-      explanation: 'In the early years, your principal is larger than returns. By Year 20, the interest generated every year dwarfs your original investment!'
+      title: 'The Compounding Flywheel Hockey Stick',
+      subtitle: 'Observe how the growth curve explodes upwards after the 10-year mark',
+      explanation: 'See the dramatic difference between simple linear interest and compound exponential growth.',
     },
     interactiveWidget: {
       type: 'compound-sandbox',
-      title: 'Dynamic Compounding Growth Simulator',
-      instruction: 'Adjust starting principal, monthly SIP, expected return rate, and tenure to visualize your growth curve.',
-      defaultValues: { principal: 25000, monthly: 5000, rate: 12, years: 20 }
+      title: 'Compounding Sandbox',
+      instruction: 'Adjust monthly deposit, annual rate, and time horizon to see the hockey stick curve form.',
+      defaultValues: { initial: 25000, monthly: 5000, rate: 12, years: 15 },
     },
     quiz: {
-      question: 'What is the most critical factor in maximizing the power of compound interest?',
-      scenario: 'You want to build substantial long-term wealth for financial independence.',
+      question: 'Using the Rule of 72, roughly how many years will it take for your investment to double at a 12% annual return?',
+      scenario: 'You invest ₹1,00,000 in an index fund generating a steady 12% compound annual return.',
       options: [
-        { text: 'Starting as early as possible and staying invested for a long time', isCorrect: true, explanation: 'Correct! Compounding requires time. The exponential growth hockey stick appears in later decades.' },
-        { text: 'Constantly buying and selling stocks every week', isCorrect: false, explanation: 'Frequent trading incurs taxes, brokerage fees, and interrupts compounding.' },
-        { text: 'Keeping 100% of your money in a zero-interest checking account', isCorrect: false, explanation: 'Without returns, compounding cannot occur.' },
-        { text: 'Borrowing money on your credit card to buy speculative tokens', isCorrect: false, explanation: 'High interest debt destroys wealth faster than compounding creates it.' }
-      ]
+        { text: '12 years', isCorrect: false, explanation: '72 / 12 = 6 years, not 12.' },
+        { text: '6 years', isCorrect: true, explanation: 'Spot on! 72 divided by 12 equals 6 years to double your capital.' },
+        { text: '72 years', isCorrect: false, explanation: '72 is the constant numerator in the formula.' },
+      ],
     },
-    stillConfused: 'Imagine rolling a tiny snowball down a giant snowy mountain. At first it barely grows, but by the bottom it becomes a massive avalanche.',
-    searchKeywords: ['money growing', 'exponential growth', 'wealth snowball', 'albert einstein 8th wonder', 'cagr', 'sip compounding'],
-    relatedFeature: { label: 'Open Compound Interest Calc', href: '/calculators?type=compound-interest', iconName: 'Calculator' },
+    stillConfused: 'Simple interest is like planting an apple tree and picking apples. Compound interest is planting an apple, taking the seeds, and planting an entire orchard.',
+    searchKeywords: ['compound interest', 'compounding', 'rule of 72', 'exponential growth', 'wealth snowball'],
+    relatedFeature: { label: 'Compound Interest Calculator', href: '/calculators?tab=compound-interest' },
     relatedLessonId: 'compound-interest',
     relatedCalculator: 'compound-interest',
-    order: 1
+    order: 7,
   },
   {
     id: 'sip',
@@ -418,575 +384,580 @@ export const PLAYABLE_CONCEPTS: PlayableConcept[] = [
     category: 'Investing',
     categoryIcon: '📈',
     difficulty: 'Beginner',
-    simpleOneLiner: 'Automating regular monthly investments into mutual funds without timing the market.',
-    definition: 'An investment methodology allowing an investor to contribute a predetermined amount at regular intervals into a mutual fund scheme.',
-    simpleExplanation: 'Like a monthly subscription to your future self. ₹1,000 gets auto-debited on the 5th of every month into an index fund.',
-    example: 'An SIP of ₹5,000/month for 15 years at 12% expected return accumulates ₹25.2 Lakhs from a total deposit of ₹9 Lakhs.',
+    simpleOneLiner: 'Investing a set amount every month on autopilot to build massive wealth.',
+    definition:
+      'A facility offered by mutual funds that allows investors to invest a fixed amount of money at predetermined regular intervals (usually monthly) into an investment scheme.',
+    simpleExplanation:
+      'Putting your investing on autopilot. On the 5th of every month, ₹2,000 is automatically debited from your bank and invested into a mutual fund without you watching stock charts.',
+    example: 'A 24-year-old starting an automated SIP of ₹3,000/month in the Nifty 50 Index builds over ₹1 Crore by age 54 at 12% average returns.',
     explanations: {
-      beginner: 'Instead of waiting until you have ₹1 Lakh in hand, you invest small amounts like ₹500 or ₹2,000 every month as soon as your salary credits.',
-      normal: 'SIP enforces investing discipline and leverages Rupee-Cost Averaging: when market prices fall, your fixed monthly amount buys more units automatically.',
-      deepDive: 'Mitigates behavioral biases like panic selling or FOMO buying at market tops. Step-up SIPs (increasing SIP amount by 10% annually with salary increments) dramatically accelerates wealth creation.'
+      beginner: 'Think of SIP like your Netflix subscription, but instead of streaming movies, it builds a fortune for your future self.',
+      normal: 'SIP benefits from Rupee Cost Averaging: when market crashes, your fixed ₹2,000 buys MORE units; when market rises, your existing units become worth more.',
+      deepDive: 'A Step-Up SIP automatically raises your monthly investment by 10% each year as your salary grows, often doubling your final retirement corpus compared to a flat SIP.',
     },
     characterScenario: {
-      name: 'Meet Arjun',
-      avatar: '👨💻',
-      story: 'Arjun started an SIP of ₹2,500/month right after landing his first job at age 22. When markets crashed during economic panics, he let his SIP run uninterrupted.',
-      takeaway: 'During market crashes, his ₹2,500 bought mutual fund units at massive discounts, supercharging his portfolio recovery when markets rallied to new highs!'
+      name: 'Ananya (Junior Architect)',
+      avatar: '👩‍🎨',
+      story: 'Ananya was terrified of the stock market crashing. She set up a ₹2,500 monthly SIP and forgot about it. During the 2020 crash, her SIP bought record cheap units that tripled in value by 2024.',
+      takeaway: 'SIP removes emotion and greed from investing, turning volatility into your friend.',
     },
     visualDemo: {
       type: 'sip',
-      title: 'Rupee-Cost Averaging Wave',
-      subtitle: 'How buying in both dips and peaks lowers your average cost',
-      explanation: 'Month 1: Price ₹50 → ₹2,500 buys 50 units. Month 2: Market drops to ₹25 → ₹2,500 buys 100 units! Your average purchase price drops to ₹33.3.'
+      title: 'Rupee Cost Averaging in Volatile Markets',
+      subtitle: 'Watch how regular monthly SIPs acquire more units when the market dips',
+      explanation: 'See why market crashes actually accelerate SIP wealth accumulation over long horizons.',
     },
     interactiveWidget: {
       type: 'sip-planner',
-      title: 'Interactive SIP Wealth Planner',
-      instruction: 'Select your monthly investment budget and tenure to see projected wealth creation.',
-      defaultValues: { monthly: 5000, rate: 12, years: 15 }
+      title: 'SIP Wealth Calculator',
+      instruction: 'Set your monthly SIP contribution and duration to view your projected corpus.',
+      defaultValues: { monthly: 3000, rate: 12, years: 15 },
     },
     quiz: {
-      question: 'Why is an SIP considered superior for retail investors compared to trying to time the market?',
-      scenario: 'You want to invest regularly without checking news headlines and price charts every hour.',
+      question: 'What is the biggest superpower of a Systematic Investment Plan (SIP) during market crashes?',
+      scenario: 'The stock market drops 20% in a month, but your monthly SIP installment is deducted as usual.',
       options: [
-        { text: 'It guarantees that stock prices will never drop', isCorrect: false, explanation: 'Markets will fluctuate, but SIP averages out the volatility.' },
-        { text: 'It automates discipline and buys more units when prices are down (rupee-cost averaging)', isCorrect: true, explanation: 'Correct! You remove emotional stress and automatically buy dips without guessing tops and bottoms.' },
-        { text: 'It avoids paying income tax forever under all Indian laws', isCorrect: false, explanation: 'Capital gains tax applies upon redemption depending on holding duration.' },
-        { text: 'It gives you guaranteed fixed returns backed by RBI', isCorrect: false, explanation: 'Mutual funds are market-linked and do not offer guaranteed returns.' }
-      ]
+        { text: 'It automatically sells all your investments into cash', isCorrect: false, explanation: 'SIP buys units; it never panic sells.' },
+        { text: 'It automatically buys MORE units at cheaper discount prices (Rupee Cost Averaging)', isCorrect: true, explanation: 'Bingo! Since NAV is lower, your fixed rupee investment scoops up more units.' },
+        { text: 'The government pays you compensation bonus', isCorrect: false, explanation: 'There are no government bonuses for stock dips.' },
+      ],
     },
-    stillConfused: 'Think of buying mangoes: if you buy 1 kg every week all season long, you buy some when prices are high and more when prices drop, getting a fair average price across the year.',
-    searchKeywords: ['putting money every month', 'systematic investment', 'monthly investing', 'mutual fund auto debit', 'rupee cost averaging'],
-    relatedFeature: { label: 'Open SIP Calculator', href: '/calculators?type=sip', iconName: 'Calculator' },
+    stillConfused: 'Imagine buying mangoes every month with ₹500. When mangoes are expensive, you get 5. When there is a glut and they are cheap, you get 15. Your average price stays super low.',
+    searchKeywords: ['sip', 'systematic investment plan', 'mutual funds', 'rupee cost averaging', 'wealth creation'],
+    relatedFeature: { label: 'SIP Calculator', href: '/calculators?tab=sip' },
     relatedLessonId: 'sip-basics',
     relatedCalculator: 'sip',
-    order: 2
+    order: 8,
+    prerequisiteId: 'compound-interest',
   },
   {
     id: 'stock',
     term: 'Stock (Equity Share)',
     category: 'Investing',
-    categoryIcon: '📈',
-    difficulty: 'Beginner',
-    simpleOneLiner: 'A legal certificate proving you own a fractional slice of a real-world company.',
-    definition: 'A financial instrument representing fractional ownership in a corporation, conveying proportional claims on assets and future earnings.',
-    simpleExplanation: 'Buying 1 share of Tata Motors makes you a legitimate co-owner of the company, sharing in its profits and business growth.',
-    example: 'If a company has 1,00,000 total shares and you own 1,000 shares, you own exactly 1% of the company.',
+    categoryIcon: '🏢',
+    difficulty: 'Intermediate',
+    simpleOneLiner: 'A legal ownership certificate representing a fractional slice of a company.',
+    definition:
+      'A financial security that represents fractional equity ownership in a corporation, entitling the stockholder to a proportion of the company’s assets and profits.',
+    simpleExplanation:
+      'When you buy 1 share of Infosys or Tata Motors, you literally become a co-owner. If the company makes profits and expands, your share price goes up and you receive cash dividends.',
+    example: 'Buying 10 shares of Reliance Industries at ₹2,900 makes you an equity shareholder with voting rights and dividend eligibility.',
     explanations: {
-      beginner: 'When a company needs money to build new factories, it divides its ownership into millions of tiny pieces called shares and sells them to the public on the stock exchange.',
-      normal: 'Shareholders earn money through two engines: Capital appreciation (share price rising as business grows) and Dividends (cash payouts from company profits).',
-      deepDive: 'Equity holders are residual claimants. If a company dissolves, bondholders and debt lenders are paid first; equity holders receive whatever value remains.'
+      beginner: 'Imagine 4 friends start a cafe costing ₹4,00,000. Each puts in ₹1,00,000 and owns 25%. A stock market share is the exact same thing, but split into millions of tiny pieces.',
+      normal: 'Stocks trade on public stock exchanges like NSE and BSE in India. Prices fluctuate based on earnings, corporate governance, economic growth, and supply-demand.',
+      deepDive: 'Equities historically deliver the highest real returns of any liquid asset class over 10+ year periods, beating inflation by 6-8%, but carry short-term price volatility.',
     },
     characterScenario: {
-      name: 'Meet Sneha',
-      avatar: '👩💼',
-      story: 'Sneha noticed everyone around her using UPI via HDFC Bank and buying products on Titan. She bought shares of both companies instead of just being a customer.',
-      takeaway: 'As both companies expanded their profits over 8 years, Sneha’s shares multiplied in value by over 400%, turning her consumer spending awareness into wealth!'
+      name: 'Kavita (Teacher)',
+      avatar: '👩‍🏫',
+      story: 'Kavita bought 50 shares of a reputable Indian consumer goods company in 2012. Over 12 years, the company grew profits 5x, paid regular dividends, and funded her daughter’s college degree.',
+      takeaway: 'Invest in great businesses and let the promoters work hard to grow your capital.',
     },
     visualDemo: {
       type: 'stock',
-      title: 'Company Ownership Pie',
-      subtitle: 'See how a business is divided into tradable ownership slices',
-      explanation: 'A business is divided into thousands of micro-slices. When the overall business increases revenue and profits, the value of every single slice increases.'
+      title: 'Fractional Business Ownership Model',
+      subtitle: 'See how buying company shares connects directly to real business revenue and dividends',
+      explanation: 'Visualize owning a slice of top Indian conglomerates and earning revenue participation.',
     },
     interactiveWidget: {
       type: 'generic',
-      title: 'Share Ownership & Profit Share Calculator',
-      instruction: 'Enter number of shares and company dividend to see your annual payout.',
-      defaultValues: { shares: 50, price: 1200, dividendPerShare: 25 }
+      title: 'Share Purchase Playground',
+      instruction: 'Select a simulated asset and buy shares to track portfolio performance.',
+      defaultValues: { shareCount: 10, sharePrice: 1500 },
     },
     quiz: {
-      question: 'When you purchase shares of a company on the National Stock Exchange (NSE), what do you actually own?',
-      scenario: 'You placed a buy order for 10 shares of Infosys on your broker app.',
+      question: 'When you purchase shares of a publicly listed company on the NSE, what are you technically acquiring?',
+      scenario: 'You buy 15 shares of Tata Consultancy Services (TCS) on your broker app.',
       options: [
-        { text: 'A loan agreement where the company owes you interest every month', isCorrect: false, explanation: 'That describes a bond or debenture, not equity stock.' },
-        { text: 'A fractional ownership stake in the company’s business and future profits', isCorrect: true, explanation: 'Correct! You become a shareholder and fractional legal owner of the company.' },
-        { text: 'A physical computer inside the company’s headquarters', isCorrect: false, explanation: 'Shares grant ownership claims on overall business value, not isolated physical items.' },
-        { text: 'Guaranteed government employment for life', isCorrect: false, explanation: 'Stock ownership has no connection to employment.' }
-      ]
+        { text: 'A loan contract that the company must repay with fixed interest', isCorrect: false, explanation: 'That is a corporate bond, not equity shares.' },
+        { text: 'Fractional equity ownership and claim on future corporate profits', isCorrect: true, explanation: 'Exactly! You are now a shareholder and partial business owner.' },
+        { text: 'An employment contract with the company', isCorrect: false, explanation: 'Shareholders own equity; they are not employees.' },
+      ],
     },
-    stillConfused: 'If you and 3 friends chip in ₹25,000 each to buy a coffee cart for ₹1,00,000, each of you owns 25% of the cart and is entitled to 25% of the daily profits.',
-    searchKeywords: ['own part of company', 'equity share', 'nse', 'bse', 'shares', 'dalal street', 'dividend'],
-    relatedFeature: { label: 'Practice Trading in Simulator', href: '/practice', iconName: 'TrendingUp' },
+    stillConfused: 'Buying stock is not playing lottery numbers. It is partnering with India’s top entrepreneurs and letting their factories and staff make you money.',
+    searchKeywords: ['stock', 'equity', 'shares', 'nse', 'bse', 'business ownership'],
+    relatedFeature: { label: 'Simulated Practice Market', href: '/practice' },
     relatedLessonId: 'stock-market-basics',
-    order: 3
+    order: 9,
   },
   {
     id: 'mutual-fund',
     term: 'Mutual Fund',
     category: 'Investing',
-    categoryIcon: '📈',
+    categoryIcon: '🧺',
     difficulty: 'Beginner',
-    simpleOneLiner: 'A pooled investment basket managed by professionals holding dozens of stocks or bonds.',
-    definition: 'An investment vehicle managed by an Asset Management Company (AMC) that pools money from thousands of investors to invest in a diversified securities portfolio.',
-    simpleExplanation: 'Instead of buying 50 individual company shares yourself, you buy 1 mutual fund unit that holds all 50 shares for you.',
-    example: 'Investing ₹500 in a Nifty 50 Index Mutual Fund automatically gives you exposure to the top 50 companies in India.',
+    simpleOneLiner: 'A pooled basket of 50+ stocks managed by professionals for everyday investors.',
+    definition:
+      'A collective investment vehicle managed by an Asset Management Company (AMC) that pools money from thousands of investors to purchase a diversified portfolio of securities.',
+    simpleExplanation:
+      'Instead of trying to research and buy 50 different company stocks yourself, you pool your ₹1,000 with thousands of people. A professional fund manager buys a diversified basket for everyone.',
+    example: 'An equity mutual fund pooling ₹10,000 Crores and distributing it across TCS, Infosys, ICICI Bank, L&T, and 45 other industry leaders.',
     explanations: {
-      beginner: 'Think of a mutual fund like a giant fruit basket. Instead of buying whole cartons of apples, mangoes, and oranges yourself, you buy a bowl containing a fresh slice of each.',
-      normal: 'Regulated by SEBI. Professional fund managers research companies, buy assets, and handle corporate actions. The price per unit is called the Net Asset Value (NAV).',
-      deepDive: 'Split into Active funds (manager tries to beat benchmark index; charges 0.8–1.5% expense ratio) and Passive Index funds (mechanically tracks an index like Nifty 50; charges 0.1–0.3% expense ratio).'
+      beginner: 'Think of it like hiring an Uber driver instead of buying your own bus. You chip in for the ride and a trained professional steers the vehicle.',
+      normal: 'Regulated by SEBI in India. Units are valued daily by Net Asset Value (NAV). Types include Equity Funds, Debt Funds, Hybrid Funds, and Index Funds.',
+      deepDive: 'Always choose "Direct Plan" over "Regular Plan". Direct plans eliminate third-party broker commissions, saving you 0.5% to 1.5% in expense ratio every single year, adding Lakhs over decades.',
     },
     characterScenario: {
-      name: 'Meet Rohit',
-      avatar: '👨💻',
-      story: 'Rohit had only ₹1,000 to invest each month and didn’t have 5 hours a day to analyze company balance sheets. He chose a broad-market mutual fund.',
-      takeaway: 'With just ₹1,000, his money was instantly diversified across 65 leading Indian companies, protecting him if any single company ran into trouble!'
+      name: 'Tanmay (Doctor)',
+      avatar: '👨‍⚕️',
+      story: 'Tanmay works 14-hour hospital shifts and has zero time to read balance sheets. By setting up auto-SIPs in a diversified mutual fund, he beats inflation without touching a financial spreadsheet.',
+      takeaway: 'Mutual funds offer instant professional diversification for busy professionals.',
     },
     visualDemo: {
       type: 'diversification',
-      title: 'The Pooled Diversification Engine',
-      subtitle: 'How one fund unit connects you to dozens of top Indian enterprises',
-      explanation: 'Your ₹1,000 is combined with thousands of other investors. The AMC distributes the pool across banking, IT, energy, FMCG, and automotive giants.'
+      title: 'The Pooled Basket Architecture',
+      subtitle: 'See how ₹1,000 is automatically split across 50 top companies to eliminate single-stock risk',
+      explanation: 'Observe how a collapse in one stock is absorbed easily by gains across 49 other holdings.',
     },
     interactiveWidget: {
-      type: 'generic',
-      title: 'Active vs Passive Expense Ratio Impact',
-      instruction: 'See how a 1% difference in annual fund management fees impacts wealth over 25 years.',
-      defaultValues: { investment: 500000, activeFee: 1.5, passiveFee: 0.2, years: 25 }
+      type: 'diversify-basket',
+      title: 'Mutual Fund Portfolio Allocator',
+      instruction: 'Distribute your funds across equities, debt, gold, and cash to balance risk and reward.',
+      defaultValues: { equity: 60, debt: 25, gold: 10, cash: 5 },
     },
     quiz: {
-      question: 'What is the primary advantage of a mutual fund for a beginner investor?',
-      scenario: 'You have ₹2,000 and want safe, diversified exposure without stock picking.',
+      question: 'Why do financial advisors strongly recommend opting for "Direct" mutual fund plans over "Regular" plans?',
+      scenario: 'You are selecting between Scheme A (Direct Plan) with 0.4% fee and Scheme A (Regular Plan) with 1.4% fee.',
       options: [
-        { text: 'It promises 100% risk-free guaranteed double returns in 1 year', isCorrect: false, explanation: 'No mutual fund can legally promise or guarantee returns.' },
-        { text: 'Instant diversification across dozens of companies with small investment amounts', isCorrect: true, explanation: 'Correct! You get instant diversification and professional portfolio handling with as little as ₹500.' },
-        { text: 'You become the Chief Executive Officer (CEO) of all 50 companies', isCorrect: false, explanation: 'Mutual fund unit holders do not participate in day-to-day corporate governance.' },
-        { text: 'It completely eliminates all market volatility permanently', isCorrect: false, explanation: 'Mutual funds fluctuate with underlying market prices.' }
-      ]
+        { text: 'Direct plans have higher tax deductions', isCorrect: false, explanation: 'Taxation on capital gains is identical for both plans.' },
+        { text: 'Direct plans bypass distributor commissions, resulting in a lower expense ratio and higher compounding returns', isCorrect: true, explanation: 'Exactly! Over 20 years, that 1% fee difference compounds into tens of Lakhs in extra wealth.' },
+        { text: 'Regular plans guarantee zero market loss', isCorrect: false, explanation: 'Both invest in the exact same underlying portfolio and market risk.' },
+      ],
     },
-    stillConfused: 'It is like hiring a taxi pool: instead of buying your own bus and driving through traffic yourself, you and other passengers chip in a small fare and let a licensed driver navigate.',
-    searchKeywords: ['nav', 'amc', 'flexi cap', 'index fund', 'diversified basket', 'fund manager'],
-    relatedFeature: { label: 'Explore SIP Calc', href: '/calculators?type=sip', iconName: 'Calculator' },
+    stillConfused: 'A mutual fund is like a fruit fruit-salad bowl. If one grape goes bad, the entire bowl of apples, bananas, and mangoes is still delicious.',
+    searchKeywords: ['mutual fund', 'amc', 'direct vs regular', 'nav', 'diversified portfolio'],
+    relatedFeature: { label: 'SIP Calculator', href: '/calculators?tab=sip' },
     relatedLessonId: 'what-is-mutual-fund',
-    order: 4
+    order: 10,
+    prerequisiteId: 'stock',
   },
 
-  // ==========================================
-  // 5. 📊 MARKETS
-  // ==========================================
+  // =================================================================
+  // 5. MARKETS
+  // =================================================================
   {
-    id: 'bull-bear-market',
+    id: 'bull-bear',
     term: 'Bull vs Bear Market',
     category: 'Markets',
-    categoryIcon: '📊',
+    categoryIcon: '🐂',
     difficulty: 'Beginner',
-    simpleOneLiner: 'Bull attacks upward (rising optimism); Bear swipes downward (falling fear).',
-    definition: 'Financial market conditions characterized by prolonged rising asset prices and economic optimism (Bull) versus prolonged declining prices of 20%+ accompanied by widespread pessimism (Bear).',
-    simpleExplanation: 'Bull market = Green screens, rising indices, economic optimism. Bear market = Red screens, falling stock prices, investor anxiety.',
-    example: 'India’s post-2020 rally from Nifty 7,500 to 22,000+ was a historic Bull run; the 2008 global financial crash was a severe Bear market.',
+    simpleOneLiner: 'A Bull market charges upwards in optimism; a Bear market swipes prices down in fear.',
+    definition:
+      'Financial market conditions characterized by prolonged rising asset prices and investor optimism (Bull) versus falling prices typically exceeding 20% decline and widespread pessimism (Bear).',
+    simpleExplanation:
+      'Bull attacks with horns up (market soaring). Bear attacks with claws down (market bleeding). Both cycles are completely normal and essential phases of every healthy economy.',
+    example: 'The 2020-2021 post-pandemic recovery was a historic Bull run; early 2008 or March 2020 lockdowns were brutal Bear markets.',
     explanations: {
-      beginner: 'A bull thrusts its horns UP into the air (prices going UP). A bear swipes its heavy paws DOWN (prices going DOWN). Markets cycle between both regularly.',
-      normal: 'A technical Bear market is declared when major indices drop 20% or more from their recent peak. Bear markets are completely normal and occur on average every 4–7 years.',
-      deepDive: 'Historically in India, while bear markets feel painful and terrifying, they are significantly shorter (average 9–14 months) than bull markets (average 3–5 years). Disciplined investors use bear markets to accumulate cheap assets.'
+      beginner: 'Think of the seasons. Bull market is spring and summer with everything blossoming. Bear market is winter where trees shed leaves, preparing for the next spring.',
+      normal: 'Bull markets generally last 3 to 5 years, while Bear markets are sharper and typically resolve within 9 to 18 months in growing economies like India.',
+      deepDive: 'The biggest wealth creators buy aggressively during Bear markets when quality blue chips trade at 30-50% discounts due to widespread retail panic.',
     },
     characterScenario: {
-      name: 'Meet Deepak',
-      avatar: '👨💼',
-      story: 'Deepak panicked during a 25% market correction, sold all his equity funds at rock bottom, and swore off investing. Two years later, the market rebounded 60% higher.',
-      takeaway: 'Deepak locked in real losses because he panicked during a temporary bear market instead of recognizing it as a normal cyclical phase!'
+      name: 'Deepak (First-Time Investor)',
+      avatar: '🧑',
+      story: 'Deepak entered the market during a raging Bull market and thought investing was easy. When a Bear correction hit, he panicked and sold at the bottom, missing the subsequent 80% rally.',
+      takeaway: 'Never panic sell in a Bear market. Stay calm, continue your SIP, and let the cycle play out.',
     },
     visualDemo: {
       type: 'bull-bear',
-      title: 'Market Cycles & Sentiment Waves',
-      subtitle: 'Visualizing historical market expansions and contractions',
-      explanation: 'Bull phases are long, steady climbs driven by corporate earnings growth. Bear phases are fast, sharp drops driven by fear and panic.'
+      title: 'Market Cycle Mood Wheel & Price Volatility',
+      subtitle: 'Cycle through Euphoria, Denial, Panic, Depression, and Hope to see how prices rebound',
+      explanation: 'See why emotional retail investors buy at the peak of Euphoria and sell at the pit of Depression.',
     },
     interactiveWidget: {
       type: 'generic',
-      title: 'Market Crash vs Long-Term Recovery',
-      instruction: 'See how market indices historically recovered after major corrections (2008, 2020).',
-      defaultValues: { dropPercent: 30, recoveryYears: 3 }
+      title: 'Market Sentiment Simulator',
+      instruction: 'Simulate portfolio behavior through a 25% bear drawdown followed by a 50% bull recovery.',
+      defaultValues: { portfolio: 100000 },
     },
     quiz: {
-      question: 'What is the mathematically sound response for a long-term SIP investor when a Bear market strikes?',
-      scenario: 'News headlines scream that the stock market has crashed 22% this quarter.',
+      question: 'What is the mathematically proven smartest strategy for a retail SIP investor when a Bear Market strikes?',
+      scenario: 'The Nifty 50 has fallen 22% over 6 months amid global negative headlines.',
       options: [
-        { text: 'Panic immediately, sell all holdings, and convert everything to paper cash', isCorrect: false, explanation: 'Selling locks in temporary paper losses into permanent real losses.' },
-        { text: 'Continue regular monthly SIPs to accumulate more fund units at discounted prices', isCorrect: true, explanation: 'Correct! Bear markets offer high-quality companies at steep sale discounts.' },
-        { text: 'Borrow heavily from loan sharks to gamble on intraday options', isCorrect: false, explanation: 'Leveraged gambling during high volatility leads to catastrophic ruin.' },
-        { text: 'Call your bank and ask them to cancel the stock exchange', isCorrect: false, explanation: 'Market cycles are an inherent part of global capitalism.' }
-      ]
+        { text: 'Panic and redeem everything into bank cash at a loss', isCorrect: false, explanation: 'Selling locks in temporary paper losses into permanent real losses.' },
+        { text: 'Continue your systematic SIP installments to accumulate discounted units', isCorrect: true, explanation: 'Spot on! Bear markets are the ultimate shopping sale for patient long-term wealth builders.' },
+        { text: 'Borrow high-interest money to gamble on penny stocks', isCorrect: false, explanation: 'Leverage during volatility leads to catastrophic liquidation.' },
+      ],
     },
-    stillConfused: 'Think of summer and winter: winter can be unpleasantly cold, but you don’t throw away your summer clothes. You know for a fact summer will return.',
-    searchKeywords: ['market crash', 'green vs red', 'sensex fall', 'nifty rally', 'market cycle', 'correction'],
-    relatedFeature: { label: 'Trade in Practice Simulator', href: '/practice', iconName: 'TrendingUp' },
+    stillConfused: 'Think of shopping for clothes. If your favorite luxury jacket goes on 40% discount, do you run away crying or do you buy it happily? That is what a Bear market is for quality stocks.',
+    searchKeywords: ['bull market', 'bear market', 'market cycle', 'market crash', 'volatility'],
+    relatedFeature: { label: 'Explore Missions', href: '/practice/missions' },
     relatedLessonId: 'stock-market-basics',
-    order: 1
+    order: 11,
   },
 
-  // ==========================================
-  // 6. ⚖️ RISK
-  // ==========================================
+  // =================================================================
+  // 6. RISK
+  // =================================================================
   {
     id: 'diversification',
     term: 'Diversification',
     category: 'Risk',
     categoryIcon: '⚖️',
     difficulty: 'Beginner',
-    simpleOneLiner: 'Never putting all your financial eggs in one fragile basket.',
-    definition: 'A risk-management technique that mixes a wide variety of investments within a portfolio to limit exposure to any single asset or risk factor.',
-    simpleExplanation: 'Spreading your savings across stocks, gold, fixed deposits, and government bonds so one disaster cannot ruin you.',
-    example: 'If you invest ₹10,000 across 20 companies, one company going bankrupt reduces your portfolio by only 5%, not 100%.',
+    simpleOneLiner: 'Spreading your eggs across multiple baskets so no single crash wipes you out.',
+    definition:
+      'A risk management technique that mixes a wide variety of investments within a portfolio to reduce unsystematic risk and limit exposure to any single asset or industry.',
+    simpleExplanation:
+      'Never put all your money in one company, one sector, or one asset class. If tech stocks crash, your pharmaceutical shares and gold bonds keep your total net worth protected.',
+    example: 'Holding 60% Equity Index Funds, 25% Government Bonds/FDs, and 15% Sovereign Gold Bonds instead of 100% in one cryptocurrency or one hot stock.',
     explanations: {
-      beginner: 'If you bet everything on one horse and it trips, you lose everything. If you back different horses in different races, you stay in the game no matter what.',
-      normal: 'True diversification requires combining assets with low or negative correlation: when equities drop during crises, sovereign gold and debt funds often rise or stay steady.',
-      deepDive: 'Nobel laureate Harry Markowitz termed diversification the "only free lunch in finance" because it reduces portfolio volatility without necessarily sacrificing expected long-term returns.'
+      beginner: 'If you only sell umbrellas, you make money when it rains but starve in summer. If you sell both umbrellas and ice cream, you make money in all seasons.',
+      normal: 'Nobel laureate Harry Markowitz called diversification "the only free lunch in finance" because it reduces overall portfolio risk without sacrificing expected long-term returns.',
+      deepDive: 'Correlation is the key metric. Holding assets with zero or negative correlation (like equities vs gold) dampens portfolio volatility and smooths the journey.',
     },
     characterScenario: {
-      name: 'Meet Pooja',
-      avatar: '👩💻',
-      story: 'Pooja put 100% of her savings (₹3,00,000) into a single trending tech startup stock that promised 10x returns. A major regulatory scandal broke out and the stock plunged 85%.',
-      takeaway: 'Pooja lost ₹2,55,000 because of zero diversification. Had she spread it across an index fund, gold, and FDs, the drawdown would have been barely noticeable!'
+      name: 'Rahul (Tech Enthusiast)',
+      avatar: '👨‍🎓',
+      story: 'Rahul invested 100% of his savings into a single hot startup stock. The company got embroiled in an accounting scandal and crashed 92%, wiping out 4 years of his life savings.',
+      takeaway: 'No matter how promising a single company looks, never sacrifice diversification.',
     },
     visualDemo: {
       type: 'diversification',
-      title: 'One Basket vs Four Baskets',
-      subtitle: 'Watch how portfolio allocation shields you from single-asset catastrophe',
-      explanation: 'Basket A (100% in 1 Stock) drops -60% when bad news hits. Basket B (40% Equities, 30% Debt, 20% Gold, 10% Cash) drops only -4% overall.'
+      title: 'Single-Asset Catastrophe vs Diversified Shield',
+      subtitle: 'Simulate a 50% crash in a specific sector and see how diversified portfolios cushion the blow',
+      explanation: 'See how a balanced mix of equities, debt, and gold preserves capital during extreme market turbulence.',
     },
     interactiveWidget: {
       type: 'diversify-basket',
-      title: 'Portfolio Shock Simulator',
-      instruction: 'Distribute ₹10,000 across Stocks, Bonds, Gold, and Cash, then click "Simulate Market Shock" to see how your portfolio holds up.',
-      defaultValues: { stocks: 50, bonds: 25, gold: 15, cash: 10 }
+      title: 'Portfolio Stress Tester',
+      instruction: 'Allocate your virtual ₹10,000 across stocks, bonds, and gold, then trigger a market shock!',
+      defaultValues: { stocks: 50, bonds: 30, gold: 20 },
     },
     quiz: {
-      question: 'Which of the following portfolios demonstrates healthy, resilient diversification?',
-      scenario: 'You have ₹1,00,000 to allocate for a 10-year goal.',
+      question: 'Why is diversification considered "the only free lunch in finance"?',
+      scenario: 'You evaluate two portfolios with equal 12% expected returns: Portfolio A holds 1 stock; Portfolio B holds 50 stocks across 10 sectors.',
       options: [
-        { text: '100% invested in one hot tech company stock your cousin recommended', isCorrect: false, explanation: 'Extreme concentration risk; catastrophic if that company falters.' },
-        { text: '60% Nifty 50 Index Fund, 25% Government Debt/FDs, 10% Gold ETF, 5% Liquid Cash', isCorrect: true, explanation: 'Correct! Spreads risk across multi-sector equities, guaranteed debt, defensive gold, and emergency cash.' },
-        { text: 'Buying 4 different stocks that all operate in the exact same airline sector', isCorrect: false, explanation: 'Industry concentration: a rise in fuel prices crashes all 4 simultaneously.' },
-        { text: 'Keeping 100% in lottery scratch cards', isCorrect: false, explanation: 'Lottery tickets carry negative expected return and are gambling, not investing.' }
-      ]
+        { text: 'Portfolio B pays you zero government taxes', isCorrect: false, explanation: 'Taxation rules apply equally.' },
+        { text: 'Portfolio B dramatically reduces risk of total capital destruction while delivering the same return', isCorrect: true, explanation: 'Bingo! If 1 company fails, Portfolio B loses only 2%, whereas Portfolio A loses everything.' },
+        { text: 'Portfolio A is always safer because it is easier to watch', isCorrect: false, explanation: 'Watching 1 stock does not protect you from fraud or industry bankruptcy.' },
+      ],
     },
-    stillConfused: 'If a farmer grows only tomatoes and a pest destroys his crop, he starves. If he grows tomatoes, wheat, potatoes, and apples, a tomato pest barely impacts his family.',
-    searchKeywords: ['dont put eggs in one basket', 'asset allocation', 'risk reduction', 'portfolio balance', 'gold vs equity'],
-    relatedFeature: { label: 'Build Portfolio in Simulator', href: '/practice', iconName: 'TrendingUp' },
-    relatedLessonId: 'risk-and-diversification',
-    order: 1
+    stillConfused: 'Think of a table with 4 sturdy legs versus a table with 1 thin leg. If 1 leg breaks on a 4-legged table, the table still stands.',
+    searchKeywords: ['diversification', 'asset allocation', 'risk management', 'free lunch', 'portfolio balance'],
+    relatedFeature: { label: 'Simulated Practice Market', href: '/practice' },
+    relatedLessonId: 'diversification-risk',
+    order: 12,
   },
 
-  // ==========================================
-  // 7. 🧾 TAXES
-  // ==========================================
+  // =================================================================
+  // 7. TAXES
+  // =================================================================
   {
-    id: 'stcg-ltcg',
-    term: 'STCG vs LTCG',
+    id: 'capital-gains',
+    term: 'Capital Gains Tax (LTCG & STCG)',
     category: 'Taxes',
     categoryIcon: '🧾',
     difficulty: 'Intermediate',
-    simpleOneLiner: 'Taxes on investment profits: Short-Term (under 1 year) vs Long-Term (held 1+ year).',
-    definition: 'Capital gains tax classifications in India governing taxation of profits derived from the sale of capital assets based on holding duration.',
-    simpleExplanation: 'Sell equity shares in less than 12 months = Short-Term Capital Gains (STCG @ 20%). Hold for more than 12 months = Long-Term Capital Gains (LTCG @ 12.5% with ₹1.25L annual exemption).',
-    example: 'Buying shares at ₹1 Lakh and selling for ₹1.5 Lakhs after 14 months: Your ₹50,000 profit is under the ₹1.25 Lakh exemption limit, meaning ZERO tax!',
+    simpleOneLiner: 'The tax you pay to the government on profits made from selling investments.',
+    definition:
+      'A tax levied on the profit realized on the sale of a non-inventory asset that was purchased at a lower price, categorized into Short-Term (STCG) or Long-Term (LTCG) based on holding period.',
+    simpleExplanation:
+      'If you buy shares for ₹1,00,000 and sell them later for ₹1,50,000, you made a ₹50,000 capital gain. The government collects tax on this ₹50,000 profit, not on your original ₹1,00,000 capital.',
+    example: 'In Indian equities: holding over 12 months is LTCG (taxed at 12.5% on gains exceeding ₹1.25 Lakhs/year). Holding under 12 months is STCG (taxed at 20%).',
     explanations: {
-      beginner: 'The government rewards patient long-term investors with lower tax rates, and taxes rapid short-term traders with higher rates.',
-      normal: 'Under Budget 2024 updates: Equity STCG is taxed at flat 20%. Equity LTCG (held >12 months) is taxed at 12.5% on profits exceeding ₹1.25 Lakhs per financial year.',
-      deepDive: 'Debt mutual funds bought after April 1, 2023 are taxed at your marginal income tax slab rate regardless of holding period, eliminating indexation benefits.'
+      beginner: 'Think of it as sharing a small slice of your profit pie with the government when you cash out your winning investment.',
+      normal: 'Under Budget 2024 revisions, equity LTCG is 12.5% for gains above ₹1.25 Lakh per financial year. STCG for equity held under 1 year is 20%.',
+      deepDive: 'Tax loss harvesting allows you to book unrealized losses before March 31 to offset taxable capital gains, legally reducing your net income tax liability.',
     },
     characterScenario: {
-      name: 'Meet Varun',
-      avatar: '👨💻',
-      story: 'Varun made ₹1,00,000 profit on stocks and sold them after 11 months. He paid 20% STCG (₹20,000 tax). His friend waited just 35 days more to cross 12 months.',
-      takeaway: 'His friend paid ₹0 tax because long-term profits under ₹1.25 Lakhs in a financial year are completely tax-exempt!'
+      name: 'Meera (Freelancer)',
+      avatar: '👩‍💻',
+      story: 'Meera sold her mutual funds after 11 months and paid 20% STCG. If she had waited just 31 more days, she would have saved thousands under the lower 12.5% LTCG slab and ₹1.25 Lakh exemption.',
+      takeaway: 'Patience pays in investing. Holding past 12 months unlocks favorable tax treatment.',
     },
     visualDemo: {
       type: 'generic',
-      title: 'Holding Period Timeline: Day 365 Threshold',
-      subtitle: 'See how crossing the 12-month mark unlocks lower taxes',
-      explanation: 'Day 1 to 365: STCG @ 20% on all gains. Day 366 onwards: LTCG @ 12.5% ONLY on profits above ₹1,25,000/year.'
+      title: 'Tax Slabs: Short Term vs Long Term',
+      subtitle: 'Compare how holding period transforms your net post-tax take-home returns',
+      explanation: 'See how holding equity investments past 365 days significantly reduces tax drag.',
     },
     interactiveWidget: {
       type: 'generic',
-      title: 'Capital Gains Tax Calculator (Budget 2024 Rules)',
-      instruction: 'Calculate your exact tax liability based on holding period and profit.',
-      defaultValues: { profit: 200000, holdingMonths: 14 }
+      title: 'Capital Gains Tax Calculator',
+      instruction: 'Enter buy price, sell price, and holding months to calculate your exact tax bill.',
+      defaultValues: { buyPrice: 100000, sellPrice: 160000, months: 14 },
     },
     quiz: {
-      question: 'In India, holding listed equity shares for longer than 12 months qualifies your profits as what?',
-      scenario: 'You bought mutual fund units in January 2024 and sold in March 2025.',
+      question: 'For listed Indian equities, holding an investment for more than 12 months qualifies your profits as what type of gain?',
+      scenario: 'You bought shares on January 10, 2023 and sold them on February 15, 2024 at a profit.',
       options: [
-        { text: 'Tax-free illegal money', isCorrect: false, explanation: 'All legal capital gains must be reported in your ITR.' },
-        { text: 'Long-Term Capital Gains (LTCG)', isCorrect: true, explanation: 'Correct! Holding equity for more than 12 months qualifies as LTCG with favorable tax rates.' },
-        { text: 'Short-Term Speculative Business Loss', isCorrect: false, explanation: 'Speculative trading applies to intraday equity, not delivery holdings.' },
-        { text: 'Guaranteed GST refund', isCorrect: false, explanation: 'GST applies to goods and service consumption, not capital gains.' }
-      ]
+        { text: 'Short-Term Capital Gain (STCG)', isCorrect: false, explanation: 'STCG applies when held for 12 months or less.' },
+        { text: 'Long-Term Capital Gain (LTCG)', isCorrect: true, explanation: 'Correct! Holding equities past 12 months qualifies for Long-Term Capital Gains.' },
+        { text: 'Lottery Windfall Tax', isCorrect: false, explanation: 'Lottery is taxed at flat 30% without indexation.' },
+      ],
     },
-    stillConfused: 'If you pick fruit green before it ripens, the taxman takes a big bite (20%). If you let it hang on the tree past 1 year, you get to eat most of it tax-free.',
-    searchKeywords: ['capital gains', 'budget 2024 tax', 'stcg 20 percent', 'ltcg 12.5 percent', 'income tax return', 'itr 2'],
-    relatedFeature: { label: 'Review Tax Basics in Learn', href: '/learn', iconName: 'BookOpen' },
-    relatedLessonId: 'silent-tax-inflation',
-    order: 1
+    stillConfused: 'STCG is like a speeding ticket for rushing to sell. LTCG is a discount reward from the government for being a patient, long-term investor.',
+    searchKeywords: ['capital gains tax', 'ltcg', 'stcg', 'income tax india', 'tax loss harvesting'],
+    relatedFeature: { label: 'Explore Lessons', href: '/learn' },
+    relatedLessonId: 'tax-basics-india',
+    order: 13,
   },
 
-  // ==========================================
-  // 8. 💎 WEALTH
-  // ==========================================
+  // =================================================================
+  // 8. WEALTH
+  // =================================================================
   {
-    id: 'net-worth',
-    term: 'Net Worth',
+    id: 'fire-movement',
+    term: 'FIRE (Financial Independence, Retire Early)',
     category: 'Wealth',
     categoryIcon: '💎',
-    difficulty: 'Beginner',
-    simpleOneLiner: 'What you OWN minus what you OWE = your true financial scoreboard.',
-    definition: 'The quantitative measure of an individual’s financial standing, calculated as total financial and real assets minus total outstanding liabilities.',
-    simpleExplanation: 'If you sold everything you have today and paid off every single loan, the cash left in your hand is your net worth.',
-    example: 'Assets (₹30L home + ₹5L savings + ₹5L mutual funds = ₹40L) minus Liabilities (₹25L home loan + ₹1L credit card = ₹26L) = ₹14 Lakhs Net Worth.',
+    difficulty: 'Advanced',
+    simpleOneLiner: 'Building a portfolio so large that its returns cover 100% of your living costs forever.',
+    definition:
+      'A financial movement defined by high savings rates, frugal living, and low-cost index investing to accumulate a portfolio equal to 25 to 33 times annual living expenses, enabling early retirement.',
+    simpleExplanation:
+      'Reaching the point where working a job becomes completely optional. Your investments generate more passive cash flow every month than your household spends.',
+    example: 'If your household requires ₹6 Lakhs/year to live comfortably, a FIRE corpus of ₹1.5 Crores to ₹2 Crores (25x to 33x expenses) provides lifelong financial independence.',
     explanations: {
-      beginner: 'Net worth is your real wealth score. High salary doesn’t mean wealthy if you have giant debts. A person earning ₹50,000 with zero debt can have a higher net worth than someone earning ₹2 Lakhs drowning in EMIs.',
-      normal: 'Assets put money into your pocket or appreciate (stocks, mutual funds, real estate, gold, savings). Liabilities take money out (home loans, car loans, credit card debt).',
-      deepDive: 'Tracking Liquid Net Worth (excluding primary residential home) provides your true financial independence runway: dividing liquid net worth by annual living expenses gives your Freedom Number.'
+      beginner: 'Working because you love what you do, not because you need to pay the rent on the 1st of next month.',
+      normal: 'Built around the Trinity Study "4% Safe Withdrawal Rule": withdrawing 4% of your starting corpus (adjusted for inflation) rarely exhausts a diversified portfolio over 30 years.',
+      deepDive: 'Variations include LeanFIRE (minimalist expenses), FatFIRE (luxurious lifestyle corpus), and CoastFIRE (investing enough in your 20s so compound interest handles retirement without further savings).',
     },
     characterScenario: {
-      name: 'Meet Karan vs Tanvi',
+      name: 'Aditya & Neha (Tech Couple)',
       avatar: '👫',
-      story: 'Karan earns ₹25 Lakhs/year, drives a luxury luxury sedan on EMI, and wears expensive watches with ₹45 Lakhs in debt. Tanvi earns ₹12 Lakhs/year, lives debt-free, and invested ₹25 Lakhs in mutual funds.',
-      takeaway: 'Tanvi has a Net Worth of +₹25 Lakhs. Karan has a Net Worth of -₹15 Lakhs! Looking wealthy is very different from being wealthy.'
+      story: 'Aditya and Neha saved 50% of their dual salaries for 14 years. At age 38, their investment dividends surpassed their living costs, allowing Neha to start an NGO and Aditya to write novels.',
+      takeaway: 'Financial independence is not about doing nothing; it is about absolute freedom over your time.',
     },
     visualDemo: {
-      type: 'generic',
-      title: 'The Financial Balance Scale',
-      subtitle: 'Assets on the left vs Liabilities on the right',
-      explanation: 'Assets (Cash, Stocks, Real Estate, Gold) minus Liabilities (Home Loan, Car Loan, Credit Card) = Net Worth.'
+      type: 'compounding',
+      title: 'FIRE Runway: Savings Rate vs Years to Freedom',
+      subtitle: 'See how boosting your savings rate from 15% to 50% cuts your working career by 20 years',
+      explanation: 'Discover the pure math behind why saving percentage matters more than high income.',
     },
     interactiveWidget: {
-      type: 'generic',
-      title: 'Live Net Worth Calculator',
-      instruction: 'Add your assets and subtract your debts to calculate your true score.',
-      defaultValues: { cash: 100000, investments: 450000, property: 1500000, debt: 1200000 }
+      type: 'compound-sandbox',
+      title: 'FIRE Corpus Estimator',
+      instruction: 'Enter your monthly expenses to reverse-engineer your target Financial Independence number.',
+      defaultValues: { initial: 500000, monthly: 30000, rate: 12, years: 15 },
     },
     quiz: {
-      question: 'Kunal owns ₹15 Lakhs in mutual funds and ₹2 Lakhs in savings. He has a ₹10 Lakh car loan and ₹1 Lakh credit card bill. What is his Net Worth?',
-      scenario: 'Calculate: Total Assets minus Total Liabilities.',
+      question: 'According to the standard 25x rule of thumb, how large must your investment portfolio be to achieve FIRE if your annual living expenses are ₹8,00,000?',
+      scenario: 'You want your investment returns to cover ₹8 Lakhs per year in expenses indefinitely.',
       options: [
-        { text: '₹17 Lakhs', isCorrect: false, explanation: 'That is his gross assets before accounting for debt.' },
-        { text: '₹6 Lakhs', isCorrect: true, explanation: 'Correct! Total Assets (₹17L) minus Total Liabilities (₹11L) = ₹6 Lakhs Net Worth.' },
-        { text: '₹28 Lakhs', isCorrect: false, explanation: 'Adding debt to assets is incorrect.' },
-        { text: 'Negative ₹5 Lakhs', isCorrect: false, explanation: 'His assets exceed his liabilities.' }
-      ]
+        { text: '₹25,00,000 (₹25 Lakhs)', isCorrect: false, explanation: 'That is only ~3 years of living expenses.' },
+        { text: '₹2,00,00,000 (₹2 Crores)', isCorrect: true, explanation: 'Spot on! ₹8,00,000 multiplied by 25 = ₹2.0 Crores.' },
+        { text: '₹10,00,00,000 (₹10 Crores)', isCorrect: false, explanation: 'While luxurious, ₹10 Crores represents over 125 years of expenses.' },
+      ],
     },
-    stillConfused: 'It is the difference between what’s inside your safe and the unpaid bills taped to your refrigerator door.',
-    searchKeywords: ['wealth calculation', 'assets minus liabilities', 'rich vs wealthy', 'financial independence', 'fire number'],
-    relatedFeature: { label: 'Check Portfolio Net Worth', href: '/practice', iconName: 'TrendingUp' },
-    relatedLessonId: 'stock-market-basics',
-    order: 1
-  }
+    stillConfused: 'FIRE means buying back your 24 hours every day. Money is no longer a trap; it is your personal employee paying you a salary.',
+    searchKeywords: ['fire', 'financial independence', 'retire early', '4 percent rule', 'passive income'],
+    relatedFeature: { label: 'Savings Goal Calculator', href: '/calculators?tab=savings-goal' },
+    relatedLessonId: 'retirement-corpus-math',
+    relatedCalculator: 'savings-goal',
+    order: 14,
+    prerequisiteId: 'compound-interest',
+  },
 ];
 
-// Backward-compatible export
-export const GLOSSARY_TERMS = PLAYABLE_CONCEPTS;
+// Backward-compatible export for global search and older components
+export const GLOSSARY_TERMS: PlayableConcept[] = PLAYABLE_CONCEPTS;
 
-// ==========================================
-// INTERACTIVE COMPARISONS
-// ==========================================
+// =================================================================
+// HEAD-TO-HEAD CONCEPT COMPARISONS
+// =================================================================
 export const CONCEPT_COMPARISONS: ConceptComparison[] = [
   {
     id: 'sip-vs-lumpsum',
-    title: 'SIP vs Lump Sum',
-    badge: 'Most Popular',
+    title: 'SIP vs Lumpsum',
+    badge: 'INVESTING DEBATE',
     conceptA: {
-      name: 'SIP (Systematic Investment Plan)',
-      tag: 'Gradual & Disciplined',
-      description: 'Investing a fixed amount every month automatically from your bank account.',
-      bestFor: 'Salaried earners, beginners, volatile markets where timing is risky.',
-      risk: 'Lower emotional risk due to rupee-cost averaging.',
-      example: 'Investing ₹5,000 on the 5th of every month into a Nifty 50 fund.'
+      name: 'Systematic Investment Plan (SIP)',
+      tag: 'Disciplined & Automated',
+      description: 'Invest a fixed rupee amount every month on a set date regardless of whether markets are up or down.',
+      bestFor: 'Salaried earners, beginners, and volatile market phases.',
+      risk: 'Low emotional risk; eliminates bad timing mistakes.',
+      example: '₹5,000 auto-debited on the 5th of every month into Nifty 50.',
     },
     conceptB: {
-      name: 'Lump Sum Investment',
-      tag: 'One-Time Deployment',
-      description: 'Investing a large sum of money all at once in a single transaction.',
-      bestFor: 'Windfalls (bonuses, property sale, inheritance), or when markets have heavily crashed.',
-      risk: 'Higher timing risk; investing right before a correction can cause paper loss.',
-      example: 'Investing a ₹2,00,000 Diwali bonus immediately in one go.'
+      name: 'Lumpsum Investment',
+      tag: 'All-In Single Deposit',
+      description: 'Deploying a large sum of cash all at once in a single transaction on a single trading day.',
+      bestFor: 'Windfalls, annual bonuses, or deep market crashes (-25% corrections).',
+      risk: 'High psychological regret if the market drops 10% the following week.',
+      example: 'Investing an entire ₹2,00,000 annual festival bonus at once.',
     },
-    verdict: 'If you earn monthly, stick to SIP. If you receive a large lump sum, consider a Systematic Transfer Plan (STP) spreading it over 6–12 months to smooth entry.'
+    verdict:
+      'For regular monthly income earners, SIP wins 9 times out of 10 by removing emotion and market timing stress. If you have a large sudden windfall, consider a Systematic Transfer Plan (STP) spreading it over 6-12 months.',
   },
   {
-    id: 'stock-vs-mutual-fund',
-    title: 'Stock vs Mutual Fund',
-    badge: 'Core Investing',
+    id: 'fd-vs-debt-fund',
+    title: 'Bank FD vs Debt Mutual Fund',
+    badge: 'SAFETY & LIQUIDITY',
     conceptA: {
-      name: 'Individual Stock',
-      tag: 'Direct Ownership',
-      description: 'Buying direct shares in a single specific company (e.g. Tata Motors, Reliance).',
-      bestFor: 'Experienced investors who can analyze balance sheets and enjoy tracking quarterly earnings.',
-      risk: 'High concentration risk; company troubles directly impact your capital.',
-      example: 'Buying 25 shares of TCS on your Demat account.'
+      name: 'Bank Fixed Deposit (FD)',
+      tag: 'Guaranteed Nominal Return',
+      description: 'Lend money to a scheduled commercial bank for a set period at a fixed, guaranteed interest rate.',
+      bestFor: 'Zero risk tolerance, emergency cash, and senior citizen pensions.',
+      risk: 'Virtually zero credit risk up to ₹5 Lakhs (DICGC insured); inflation risk.',
+      example: '₹1,00,000 locked for 1 year in SBI at 6.8% guaranteed.',
     },
     conceptB: {
-      name: 'Mutual Fund',
-      tag: 'Diversified Basket',
-      description: 'A pooled basket holding 40–80 companies managed by a professional fund manager.',
-      bestFor: 'Busy professionals and beginners wanting solid long-term wealth without daily monitoring.',
-      risk: 'Low-to-moderate risk; individual company failures have minimal impact.',
-      example: 'Investing in a Flexi-Cap fund holding banking, tech, FMCG, and healthcare.'
+      name: 'Debt Mutual Fund (Liquid / Overnight)',
+      tag: 'Flexible Market Debt',
+      description: 'Pools money to buy ultra-short government treasury bills, certificates of deposit, and AAA corporate bonds.',
+      bestFor: 'High liquidity needs (T+1 instant redemption) and parking money between investments.',
+      risk: 'Mild interest rate & credit risk; no guaranteed returns, but historically steady.',
+      example: 'Parking surplus business cash in an Overnight Fund earning 6.5%.',
     },
-    verdict: 'Beginners should build an 80% core in broad-market Mutual Funds or Index ETFs before experimenting with individual stock picking.'
+    verdict:
+      'Bank FDs win for absolute peace of mind and guaranteed returns for conservative savers. Debt/Liquid funds win when you need flexibility to withdraw anytime without breaking an FD penalty.',
   },
   {
-    id: 'saving-vs-investing',
-    title: 'Saving vs Investing',
-    badge: 'Foundation',
+    id: 'active-vs-passive',
+    title: 'Active Fund vs Index ETF',
+    badge: 'PORTFOLIO STRATEGY',
     conceptA: {
-      name: 'Saving',
-      tag: 'Capital Safety',
-      description: 'Storing money in guaranteed, liquid places like bank savings accounts or short FDs.',
-      bestFor: 'Emergency funds, short-term goals (< 2 years) like holiday trips or gadget purchases.',
-      risk: 'Zero market risk, but vulnerable to purchasing power loss due to inflation.',
-      example: 'Keeping ₹1,00,000 in an emergency savings account earning 3.5%.'
+      name: 'Active Mutual Fund',
+      tag: 'Fund Manager Stock-Picker',
+      description: 'A professional fund manager and research team pick select stocks trying to outperform the benchmark index.',
+      bestFor: 'Small-cap and mid-cap spaces where informational inefficiencies exist.',
+      risk: 'Higher expense ratio (1.0% - 2.0%); risk of underperforming the market index.',
+      example: 'A flexi-cap fund charging 1.2% expense ratio.',
     },
     conceptB: {
-      name: 'Investing',
-      tag: 'Wealth Multiplication',
-      description: 'Putting money into productive assets (equities, mutual funds, real estate) to beat inflation.',
-      bestFor: 'Long-term wealth creation (> 3–5 years) like retirement, child education, or buying a home.',
-      risk: 'Short-term price fluctuations, but generates superior long-term inflation-beating returns.',
-      example: 'Investing in an equity index fund compounding at 12–14% annually.'
+      name: 'Passive Index Fund / ETF',
+      tag: 'Low-Cost Market Mirror',
+      description: 'A rule-based fund that automatically buys and holds the exact stocks in an index (e.g. Nifty 50).',
+      bestFor: 'Large-cap investing, core long-term retirement portfolios.',
+      risk: 'Mirror risk (falls with the market), but has ultra-low expense ratio (0.1% - 0.2%).',
+      example: 'UTI Nifty 50 Index Fund charging only 0.18% expense ratio.',
     },
-    verdict: 'Saving protects your present; investing secures your future. You need both working in harmony.'
+    verdict:
+      'Over 80% of active large-cap fund managers fail to beat the Nifty 50 index over 10-year horizons after fees. Low-cost passive Index Funds and ETFs are the proven best foundation for most retail investors.',
   },
   {
-    id: 'debit-vs-credit-card',
-    title: 'Debit Card vs Credit Card',
-    badge: 'Daily Spending',
+    id: 'credit-vs-debit',
+    title: 'Credit Card vs Debit Card',
+    badge: 'DAILY CASH FLOW',
     conceptA: {
-      name: 'Debit Card',
-      tag: 'Spend What You Have',
-      description: 'Directly deducts money from your existing savings bank account balance upon swipe.',
-      bestFor: 'Disciplined budget control; impossible to accumulate credit debt.',
-      risk: 'Weak fraud liability protection compared to credit cards; does not build CIBIL score.',
-      example: 'Swiping at the grocery store; your account balance drops immediately.'
-    },
-    conceptB: {
       name: 'Credit Card',
-      tag: '30-45 Day Interest-Free Loan',
-      description: 'Bank pays the merchant on your behalf; you settle the full statement balance monthly.',
-      bestFor: 'Building 750+ CIBIL score, earning reward points, airport lounge access, fraud protection.',
-      risk: 'High risk if unpaid: exorbitant 36–42% annual interest fees and credit score damage.',
-      example: 'Paying utility bills with credit card and auto-clearing the total bill on due date.'
-    },
-    verdict: 'Treat your credit card like a debit card: only swipe what you already have in your bank account and pay the full balance every month without fail.'
-  },
-  {
-    id: 'simple-vs-compound-interest',
-    title: 'Simple vs Compound Interest',
-    badge: 'Math Power',
-    conceptA: {
-      name: 'Simple Interest',
-      tag: 'Linear Growth',
-      description: 'Interest is calculated strictly on the original principal sum only.',
-      bestFor: 'Short-term consumer loans and basic informal borrowing.',
-      risk: 'Linear growth; does not scale over long timeframes.',
-      example: '₹1,00,000 at 10% simple interest earns exactly ₹10,000 every year forever.'
+      tag: 'Bank’s Money (30-50 Day Loan)',
+      description: 'The bank pays the merchant upfront and bills you at month end. You get reward points, fraud safety, and interest-free float.',
+      bestFor: 'Disciplined spenders who pay 100% of their bill every month on time.',
+      risk: 'Dangerous debt trap (40%+ APR) if you carry a balance or pay only the minimum.',
+      example: 'Paying ₹4,000 for flights, earning 200 reward points, and paying bill 40 days later.',
     },
     conceptB: {
-      name: 'Compound Interest',
-      tag: 'Exponential Snowball',
-      description: 'Interest is calculated on the original principal PLUS accumulated past interest.',
-      bestFor: 'Retirement portfolios, long-term wealth, mutual funds, and equity investing.',
-      risk: 'Can work against you brutally if you hold credit card debt or revolving loans.',
-      example: '₹1,00,000 at 10% compound interest earns ₹10,000 in Year 1, ₹11,000 in Year 2, and ₹67,000 in Year 20.'
+      name: 'Debit Card',
+      tag: 'Your Own Bank Balance',
+      description: 'Draws funds directly and immediately from your personal savings bank account at the moment of swipe.',
+      bestFor: 'People who struggle with impulse spending and want strict budget boundaries.',
+      risk: 'If compromised, real cash leaves your bank account immediately; zero credit building.',
+      example: 'Swiping at the grocery store, deducting ₹1,500 instantly from your balance.',
     },
-    verdict: 'Albert Einstein called compound interest the 8th wonder of the world: he who understands it, earns it; he who doesn’t, pays it.'
+    verdict:
+      'If you have ironclad discipline to never spend money you do not have in your bank and pay 100% of the bill on time, Credit Cards are mathematically superior due to fraud protection, credit building, and rewards.',
   },
   {
-    id: 'etf-vs-mutual-fund',
-    title: 'ETF vs Index Mutual Fund',
-    badge: 'Passive Investing',
+    id: 'term-vs-endowment',
+    title: 'Term Insurance vs Endowment Policy',
+    badge: 'LIFE PROTECTION',
     conceptA: {
-      name: 'ETF (Exchange-Traded Fund)',
-      tag: 'Real-Time Traded',
-      description: 'Traded continuously on the stock exchange like regular shares during 9:15 AM - 3:30 PM.',
-      bestFor: 'Investors with Demat accounts who want intraday liquidity and slightly lower expense ratios.',
-      risk: 'Requires Demat account, brokerage fees, and subject to intraday price-NAV tracking error.',
-      example: 'Buying NIFTYBEES on Zerodha or Groww at 11:30 AM.'
+      name: 'Pure Term Insurance',
+      tag: '100% Pure Protection',
+      description: 'You pay a small annual premium for a massive financial payout (e.g. ₹1 Crore) strictly if you pass away during the term.',
+      bestFor: 'Breadwinners with family dependents who need large financial shields.',
+      risk: 'Zero money returned if you survive the term (like car insurance).',
+      example: 'A 26-year-old securing ₹1 Crore life cover for only ₹850 per month.',
     },
     conceptB: {
-      name: 'Index Mutual Fund',
-      tag: 'End-of-Day NAV',
-      description: 'Purchased directly through the AMC or mutual fund apps at end-of-day closing NAV.',
-      bestFor: 'Automated hands-off SIPs; no Demat account required; zero bid-ask spread worries.',
-      risk: 'Cannot trade intraday; transaction executes at 3:30 PM closing NAV.',
-      example: 'Automated ₹2,000 SIP in UTI Nifty 50 Index Fund.'
+      name: 'Traditional Endowment / LIC Plan',
+      tag: 'Insurance + Poor Investment Mix',
+      description: 'Blends life insurance with a guaranteed payout at maturity, marketed as "Money Back" or "Savings Plan".',
+      bestFor: 'Conservative savers who need forced savings and fear losing premium.',
+      risk: 'Very low insurance cover (often only 10x premium) and dismal 4-5% annual returns.',
+      example: 'Paying ₹50,000/year for 20 years to get only ₹7 Lakhs life cover and 5% return.',
     },
-    verdict: 'For automated monthly SIPs, Index Mutual Funds are simpler and zero-hassle. For lump sums with real-time limit orders, ETFs are slightly cheaper.'
+    verdict:
+      'Never mix insurance with investments! Buy a pure Term Plan for massive life cover at peanuts cost, and invest the remaining difference into equity mutual funds. You will end up with 5x more wealth and 10x more protection.',
   },
-  {
-    id: 'bull-vs-bear-market',
-    title: 'Bull Market vs Bear Market',
-    badge: 'Market Sentiment',
-    conceptA: {
-      name: 'Bull Market',
-      tag: 'Optimism & Expansion',
-      description: 'Sustained rising asset prices, strong economic GDP growth, high corporate earnings.',
-      bestFor: 'Portfolio growth, IPO launches, strong employment sentiment.',
-      risk: 'Can breed investor complacency, speculative bubbles, and over-valuation.',
-      example: 'Nifty rising from 15,000 to 22,000 as foreign and domestic inflows surge.'
-    },
-    conceptB: {
-      name: 'Bear Market',
-      tag: 'Fear & Discount',
-      description: 'Market decline of 20%+ from peak accompanied by negative news and economic contraction.',
-      bestFor: 'Value investors accumulating quality companies and index funds at huge discounts.',
-      risk: 'Emotional panic selling; severe volatility; temporary portfolio paper drawdowns.',
-      example: 'Global market crash in early 2020 during lockdown uncertainty.'
-    },
-    verdict: 'Bull markets make you feel smart; bear markets make you truly wealthy—if you keep investing during the discounts.'
-  }
 ];
 
-// ==========================================
-// DAILY CHALLENGES POOL
-// ==========================================
+// =================================================================
+// DAILY FINANCE CHALLENGES
+// =================================================================
 export const DAILY_CHALLENGES: DailyFinanceChallenge[] = [
   {
-    id: 'daily-1',
-    title: 'The Concentration Dilemma',
-    question: 'You have ₹50,000 saved from your salary. Would putting 100% of it into one trending stock be considered properly diversified?',
-    context: 'A colleague tells you a small pharmaceutical stock is guaranteed to double in 3 weeks.',
+    id: 'dc-inflation-shield',
+    title: 'The Samosa Price Spike (Inflation Defense)',
+    question: 'Your favorite college canteen samosa cost ₹10 in 2015. Today in 2026, it costs ₹25. If your cash savings are earning 3.5% in a basic savings account while food inflation runs at 7%, what is the mathematically sound action?',
+    context: 'Headline consumer inflation is running hotter than standard bank deposit interest rates.',
     options: [
-      { id: 'a', text: 'Yes, because investing in 1 stock is simpler to track', isCorrect: false, explanation: 'Putting all capital into 1 company exposes you to catastrophic concentration risk.' },
-      { id: 'b', text: 'No, true diversification requires spreading capital across multiple companies or asset classes', isCorrect: true, explanation: 'Spot on! If that single company runs into legal or business trouble, you could lose everything. True diversification spreads your eggs across multiple baskets.' },
-      { id: 'c', text: 'Yes, because stock prices never decrease over 1 month', isCorrect: false, explanation: 'Individual stocks can easily drop 30-50% in weeks.' }
+      {
+        id: 'opt-a',
+        text: 'Keep 100% of your net worth in paper cash at home to avoid bank fees',
+        isCorrect: false,
+        explanation: 'Cash has 0% interest, meaning you lose 7% real purchasing power every single year.',
+      },
+      {
+        id: 'opt-b',
+        text: 'Maintain 3-6 months liquid buffer, and allocate long-term surplus into productive equity index funds and gold',
+        isCorrect: true,
+        explanation: 'Spot on! Productive business equities raise prices alongside inflation, protecting your long-term purchasing power.',
+      },
+      {
+        id: 'opt-c',
+        text: 'Borrow money at 14% to buy luxury electronics before they get more expensive',
+        isCorrect: false,
+        explanation: 'Borrowing at high interest rates for depreciating consumer goods causes severe debt distress.',
+      },
     ],
-    xpReward: 25
+    xpReward: 100,
   },
   {
-    id: 'daily-2',
-    title: 'The Minimum Due Trap',
-    question: 'Your credit card bill arrives for ₹45,000 with a "Minimum Amount Due" of ₹2,250. What happens if you pay ONLY the minimum due?',
-    context: 'You have enough money in your savings account to pay the full bill.',
+    id: 'dc-credit-score',
+    title: 'The 95% Limit Mistake (Credit Health)',
+    question: 'Your bank gave you a brand new credit card with a ₹1,00,000 credit limit. Your friends say you should swipe ₹95,000 this weekend to get maximum reward points. What will this do to your CIBIL score?',
+    context: 'Credit bureaus look closely at your Credit Utilization Ratio (CUR) every single billing cycle.',
     options: [
-      { id: 'a', text: 'The bank waives all interest as a reward for paying on time', isCorrect: false, explanation: 'Banks charge 36% to 42% annualized interest on the remaining ₹42,750 balance!' },
-      { id: 'b', text: 'You enter a debt spiral paying 36–42% annual interest on the remaining ₹42,750 balance', isCorrect: true, explanation: 'Correct! Minimum due only protects you from late penalty fees; the remaining balance attracts brutal interest fees that compound daily.' },
-      { id: 'c', text: 'Your CIBIL score automatically jumps to 900', isCorrect: false, explanation: 'Revolving credit card debt hurts your credit utilization ratio.' }
+      {
+        id: 'opt-a',
+        text: 'Your CIBIL score will soar because high spending proves you are wealthy',
+        isCorrect: false,
+        explanation: 'Lenders view maxing out cards as a sign of financial distress and credit-hungriness, which damages your score.',
+      },
+      {
+        id: 'opt-b',
+        text: 'Your CIBIL score will drop because your utilization ratio hit 95% (recommended is under 30%)',
+        isCorrect: true,
+        explanation: 'Correct! Maintaining credit utilization under 30% (under ₹30,000 on a 1 Lakh limit) keeps your credit score in the prime 750+ zone.',
+      },
+      {
+        id: 'opt-c',
+        text: 'Credit utilization has zero mathematical influence on CIBIL ratings',
+        isCorrect: false,
+        explanation: 'Utilization makes up nearly 30% of your total credit score calculation.',
+      },
     ],
-    xpReward: 25
+    xpReward: 100,
   },
   {
-    id: 'daily-3',
-    title: 'The Inflation Reality Check',
-    question: 'If you leave ₹1,00,000 cash in a zero-interest locker for 12 years while inflation averages 6%, what happens to your purchasing power?',
-    context: 'You want to preserve your hard-earned savings.',
+    id: 'dc-sip-dip',
+    title: 'Market Drops 15%: Stop or Continue SIP?',
+    question: 'The stock market drops 15% in two weeks due to global economic tensions. Your monthly ₹5,000 mutual fund SIP is scheduled to be debited tomorrow. What is the smartest long-term decision?',
+    context: 'Many retail beginners panic and stop their SIPs when headlines turn red.',
     options: [
-      { id: 'a', text: 'It stays exactly ₹1,00,000 in purchasing power because cash is risk-free', isCorrect: false, explanation: 'Nominal value stays same, but real purchasing power is halved.' },
-      { id: 'b', text: 'Your purchasing power cuts roughly in half (Rule of 72: 72/6 = 12 years)', isCorrect: true, explanation: 'Bravo! Using the Rule of 72, at 6% inflation, prices double in 12 years, meaning your ₹1,00,000 can only buy what ₹50,000 buys today!' },
-      { id: 'c', text: 'The money doubles automatically due to government currency printing', isCorrect: false, explanation: 'Currency printing causes inflation, which reduces value.' }
+      {
+        id: 'opt-a',
+        text: 'Pause and cancel your SIP immediately until the market reaches an all-time high again',
+        isCorrect: false,
+        explanation: 'Pausing in a dip means you miss buying units on sale, and then you end up buying only when prices are expensive at the top.',
+      },
+      {
+        id: 'opt-b',
+        text: 'Let the SIP run as normal, or even add a small top-up if you have spare cash',
+        isCorrect: true,
+        explanation: 'Bingo! Rupee cost averaging means your ₹5,000 purchases MORE mutual fund units at discounted prices, supercharging future returns.',
+      },
+      {
+        id: 'opt-c',
+        text: 'Redeem all your units immediately into cash to lock in the paper loss',
+        isCorrect: false,
+        explanation: 'Redeeming locks in temporary market fluctuations into permanent, unrecoverable capital losses.',
+      },
     ],
-    xpReward: 25
+    xpReward: 100,
   },
-  {
-    id: 'daily-4',
-    title: 'The Market Crash Opportunity',
-    question: 'The Indian stock market drops 18% following an unexpected geopolitical crisis. What is the most financially sound action for an ongoing monthly SIP?',
-    context: 'Your investment horizon for this money is 15 years.',
-    options: [
-      { id: 'a', text: 'Stop the SIP immediately and sell everything to protect whatever cash is left', isCorrect: false, explanation: 'Selling locks in temporary paper loss into permanent real loss.' },
-      { id: 'b', text: 'Let the SIP run automatically, which buys more mutual fund units at bargain prices', isCorrect: true, explanation: 'Excellent! Bear market dips are when SIPs acquire the most units per rupee, supercharging returns when the market eventually recovers.' },
-      { id: 'c', text: 'Borrow emergency money from relatives to buy lottery tickets', isCorrect: false, explanation: 'Gambling is never an investment strategy.' }
-    ],
-    xpReward: 25
-  }
 ];
